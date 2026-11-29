@@ -474,3 +474,7 @@ export function releaseGeneration() {
   dispose = undefined;
   currentForm = undefined;
 }
+// Temporary lab gate probe: this branch must fail the no-undef rule.
+function lab03GateProbe() {
+  return missingLab03GateName;
+}
