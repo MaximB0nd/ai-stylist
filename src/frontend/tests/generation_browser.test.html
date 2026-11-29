@@ -270,6 +270,29 @@ try {
       else localStorage.setItem("aiStylistAuth", oldSession);
     }
   });
+  await test("Rejected generation request shows the error and restores submit", async ({ query, drop }) => {
+    const oldSession = localStorage.getItem("aiStylistAuth");
+    const nativeFetch = window.fetch;
+    localStorage.setItem("aiStylistAuth", JSON.stringify({ access_token: "test-token", user: { id: "test-user" } }));
+    window.fetch = async () => { throw new Error("Проверочный отказ запроса."); };
+    try {
+      for (const [name, value] of [["age", "28"], ["height", "168"]]) query(`[name="${name}"]`).value = value;
+      query('[name="gender"][value="female"]').click();
+      for (const name of ["occasion", "style", "shoe", "mood"]) query(`[name="${name}"]`).click();
+      drop("body", [photo]); drop("face", [photo]);
+      decodes.forEach(item => item.resolve()); await tick();
+      query("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      await tick();
+      assert(query(".generation-status").textContent === "Проверочный отказ запроса.", "Request error was not shown");
+      assert(query(".generation-status").dataset.state === "error", "Request error state is missing");
+      assert(!query(".generation-submit").disabled, "Submit button stayed disabled");
+      assert(query(".generation-launch-notice").hidden, "Launch notice opened after request failure");
+    } finally {
+      window.fetch = nativeFetch;
+      if (oldSession === null) localStorage.removeItem("aiStylistAuth");
+      else localStorage.setItem("aiStylistAuth", oldSession);
+    }
+  });
   await test("Summary selections align with the submit button and each other", async ({ query }) => {
     for (const name of ["occasion", "style", "shoe", "mood"]) query(`[name="${name}"]`).click();
     const button = query(".generation-submit").getBoundingClientRect();
