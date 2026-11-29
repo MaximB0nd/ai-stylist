@@ -424,9 +424,9 @@ export function mountGeneration(form, { photoSelectionError: validatePhotoSelect
       status.textContent = "Генерация запущена.";
       status.dataset.state = "success";
       showLaunchNotice();
-    } catch (error) {
+    } catch (requestError) {
       if (events.signal.aborted) return;
-      status.textContent = error.message || "Не удалось связаться с сервером. Попробуйте ещё раз.";
+      status.textContent = requestError.message || "Не удалось связаться с сервером. Попробуйте ещё раз.";
       status.dataset.state = "error";
     } finally {
       submitButton.disabled = false;
