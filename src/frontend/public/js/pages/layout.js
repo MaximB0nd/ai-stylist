@@ -58,6 +58,11 @@ function initializePrivacyAnchor() {
 	}
 
 	privacyAnchorObserver?.disconnect();
+	privacyAnchorObserver = null;
+	if (typeof IntersectionObserver !== "function") {
+		setCurrent(sections[0].section.id);
+		return;
+	}
 	privacyAnchorObserver = new IntersectionObserver(
 		(entries) => {
 			const visible = entries
