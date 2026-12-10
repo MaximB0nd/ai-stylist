@@ -4,6 +4,7 @@ import hashlib
 import http.cookiejar
 import json
 import secrets
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -30,7 +31,10 @@ def request(path, data=None, token=None, client=None):
 
 
 def execute(code):
-    result = compose("exec", "-T", "backend", "python", "-c", code, capture_output=True, text=True)
+    try:
+        result = compose("exec", "-T", "backend", "python", "-c", code, capture_output=True, text=True)
+    except subprocess.CalledProcessError:
+        raise RuntimeError("Laboratory database/S3 operation failed; inspect service logs locally") from None
     return json.loads(result.stdout)
 
 
@@ -98,6 +102,8 @@ def check():
     admin_token, admin_password = login(state["accounts"][1]["email"])
     code, album = request("/api/v1/albums/" + state["album_id"], token=owner_token)
     assert code == 200 and len(album["photos"]) == 5, (code, album)
+    assert album["id"] == state["album_id"] and album["title"] == "PZ05 seeded album"
+    assert album["total_photos"] == 5 and album["situation"] == "casual"
     for photo, expected in zip(album["photos"], state["hashes"].values()):
         data = urllib.request.urlopen(photo["url"], timeout=10).read()
         assert hashlib.sha256(data).hexdigest() == expected
