@@ -32,7 +32,7 @@ def package(version, output):
         run("docker", "build", "--platform", "linux/amd64", "-f", str(source / "src/backend_core/Dockerfile.release"),
             "--build-arg", f"RELEASE_VERSION={version}", "--build-arg", f"SOURCE_REVISION={revision}",
             "-t", backend, str(source / "src/backend_core"))
-        run("docker", "build", "--platform", "linux/amd64", "-t", minio, str(source / "docker/minio"))
+        run("docker", "build", "--platform", "linux/amd64", "-f", str(source / "docker/minio/Dockerfile.release"), "-t", minio, str(source / "docker/minio"))
         run("docker", "pull", "--platform", "linux/amd64", POSTGRES)
         postgres = "stylist-postgres-release:16"
         run("docker", "tag", POSTGRES, postgres)
