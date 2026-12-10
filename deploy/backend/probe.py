@@ -3,7 +3,6 @@ import argparse
 import hashlib
 import http.cookiejar
 import json
-from pathlib import Path
 import secrets
 import time
 import urllib.error
