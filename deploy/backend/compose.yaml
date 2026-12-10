@@ -23,7 +23,7 @@ services:
     command: [sh, -c, "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports: ["127.0.0.1:${BACKEND_PORT:-18082}:8000"]
     environment:
-      ENVIRONMENT: production
+      ENVIRONMENT: staging
       SECRET_KEY: ${SECRET_KEY:?generate .env}
       POSTGRES_SERVER: db
       POSTGRES_USER: stylist

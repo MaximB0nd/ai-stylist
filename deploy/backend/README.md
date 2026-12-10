@@ -20,6 +20,7 @@ No AI server, transport or database is mocked. AI generation is outside this ins
 
 Release configuration is separate from application files. Secrets are generated locally, never packaged.
 Protect `.env` and backup files with OS permissions; on Windows restrict their ACL to the operator.
+The loopback-only package uses ENVIRONMENT=staging because production correctly requires secure cookies.
 HTTP admin cookies are permitted only on this loopback laboratory installation; TLS and secure cookies
 are needed for public deployment. The backend runs as UID 10001, without the Docker socket or host source mounts.
 Only the trusted operator may invoke Docker and maintenance commands; application roles receive no host access.
