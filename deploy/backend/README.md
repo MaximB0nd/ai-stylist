@@ -1,0 +1,57 @@
+# Backend release: MDK03.02 practical work 5
+
+Target: Docker Desktop Linux containers / Linux amd64, Docker Compose v2 and host Python >=3.11.
+Install the CI artifact, not a checkout. The package includes three images, migrations inside the backend image,
+Compose, manifest and checksums. No compiler, pip installation or application sources are required on the host.
+Python is used only for the standard-library maintenance scripts.
+
+```
+python manage.py verify
+python manage.py init
+python manage.py load
+python manage.py up
+python probe.py initial
+```
+
+The dedicated project is `stylist-pz05`; ports 18082 and 19000 bind to loopback. Existing applications and
+volumes are not used. Configure a real AI_CORE_URL and matching tokens in the local `.env` before actual
+generation. The laboratory fixture is explicitly a completed seeded album, not an AI-generated result.
+No AI server, transport or database is mocked. AI generation is outside this installation experiment.
+
+Release configuration is separate from application files. Secrets are generated locally, never packaged.
+Protect `.env` and backup files with OS permissions; on Windows restrict their ACL to the operator.
+HTTP admin cookies are permitted only on this loopback laboratory installation; TLS and secure cookies
+are needed for public deployment. The backend runs as UID 10001, without the Docker socket or host source mounts.
+Only the trusted operator may invoke Docker and maintenance commands; application roles receive no host access.
+
+Before fault injection write the prediction: `/health` is 200 with both checks `ok`; stopping MinIO or
+PostgreSQL yields 503 and `unavailable` for that dependency, then 200 after restart.
+`python probe.py faults` performs these real stops and always attempts to restart the dependency.
+
+Change `MINIO_PRESIGNED_TTL=3600` to `120` in `.env`, then run `python manage.py up` and
+`python probe.py ttl`. The real signed URL must contain X-Amz-Expires=120; a download must still match SHA-256.
+
+Update: obtain the next package, verify/load it; copy ONLY `.env` from the installed package into its directory.
+Run the new package's `manage.py up` with the same project name. Compare `.env` SHA-256, version from
+`docker compose ... exec -T backend cat /app/release.json`, and `python probe.py check` before/after.
+Do not run `down -v`. This lab update does not change the database schema.
+
+```
+python manage.py backup /absolute/new/backup-directory
+python probe.py damage
+python manage.py restore /absolute/new/backup-directory --confirm-lab-overwrite
+python probe.py check
+```
+
+Backup stops application writes and MinIO for a consistent pg_dump + object-volume archive. It contains
+credentials and must remain private. Restore overwrites ONLY the dedicated project's database and object volume.
+The explicit damage step removes only the recorded laboratory album and PNG. Never apply these commands to
+a production installation. Before restore compare the known Compose project/volume names with `docker compose ps`.
+All assertions must pass; a created backup without a successful restore is not a verified backup.
+
+Compatibility: start a real separate Nginx on 18081 before installation; record its image ID and HTTP response.
+Repeat after installation. Keep its configuration and container unchanged; backend uses 18082 instead of 18081.
+
+Evidence: `python probe.py` emits JSON without credentials, JWTs or presigned URLs. Save output and service logs
+under `docs/experiments/backend-release/`. Screenshots: CI; clean install; two-role access;
+dependency outage; TTL change; updated version/config; restored IDs and PNG checksum.

@@ -1,0 +1,41 @@
+name: Backend Release Package
+on:
+  pull_request:
+    branches: [main]
+    paths: ['src/backend_core/**', 'deploy/backend/**', 'docker/minio/**', '.github/workflows/backend-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: '3.12'
+      - name: Test release dependencies and backend
+        run: |
+          pip install -r src/backend_core/requirements-release.lock
+          pip check
+          cd src/backend_core
+          pytest tests -q
+      - name: Package committed backend with configuration and checksums
+        run: python deploy/backend/package.py 1.0.${{ github.run_number }} dist/backend-release
+      - name: Verify installable package
+        run: |
+          cd dist/backend-release
+          python manage.py verify
+          python manage.py init
+          python manage.py up
+          python probe.py initial
+          python probe.py faults
+          rm .env
+      - uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+        with:
+          name: backend-release-${{ github.run_number }}
+          path: dist/backend-release.tar.gz
+          retention-days: 7
