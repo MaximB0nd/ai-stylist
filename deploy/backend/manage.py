@@ -11,6 +11,11 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def compose(*args, **kwargs):
     return subprocess.run([
         "docker", "compose", "--project-name", "stylist-pz05",
@@ -25,7 +30,7 @@ def verify():
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT):
             raise ValueError("Invalid checksum path")
-        digest = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+        digest = sha256(path)
         if digest != expected:
             raise ValueError(f"Checksum mismatch: {name}")
     print("Package SHA-256 verified")
@@ -58,7 +63,7 @@ def backup(destination):
             compose("start", "minio")
         (destination / "config.env").write_bytes((ROOT / ".env").read_bytes())
         os.chmod(destination / "config.env", 0o600)
-        checks = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in destination.iterdir()}
+        checks = {p.name: sha256(p) for p in destination.iterdir()}
         (destination / "checksums.json").write_text(json.dumps(checks, indent=2))
     finally:
         compose("start", "backend")
@@ -68,7 +73,7 @@ def backup(destination):
 def restore(source):
     checks = json.loads((source / "checksums.json").read_text())
     for name in ("database.dump", "objects.tar", "config.env"):
-        if hashlib.sha256((source / name).read_bytes()).hexdigest() != checks[name]:
+        if sha256(source / name) != checks[name]:
             raise ValueError("Backup checksum mismatch")
     compose("stop", "backend", "minio")
     # This operation is intentionally explicit and restricted to the named lab project.

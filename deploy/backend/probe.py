@@ -98,7 +98,7 @@ asyncio.run(main())
 
 def check():
     state = json.loads(STATE.read_text())
-    owner_token, _ = login(state["accounts"][0]["email"])
+    owner_token, owner_password = login(state["accounts"][0]["email"])
     admin_token, admin_password = login(state["accounts"][1]["email"])
     code, album = request("/api/v1/albums/" + state["album_id"], token=owner_token)
     assert code == 200 and len(album["photos"]) == 5, (code, album)
@@ -112,12 +112,15 @@ def check():
     status, _ = request("/admin/api/snapshot", token=owner_token)
     assert status == 401
     client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    status, _ = request("/admin/data/api/sign-in", {"username": state["accounts"][0]["email"], "password": owner_password}, client=client)
+    assert status == 401, status
     status, _ = request("/admin/data/api/sign-in", {"username": state["accounts"][1]["email"], "password": admin_password}, client=client)
     assert status == 200, status
     status, _ = request("/admin/api/snapshot", client=client)
     assert status == 200, status
     result = {"album_id": state["album_id"], "photos": 5, "image_hashes_equal": True,
-              "owner_read": 200, "owner_admin_denied": 401, "admin_snapshot": 200, "admin_foreign_album_denied": 403,
+              "owner_read": 200, "owner_admin_denied": 401, "owner_admin_login_denied": 401,
+              "admin_snapshot": 200, "admin_foreign_album_denied": 403,
               "expires": urllib.parse.parse_qs(urllib.parse.urlparse(album["photos"][0]["url"]).query)["X-Amz-Expires"][0]}
     print(json.dumps(result, indent=2))
     return result

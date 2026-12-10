@@ -18,6 +18,11 @@ services:
       MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?generate .env}
     ports: ["127.0.0.1:${S3_PORT:-19000}:9000"]
     volumes: ["objects:/data"]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:9000/minio/health/live]
+      interval: 2s
+      timeout: 3s
+      retries: 30
   backend:
     image: ${BACKEND_IMAGE:?load release.env}
     command: [sh, -c, "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
@@ -43,6 +48,7 @@ services:
       ADMIN_COOKIE_SECURE: "false"
     depends_on:
       db: {condition: service_healthy}
+      minio: {condition: service_healthy}
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=7)"]
       interval: 5s

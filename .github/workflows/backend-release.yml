@@ -30,6 +30,7 @@ jobs:
           cd dist/backend-release
           python manage.py verify
           python manage.py init
+          python manage.py load
           python manage.py up
           python probe.py initial
           python probe.py faults

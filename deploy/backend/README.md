@@ -32,7 +32,8 @@ PostgreSQL yields 503 and `unavailable` for that dependency, then 200 after rest
 Change `MINIO_PRESIGNED_TTL=3600` to `120` in `.env`, then run `python manage.py up` and
 `python probe.py ttl`. The real signed URL must contain X-Amz-Expires=120; a download must still match SHA-256.
 
-Update: obtain the next package, verify/load it; copy ONLY `.env` from the installed package into its directory.
+Update: obtain the next package, verify/load it; copy `.env` and the private laboratory verification
+record `fixture.json` from the installed package into its directory. Neither file belongs in Git or the release archive.
 Run the new package's `manage.py up` with the same project name. Compare `.env` SHA-256, version from
 `docker compose ... exec -T backend cat /app/release.json`, and `python probe.py check` before/after.
 Do not run `down -v`. This lab update does not change the database schema.
