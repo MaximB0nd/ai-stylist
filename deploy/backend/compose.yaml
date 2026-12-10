@@ -1,0 +1,59 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE:?load release.env}
+    environment:
+      POSTGRES_USER: stylist
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate .env}
+      POSTGRES_DB: stylist
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U stylist -d stylist"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  minio:
+    image: ${MINIO_IMAGE:?load release.env}
+    environment:
+      MINIO_ROOT_USER: release-admin
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?generate .env}
+    ports: ["127.0.0.1:${S3_PORT:-19000}:9000"]
+    volumes: ["objects:/data"]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:9000/minio/health/live]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    image: ${BACKEND_IMAGE:?load release.env}
+    command: [sh, -c, "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    ports: ["127.0.0.1:${BACKEND_PORT:-18082}:8000"]
+    environment:
+      ENVIRONMENT: staging
+      SECRET_KEY: ${SECRET_KEY:?generate .env}
+      POSTGRES_SERVER: db
+      POSTGRES_USER: stylist
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate .env}
+      POSTGRES_DB: stylist
+      MINIO_ENDPOINT: minio:9000
+      MINIO_PUBLIC_ENDPOINT: localhost:${S3_PORT:-19000}
+      MINIO_ACCESS_KEY: release-admin
+      MINIO_SECRET_KEY: ${MINIO_PASSWORD:?generate .env}
+      MINIO_BUCKET: stylist-release
+      MINIO_PRESIGNED_TTL: ${MINIO_PRESIGNED_TTL:-3600}
+      AI_CORE_URL: ${AI_CORE_URL:-http://127.0.0.1:18001}
+      AI_CORE_SERVICE_TOKEN: ${AI_CORE_SERVICE_TOKEN:?generate .env}
+      AI_CORE_WEBHOOK_SECRET: ${AI_CORE_WEBHOOK_SECRET:?generate .env}
+      ADMIN_ENABLED: "true"
+      ADMIN_SECRET_KEY: ${ADMIN_SECRET_KEY:?generate .env}
+      ADMIN_COOKIE_SECURE: "false"
+    depends_on:
+      db: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=7)"]
+      interval: 5s
+      timeout: 8s
+      retries: 30
+volumes:
+  database:
+  objects:

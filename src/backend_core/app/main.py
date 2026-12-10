@@ -1,6 +1,8 @@
 import asyncio
 from contextlib import asynccontextmanager, suppress
 import logging
+import json
+from pathlib import Path
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -99,6 +101,15 @@ async def validation_exception_handler(
 
 # Include API v1 routes
 app.include_router(api_router, prefix=settings.API_V1_PREFIX)
+
+
+@app.get("/version", tags=["Health"])
+async def release_version() -> dict:
+    """Identify the installed release without disclosing configuration."""
+    metadata = Path("/app/release.json")
+    if metadata.is_file():
+        return json.loads(metadata.read_text())
+    return {"version": app.version, "revision": "development"}
 
 
 @app.get("/health", tags=["Health"])
