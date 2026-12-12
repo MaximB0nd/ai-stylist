@@ -1,0 +1,54 @@
+services:
+  db:
+    image: stylist-postgres-release:16
+    environment:
+      POSTGRES_USER: stylist
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: stylist
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U stylist -d stylist]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  minio:
+    image: stylist-minio-release:2025-09-07
+    environment:
+      MINIO_ROOT_USER: release-admin
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+    volumes: [objects:/data]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:9000/minio/health/live]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    image: ${BACKEND_IMAGE}
+    cpus: 2
+    mem_limit: 512m
+    env_file: ${PRIVATE_ENV}
+    command: [sh, -c, 'alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000']
+    ports: ['127.0.0.1:18086:8000']
+    depends_on:
+      db: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=7)"]
+      interval: 2s
+      timeout: 8s
+      retries: 30
+  client:
+    image: stylist-backend-release:1.0.1
+    profiles: [tools]
+    pid: service:backend
+    cpus: 2
+    mem_limit: 512m
+    env_file: ${PRIVATE_ENV}
+    volumes:
+      - ${LAB_DIR}:/lab:ro
+      - ${PRIVATE_DIR}:/private
+      - ${RESULT_DIR}:/results
+    entrypoint: [python, /lab/client.py]
+volumes:
+  database:
+  objects:
