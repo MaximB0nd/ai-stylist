@@ -1,12 +1,12 @@
 {
-  "recorded_utc": "2026-12-12T20:02:56Z",
+  "recorded_utc": "2026-12-12T21:24:42Z",
   "docker": "29.7.2",
   "compose": "5.4.0",
   "backend_limits": {
     "cpus": 2,
     "memory_mib": 512
   },
-  "plan_revision": "9a3b96051b153ee67737cb6df6d1de70c43367b5",
+  "plan_revision": "11d49e0aeaa97050b307dc3f934745ec89e6656d",
   "images": [
     {
       "Id": "sha256:f17097f8f403c76a931c2b7ef20ea6aeb09f45f771474cbb1ff35e0d9a84e1f7",

@@ -1,6 +1,7 @@
 """Display saved, actual measurements for the three report screenshots."""
 import argparse
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 parser=argparse.ArgumentParser(description=__doc__)
@@ -8,7 +9,10 @@ parser.add_argument('section',choices=['series','stress','gate'])
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[4]/'docs/experiments/backend-performance'
 data=json.loads((root/'summary.json').read_text())
-print('PZ06 - SAVED REAL PROTOCOL - 2026-12-12')
+environment=json.loads((root/'environment.json').read_text())
+recorded=datetime.fromisoformat(environment['recorded_utc'].replace('Z','+00:00'))
+local_date=recorded.astimezone(timezone(timedelta(hours=3))).date()
+print(f'PZ06 - SAVED REAL PROTOCOL - {local_date} (Moscow)')
 print('Input: real PostgreSQL album + 5 PNG in MinIO; no mock services')
 if args.section=='series':
     print('Each row: 3 x 200 HTTP requests; RSS = separate backend process')
