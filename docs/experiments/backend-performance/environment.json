@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-12-12T20:02:56Z",
+  "docker": "29.7.2",
+  "compose": "5.4.0",
+  "backend_limits": {
+    "cpus": 2,
+    "memory_mib": 512
+  },
+  "plan_revision": "9a3b96051b153ee67737cb6df6d1de70c43367b5",
+  "images": [
+    {
+      "Id": "sha256:f17097f8f403c76a931c2b7ef20ea6aeb09f45f771474cbb1ff35e0d9a84e1f7",
+      "RepoTags": [
+        "stylist-backend-release:1.0.0-rc2"
+      ],
+      "Architecture": "amd64",
+      "Os": "linux"
+    },
+    {
+      "Id": "sha256:ab84b26a74f670f43b970f1e9b18ee7d21aacb7f8db7aab32d11ef004e1503d2",
+      "RepoTags": [
+        "stylist-backend-release:1.0.1"
+      ],
+      "Architecture": "amd64",
+      "Os": "linux"
+    }
+  ]
+}

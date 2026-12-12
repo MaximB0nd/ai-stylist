@@ -1,0 +1,266 @@
+{
+  "groups": [
+    {
+      "version": "1.0.0-rc2",
+      "concurrency": 1,
+      "p95_series_ms": [
+        18.775105000003123,
+        18.376020000005155,
+        17.66523599999914
+      ],
+      "median_p95_ms": 18.376020000005155,
+      "rss_series_mib": [
+        103.46484375,
+        103.77734375,
+        103.47265625
+      ],
+      "max_rss_mib": 103.77734375,
+      "requests": 600,
+      "errors": 0,
+      "time_limit_ms": 250,
+      "memory_limit_mib": 256,
+      "time_pass": true,
+      "memory_pass": true,
+      "correct": true,
+      "raw_files": [
+        "1.0.0-rc2-c1-r1.json",
+        "1.0.0-rc2-c1-r2.json",
+        "1.0.0-rc2-c1-r3.json"
+      ]
+    },
+    {
+      "version": "1.0.0-rc2",
+      "concurrency": 4,
+      "p95_series_ms": [
+        54.31925600001364,
+        59.04963500000804,
+        34.2289390000019
+      ],
+      "median_p95_ms": 54.31925600001364,
+      "rss_series_mib": [
+        104.16015625,
+        104.4140625,
+        104.2890625
+      ],
+      "max_rss_mib": 104.4140625,
+      "requests": 600,
+      "errors": 0,
+      "time_limit_ms": 1000,
+      "memory_limit_mib": 384,
+      "time_pass": true,
+      "memory_pass": true,
+      "correct": true,
+      "raw_files": [
+        "1.0.0-rc2-c4-r1.json",
+        "1.0.0-rc2-c4-r2.json",
+        "1.0.0-rc2-c4-r3.json"
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "concurrency": 1,
+      "p95_series_ms": [
+        16.814265999983036,
+        19.03503899998782,
+        22.864959000003182
+      ],
+      "median_p95_ms": 19.03503899998782,
+      "rss_series_mib": [
+        103.5703125,
+        103.734375,
+        103.4296875
+      ],
+      "max_rss_mib": 103.734375,
+      "requests": 600,
+      "errors": 0,
+      "time_limit_ms": 250,
+      "memory_limit_mib": 256,
+      "time_pass": true,
+      "memory_pass": true,
+      "correct": true,
+      "raw_files": [
+        "1.0.1-c1-r1.json",
+        "1.0.1-c1-r2.json",
+        "1.0.1-c1-r3.json"
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "concurrency": 4,
+      "p95_series_ms": [
+        38.262013000007755,
+        39.07333800000856,
+        39.33884000002763
+      ],
+      "median_p95_ms": 39.07333800000856,
+      "rss_series_mib": [
+        104.40234375,
+        104.6015625,
+        104.51171875
+      ],
+      "max_rss_mib": 104.6015625,
+      "requests": 600,
+      "errors": 0,
+      "time_limit_ms": 1000,
+      "memory_limit_mib": 384,
+      "time_pass": true,
+      "memory_pass": true,
+      "correct": true,
+      "raw_files": [
+        "1.0.1-c4-r1.json",
+        "1.0.1-c4-r2.json",
+        "1.0.1-c4-r3.json"
+      ]
+    }
+  ],
+  "quality_gate": [
+    {
+      "concurrency": 1,
+      "time": {
+        "previous": 18.376020000005155,
+        "current": 19.03503899998782,
+        "threshold": 22.051224000006187,
+        "change_percent": 3.5862988829054254,
+        "verdict": "PASS"
+      },
+      "memory": {
+        "previous": 103.77734375,
+        "current": 103.734375,
+        "threshold": 124.53281249999999,
+        "change_percent": -0.04140475025407042,
+        "verdict": "PASS"
+      },
+      "time_ranges_overlap": true,
+      "action": "Trend only on shared workstation; WARN requires comparable repeat, no automatic CI block"
+    },
+    {
+      "concurrency": 4,
+      "time": {
+        "previous": 54.31925600001364,
+        "current": 39.07333800000856,
+        "threshold": 65.18310720001637,
+        "change_percent": -28.067243778157135,
+        "verdict": "PASS"
+      },
+      "memory": {
+        "previous": 104.4140625,
+        "current": 104.6015625,
+        "threshold": 125.296875,
+        "change_percent": 0.17957351290684986,
+        "verdict": "PASS"
+      },
+      "time_ranges_overlap": true,
+      "action": "Trend only on shared workstation; WARN requires comparable repeat, no automatic CI block"
+    }
+  ],
+  "stress": [
+    {
+      "label": "recovery-c1",
+      "version": {
+        "version": "1.0.1",
+        "revision": "58d6a8958608fc57c7d3c0b7f580c7bdead5ed66"
+      },
+      "concurrency": 1,
+      "attempts": 200,
+      "completed": 200,
+      "errors": 0,
+      "deadline": false,
+      "elapsed_s": 2.3912593019999804,
+      "p50_ms": 10.54950699997903,
+      "p95_ms": 20.08758899995655,
+      "min_ms": 7.755797000015718,
+      "max_ms": 49.783312999977625,
+      "rss_mib": 108.52734375,
+      "samples": 111,
+      "successful_rps": 83.63793915311726,
+      "integrity": true,
+      "health": 200
+    },
+    {
+      "label": "stress-c16",
+      "version": {
+        "version": "1.0.1",
+        "revision": "58d6a8958608fc57c7d3c0b7f580c7bdead5ed66"
+      },
+      "concurrency": 16,
+      "attempts": 200,
+      "completed": 200,
+      "errors": 0,
+      "deadline": false,
+      "elapsed_s": 1.3829576489999909,
+      "p50_ms": 65.40154000003895,
+      "p95_ms": 325.24645099999816,
+      "min_ms": 32.19538399997646,
+      "max_ms": 753.3444139999688,
+      "rss_mib": 106.16796875,
+      "samples": 48,
+      "successful_rps": 144.6175883582689,
+      "integrity": true,
+      "health": 200
+    },
+    {
+      "label": "stress-c32",
+      "version": {
+        "version": "1.0.1",
+        "revision": "58d6a8958608fc57c7d3c0b7f580c7bdead5ed66"
+      },
+      "concurrency": 32,
+      "attempts": 200,
+      "completed": 200,
+      "errors": 0,
+      "deadline": false,
+      "elapsed_s": 1.6690178659999901,
+      "p50_ms": 215.85259700000847,
+      "p95_ms": 612.9958480000255,
+      "min_ms": 48.45151399996439,
+      "max_ms": 1021.690159000002,
+      "rss_mib": 108.46484375,
+      "samples": 49,
+      "successful_rps": 119.83095212714828,
+      "integrity": true,
+      "health": 200
+    },
+    {
+      "label": "stress-c8",
+      "version": {
+        "version": "1.0.1",
+        "revision": "58d6a8958608fc57c7d3c0b7f580c7bdead5ed66"
+      },
+      "concurrency": 8,
+      "attempts": 200,
+      "completed": 200,
+      "errors": 0,
+      "deadline": false,
+      "elapsed_s": 1.2114821869999446,
+      "p50_ms": 43.62424050000868,
+      "p95_ms": 86.86136199997918,
+      "min_ms": 21.73032900003591,
+      "max_ms": 140.09566100003212,
+      "rss_mib": 105.1015625,
+      "samples": 53,
+      "successful_rps": 165.087033178152,
+      "integrity": true,
+      "health": 200
+    }
+  ],
+  "total_measured_requests": 3200,
+  "total_errors": 0,
+  "source_files": [
+    "1.0.0-rc2-c1-r1.json",
+    "1.0.0-rc2-c1-r2.json",
+    "1.0.0-rc2-c1-r3.json",
+    "1.0.0-rc2-c4-r1.json",
+    "1.0.0-rc2-c4-r2.json",
+    "1.0.0-rc2-c4-r3.json",
+    "1.0.1-c1-r1.json",
+    "1.0.1-c1-r2.json",
+    "1.0.1-c1-r3.json",
+    "1.0.1-c4-r1.json",
+    "1.0.1-c4-r2.json",
+    "1.0.1-c4-r3.json",
+    "recovery-c1.json",
+    "stress-c16.json",
+    "stress-c32.json",
+    "stress-c8.json"
+  ]
+}
