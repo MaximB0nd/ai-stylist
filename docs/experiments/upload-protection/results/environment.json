@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-14T20:49:20Z",
+  "plan_revision": "b20b99638c996566e4c848a50df471ba20c130bb",
+  "docker": "29.7.2",
+  "compose": "5.4.0",
+  "source_sha256": {
+    "src/backend_core/app/upload_limit.py": "9822e81577b8c8559d492b3014c37fc45f0368bbfe269670d918b94432f68f2a",
+    "src/backend_core/app/main.py": "90c81220c244b8cec6a7a1115c6bf9251a15e4d55837132100e85b3a70d09311",
+    "src/backend_core/app/core/config.py": "86be7be4adc651528169e4674bbc4a6a38f491d9e1ae906e43d45306540a83de",
+    "src/backend_core/labs/upload_protection/probe.py": "009dccd73e4c5bfe275bb559c8f4543cf3444f41eab473fdc059398602949ac8",
+    "src/backend_core/labs/upload_protection/compose.yaml": "38e6a196aa6fd9dae0424ab1fc2ccfb269e86ec195e6a07cb3643913ca0bfa1f",
+    "src/backend_core/labs/upload_protection/nginx.conf": "e1455f2e6355ce6597049491bee659b3cac9c9bd2273895e0ba74062d3340f8c",
+    "nginx/default.conf": "f7813bec775eac2285a79ea7dfd3ad293a857ff6a2caeecc9d78e39efa350f04"
+  },
+  "image_ids": "sha256:3d1c2fd6f3ef6a64651cba6a129998202def700cb852beb21ed2db531fbcaf3c",
+  "runtime_versions": {
+    "python": "3.12.16",
+    "fastapi": "0.161.1",
+    "starlette": "1.9.0",
+    "uvicorn": "0.54.0",
+    "sqlalchemy": "2.1.6",
+    "minio": "7.2.20"
+  }
+}

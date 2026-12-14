@@ -1,0 +1,110 @@
+{
+  "recorded_utc": "2026-12-14T20:49:19Z",
+  "limit_bytes": 25165824,
+  "label": "nginx-24mib",
+  "base_url": "http://nginx",
+  "cases": [
+    {
+      "case": "below",
+      "input_bytes": 25165823,
+      "transfer": "Content-Length",
+      "http": 202,
+      "request_id": "3bb15cf7e2234c81a034fd2626f35aa4",
+      "state_unchanged": false,
+      "albums_delta": 1,
+      "objects_delta": 2,
+      "peak_observed_temp_bytes": 25165823,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "88846aea35f472a899edf9e292b0411d23f4d1439dc0ec6e979a2d5f69d449e2",
+      "state_after_sha256": "f7eb156f35158dc69685af386c425fbcae6ab9fc8e2084a9fe372303c18400a9"
+    },
+    {
+      "case": "exact",
+      "input_bytes": 25165824,
+      "transfer": "Content-Length",
+      "http": 202,
+      "request_id": "a41de9878a304774941fe4b835daf05d",
+      "state_unchanged": false,
+      "albums_delta": 1,
+      "objects_delta": 2,
+      "peak_observed_temp_bytes": 25165824,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "f7eb156f35158dc69685af386c425fbcae6ab9fc8e2084a9fe372303c18400a9",
+      "state_after_sha256": "f0f8a84e84ab6086415696e5560b2643c8098a1ccb6c38a856dbdfd191d7af97"
+    },
+    {
+      "case": "advertised-excess",
+      "input_bytes": 25165825,
+      "transfer": "Content-Length",
+      "http": 413,
+      "request_id": "979a94b127e8471bb8dc0ca5fecaf5df",
+      "state_unchanged": true,
+      "albums_delta": 0,
+      "objects_delta": 0,
+      "peak_observed_temp_bytes": 0,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "f0f8a84e84ab6086415696e5560b2643c8098a1ccb6c38a856dbdfd191d7af97",
+      "state_after_sha256": "f0f8a84e84ab6086415696e5560b2643c8098a1ccb6c38a856dbdfd191d7af97"
+    },
+    {
+      "case": "streamed-excess",
+      "input_bytes": 25165825,
+      "transfer": "chunked",
+      "http": 413,
+      "request_id": "c2572d31563a490fbefc5ee697e7dde0",
+      "state_unchanged": true,
+      "albums_delta": 0,
+      "objects_delta": 0,
+      "peak_observed_temp_bytes": 0,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "f0f8a84e84ab6086415696e5560b2643c8098a1ccb6c38a856dbdfd191d7af97",
+      "state_after_sha256": "f0f8a84e84ab6086415696e5560b2643c8098a1ccb6c38a856dbdfd191d7af97"
+    },
+    {
+      "case": "disconnect",
+      "received_bytes": 1310720,
+      "paused_temp_files": [
+        {
+          "fd": "16",
+          "bytes": 1310720
+        }
+      ],
+      "temporary_fds_after": 0,
+      "state_unchanged": true,
+      "passed": true
+    },
+    {
+      "case": "valid-after-rejection",
+      "input_bytes": 25165823,
+      "transfer": "Content-Length",
+      "http": 202,
+      "request_id": "17c022b5d4174c74899172f3bc9fc1ba",
+      "state_unchanged": false,
+      "albums_delta": 1,
+      "objects_delta": 2,
+      "peak_observed_temp_bytes": 25165823,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "f0f8a84e84ab6086415696e5560b2643c8098a1ccb6c38a856dbdfd191d7af97",
+      "state_after_sha256": "96810b29f187b53e6177176916591b62cd96b98f999d188bd67aa45c980848c9"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "checks": {
+      "postgresql": "ok",
+      "minio": "ok"
+    }
+  },
+  "passed": true,
+  "diagnostic_audit": {
+    "payload_marker_absent": true,
+    "bearer_token_absent": true,
+    "password_absent": true,
+    "checked": "backend container log for this series"
+  }
+}
