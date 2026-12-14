@@ -1,0 +1,65 @@
+services:
+  db:
+    image: stylist-postgres-release:16
+    environment:
+      POSTGRES_USER: stylist
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: stylist
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U stylist -d stylist]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  minio:
+    image: stylist-minio-release:2025-09-07
+    environment:
+      MINIO_ROOT_USER: release-admin
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+    volumes: [objects:/data]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:9000/minio/health/live]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    image: stylist-pz07:latest
+    build:
+      context: ../../../..
+      dockerfile: src/backend_core/labs/upload_protection/Dockerfile
+    cpus: 2
+    mem_limit: 512m
+    env_file: ${PRIVATE_ENV}
+    environment:
+      GENERATION_MAX_BODY_BYTES: ${BODY_LIMIT:-25165824}
+      TMPDIR: /tmp/uploads
+      GENERATION_RECOVERY_INTERVAL_SECONDS: 3600
+    tmpfs: ['/tmp/uploads:size=64m,mode=1777']
+    command: [sh, -c, 'alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000']
+    ports: ['127.0.0.1:18087:8000']
+    depends_on:
+      db: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=7)"]
+      interval: 2s
+      timeout: 8s
+      retries: 30
+  client:
+    image: stylist-pz07:latest
+    profiles: [tools]
+    pid: service:backend
+    env_file: ${PRIVATE_ENV}
+    volumes:
+      - ${LAB_DIR}:/lab:ro
+      - ${RESULT_DIR}:/results
+      - ${PRIVATE_DIR}:/private
+    entrypoint: [python, /lab/probe.py]
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on: [backend]
+volumes:
+  database:
+  objects:

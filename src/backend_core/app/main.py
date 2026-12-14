@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.upload_limit import GenerationBodyLimit
 
 logger = logging.getLogger(__name__)
 
@@ -69,6 +70,11 @@ app = FastAPI(
 # - Explicit origins from config (exact match, safe with allow_credentials=True)
 # - No allow_origin_regex: regex like r"localhost:\d+" would allow any local port
 #   with credentials, creating a security hole for malicious browser extensions.
+app.add_middleware(
+    GenerationBodyLimit,
+    limit_bytes=settings.GENERATION_MAX_BODY_BYTES,
+    path=f"{settings.API_V1_PREFIX}/generations",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
