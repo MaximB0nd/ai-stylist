@@ -1,0 +1,68 @@
+$ gdb -q -batch -ex set pagination off -ex set breakpoint pending on -ex break stylist_is_png -ex run -ex info registers rdi rsi rdx rax rsp rbx rbp r12 r13 r14 r15 -ex p/x ((unsigned long)$rsp & 15) -ex x/gx $rsp -ex x/8bx $rdi -ex bt -ex frame 1 -ex info locals -ex frame 0 -ex finish -ex p/d $eax -ex info registers rax rsp -ex info registers rbx rbp r12 r13 r14 r15 -ex quit --args /usr/local/bin/python /work/src/backend_core/labs/debug_execution/abi_driver.py /tmp/pz05-build/debug.so --length 8
+Function "stylist_is_png" not defined.
+Breakpoint 1 (stylist_is_png) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+Python buffer address: 0x7ffff25cf6a0 length: 8
+
+Breakpoint 1, stylist_is_png () at /work/src/backend_core/native/png_signature.asm:5
+5	    xor eax, eax
+rdi            0x7ffff25cf6a0      140737259566752
+rsi            0x8                 8
+rdx            0x8                 8
+rax            0x7ffff25cf6a0      140737259566752
+rsp            0x7fffffffe0c8      0x7fffffffe0c8
+rbx            0x7fffffffe2a0      140737488347808
+rbp            0x7fffffffe0f0      0x7fffffffe0f0
+r12            0x7fffffffe120      140737488347424
+r13            0x7fffffffe2c0      140737488347840
+r14            0x7fffffffe390      140737488348048
+r15            0x7fffffffe060      140737488347232
+$1 = 0x8
+0x7fffffffe0c8:	0x00007ffff2510144
+0x7ffff25cf6a0:	0x89	0x50	0x4e	0x47	0x0d	0x0a	0x1a	0x0a
+#0  stylist_is_png () at /work/src/backend_core/native/png_signature.asm:5
+#1  0x00007ffff2510144 in inspect_signature (buffer=0x7ffff25cf6a0 "\211PNG\r\n\032\n", length=8) at /work/src/backend_core/native/png_bridge.c:9
+#2  0x00007ffff25101b3 in stylist_check_png (buffer=0x7ffff25cf6a0 "\211PNG\r\n\032\n", length=8) at /work/src/backend_core/native/png_bridge.c:18
+#3  0x00007ffff66926ce in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#4  0x00007ffff669197e in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#5  0x00007ffff66921ab in ffi_call () from /lib/x86_64-linux-gnu/libffi.so.8
+#6  0x00007ffff66a1039 in ?? () from /usr/local/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+#7  0x00007ffff66ab0e0 in ?? () from /usr/local/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+#8  0x00007ffff7b4fe46 in _PyObject_MakeTpCall () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#9  0x00007ffff7b5c04d in _PyEval_EvalFrameDefault () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#10 0x00007ffff7be1e14 in PyEval_EvalCode () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#11 0x00007ffff7c2038a in ?? () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#12 0x00007ffff7c1b09e in ?? () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#13 0x00007ffff7c17ea3 in ?? () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#14 0x00007ffff7c17b1c in _PyRun_SimpleFileObject () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#15 0x00007ffff7c1788f in _PyRun_AnyFileObject () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#16 0x00007ffff7c13bed in Py_RunMain () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#17 0x00007ffff7bcb0fc in Py_BytesMain () from /usr/local/bin/../lib/libpython3.12.so.1.0
+#18 0x00007ffff7799ca8 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#19 0x00007ffff7799d65 in __libc_start_main () from /lib/x86_64-linux-gnu/libc.so.6
+#20 0x0000555555555071 in _start ()
+#1  0x00007ffff2510144 in inspect_signature (buffer=0x7ffff25cf6a0 "\211PNG\r\n\032\n", length=8) at /work/src/backend_core/native/png_bridge.c:9
+9	    int result = stylist_is_png(buffer, available);
+available = 8
+result = 32767
+#0  stylist_is_png () at /work/src/backend_core/native/png_signature.asm:5
+5	    xor eax, eax
+0x00007ffff2510144 in inspect_signature (buffer=0x7ffff25cf6a0 "\211PNG\r\n\032\n", length=8) at /work/src/backend_core/native/png_bridge.c:9
+9	    int result = stylist_is_png(buffer, available);
+$2 = 1
+rax            0x1                 1
+rsp            0x7fffffffe0d0      0x7fffffffe0d0
+rbx            0x7fffffffe2a0      140737488347808
+rbp            0x7fffffffe0f0      0x7fffffffe0f0
+r12            0x7fffffffe120      140737488347424
+r13            0x7fffffffe2c0      140737488347840
+r14            0x7fffffffe390      140737488348048
+r15            0x7fffffffe060      140737488347232
+A debugging session is active.
+
+	Inferior 1 [process 28] will be killed.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]
+
+exit=0

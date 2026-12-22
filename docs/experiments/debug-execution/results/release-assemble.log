@@ -1,0 +1,3 @@
+$ nasm -f elf64 -g -F dwarf /work/src/backend_core/native/png_signature.asm -o /tmp/pz05-build/release.o
+
+exit=0

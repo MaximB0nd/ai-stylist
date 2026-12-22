@@ -1,0 +1,11 @@
+{
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "gdb": "GNU gdb (Debian 16.3-1) 16.3",
+  "nasm": "NASM version 2.16.03",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "baseline": "422997977b02c4298c2d4a6bdd88e17bf3f32bea",
+  "source_sha256": "381a53ce582092d5ae5e82372fb8136a94f9e9bc9fab26c59907a6857b8ee005",
+  "recorded_utc": "2026-12-22T09:30:29.891174+00:00"
+}

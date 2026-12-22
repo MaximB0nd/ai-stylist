@@ -1,0 +1,23 @@
+  /usr/local/lib/python3.12/bdb.py(670)runcall()
+-> res = func(*args, **kwds)
+> /tmp/pz05-build/original_guards.py(5)validate()
+-> if delivery_status != 'AVAILABLE':
+results = [{'order_index': 1}, {'order_index': 2}]
+expected_count = 2
+[1, 2]
+2
+2
+  /usr/local/lib/python3.12/bdb.py(670)runcall()
+-> res = func(*args, **kwds)
+> /tmp/pz05-build/original_guards.py(17)validate()
+-> return True
+ 12  	        raise RuntimeError(f'AI Core returned {len(results)} photos, but {expected_count} were expected for job {job_uuid}. Aborting invalid delivery count.')
+ 13  	    if len(results) > 10 or any((not isinstance(item.get('order_index'), int) or not 0 <= item['order_index'] < 10 for item in results)):
+ 14  	        raise ValueError('Invalid result count or order_index')
+ 15  	    if len({item['order_index'] for item in results}) != len(results):
+ 16  	        raise ValueError('Duplicate result order_index')
+ 17 B->	    return True
+[EOF]
+results = [{'order_index': 1}, {'order_index': 2}]
+expected_count = 2
+False

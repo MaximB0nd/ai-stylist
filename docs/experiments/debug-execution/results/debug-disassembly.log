@@ -1,0 +1,200 @@
+$ objdump -d -S -M intel /tmp/pz05-build/debug.so
+
+/tmp/pz05-build/debug.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	48 83 ec 08          	sub    rsp,0x8
+    1004:	48 8b 05 c5 2f 00 00 	mov    rax,QWORD PTR [rip+0x2fc5]        # 3fd0 <__gmon_start__@Base>
+    100b:	48 85 c0             	test   rax,rax
+    100e:	74 02                	je     1012 <_init+0x12>
+    1010:	ff d0                	call   rax
+    1012:	48 83 c4 08          	add    rsp,0x8
+    1016:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <stylist_is_png@plt-0x10>:
+    1020:	ff 35 ca 2f 00 00    	push   QWORD PTR [rip+0x2fca]        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 cc 2f 00 00    	jmp    QWORD PTR [rip+0x2fcc]        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+
+0000000000001030 <stylist_is_png@plt>:
+    1030:	ff 25 ca 2f 00 00    	jmp    QWORD PTR [rip+0x2fca]        # 4000 <stylist_is_png@@Base+0x2e40>
+    1036:	68 00 00 00 00       	push   0x0
+    103b:	e9 e0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001040 <__assert_fail@plt>:
+    1040:	ff 25 c2 2f 00 00    	jmp    QWORD PTR [rip+0x2fc2]        # 4008 <__assert_fail@GLIBC_2.2.5>
+    1046:	68 01 00 00 00       	push   0x1
+    104b:	e9 d0 ff ff ff       	jmp    1020 <_init+0x20>
+
+Disassembly of section .plt.got:
+
+0000000000001050 <__cxa_finalize@plt>:
+    1050:	ff 25 8a 2f 00 00    	jmp    QWORD PTR [rip+0x2f8a]        # 3fe0 <__cxa_finalize@GLIBC_2.2.5>
+    1056:	66 90                	xchg   ax,ax
+
+Disassembly of section .text:
+
+0000000000001060 <deregister_tm_clones>:
+    1060:	48 8d 3d b1 2f 00 00 	lea    rdi,[rip+0x2fb1]        # 4018 <completed.0>
+    1067:	48 8d 05 aa 2f 00 00 	lea    rax,[rip+0x2faa]        # 4018 <completed.0>
+    106e:	48 39 f8             	cmp    rax,rdi
+    1071:	74 15                	je     1088 <deregister_tm_clones+0x28>
+    1073:	48 8b 05 4e 2f 00 00 	mov    rax,QWORD PTR [rip+0x2f4e]        # 3fc8 <_ITM_deregisterTMCloneTable@Base>
+    107a:	48 85 c0             	test   rax,rax
+    107d:	74 09                	je     1088 <deregister_tm_clones+0x28>
+    107f:	ff e0                	jmp    rax
+    1081:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    1088:	c3                   	ret
+    1089:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+0000000000001090 <register_tm_clones>:
+    1090:	48 8d 3d 81 2f 00 00 	lea    rdi,[rip+0x2f81]        # 4018 <completed.0>
+    1097:	48 8d 35 7a 2f 00 00 	lea    rsi,[rip+0x2f7a]        # 4018 <completed.0>
+    109e:	48 29 fe             	sub    rsi,rdi
+    10a1:	48 89 f0             	mov    rax,rsi
+    10a4:	48 c1 ee 3f          	shr    rsi,0x3f
+    10a8:	48 c1 f8 03          	sar    rax,0x3
+    10ac:	48 01 c6             	add    rsi,rax
+    10af:	48 d1 fe             	sar    rsi,1
+    10b2:	74 14                	je     10c8 <register_tm_clones+0x38>
+    10b4:	48 8b 05 1d 2f 00 00 	mov    rax,QWORD PTR [rip+0x2f1d]        # 3fd8 <_ITM_registerTMCloneTable@Base>
+    10bb:	48 85 c0             	test   rax,rax
+    10be:	74 08                	je     10c8 <register_tm_clones+0x38>
+    10c0:	ff e0                	jmp    rax
+    10c2:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+    10c8:	c3                   	ret
+    10c9:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+00000000000010d0 <__do_global_dtors_aux>:
+    10d0:	f3 0f 1e fa          	endbr64
+    10d4:	80 3d 3d 2f 00 00 00 	cmp    BYTE PTR [rip+0x2f3d],0x0        # 4018 <completed.0>
+    10db:	75 2b                	jne    1108 <__do_global_dtors_aux+0x38>
+    10dd:	55                   	push   rbp
+    10de:	48 83 3d fa 2e 00 00 	cmp    QWORD PTR [rip+0x2efa],0x0        # 3fe0 <__cxa_finalize@GLIBC_2.2.5>
+    10e5:	00 
+    10e6:	48 89 e5             	mov    rbp,rsp
+    10e9:	74 0c                	je     10f7 <__do_global_dtors_aux+0x27>
+    10eb:	48 8b 3d 1e 2f 00 00 	mov    rdi,QWORD PTR [rip+0x2f1e]        # 4010 <__dso_handle>
+    10f2:	e8 59 ff ff ff       	call   1050 <__cxa_finalize@plt>
+    10f7:	e8 64 ff ff ff       	call   1060 <deregister_tm_clones>
+    10fc:	c6 05 15 2f 00 00 01 	mov    BYTE PTR [rip+0x2f15],0x1        # 4018 <completed.0>
+    1103:	5d                   	pop    rbp
+    1104:	c3                   	ret
+    1105:	0f 1f 00             	nop    DWORD PTR [rax]
+    1108:	c3                   	ret
+    1109:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+0000000000001110 <frame_dummy>:
+    1110:	f3 0f 1e fa          	endbr64
+    1114:	e9 77 ff ff ff       	jmp    1090 <register_tm_clones>
+
+0000000000001119 <inspect_signature>:
+#include <stddef.h>
+
+extern int stylist_is_png(const unsigned char *buffer, size_t length);
+
+static int inspect_signature(const unsigned char *buffer, size_t length)
+{
+    1119:	55                   	push   rbp
+    111a:	48 89 e5             	mov    rbp,rsp
+    111d:	48 83 ec 20          	sub    rsp,0x20
+    1121:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+    1125:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+    size_t available = length;
+    1129:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    112d:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+    int result = stylist_is_png(buffer, available);
+    1131:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1135:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+    1139:	48 89 d6             	mov    rsi,rdx
+    113c:	48 89 c7             	mov    rdi,rax
+    113f:	e8 ec fe ff ff       	call   1030 <stylist_is_png@plt>
+    1144:	89 45 f4             	mov    DWORD PTR [rbp-0xc],eax
+    return result;
+    1147:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+}
+    114a:	c9                   	leave
+    114b:	c3                   	ret
+
+000000000000114c <stylist_check_png>:
+
+int stylist_check_png(const unsigned char *buffer, size_t length)
+{
+    114c:	55                   	push   rbp
+    114d:	48 89 e5             	mov    rbp,rsp
+    1150:	48 83 ec 10          	sub    rsp,0x10
+    1154:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+    1158:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+    assert(buffer != NULL || length == 0);
+    115c:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+    1161:	75 2f                	jne    1192 <stylist_check_png+0x46>
+    1163:	48 83 7d f0 00       	cmp    QWORD PTR [rbp-0x10],0x0
+    1168:	74 28                	je     1192 <stylist_check_png+0x46>
+    116a:	48 8d 05 df 0e 00 00 	lea    rax,[rip+0xedf]        # 2050 <__PRETTY_FUNCTION__.0>
+    1171:	48 89 c1             	mov    rcx,rax
+    1174:	ba 0f 00 00 00       	mov    edx,0xf
+    1179:	48 8d 05 80 0e 00 00 	lea    rax,[rip+0xe80]        # 2000 <_fini+0xe20>
+    1180:	48 89 c6             	mov    rsi,rax
+    1183:	48 8d 05 a1 0e 00 00 	lea    rax,[rip+0xea1]        # 202b <_fini+0xe4b>
+    118a:	48 89 c7             	mov    rdi,rax
+    118d:	e8 ae fe ff ff       	call   1040 <__assert_fail@plt>
+    if (buffer == NULL)
+    1192:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+    1197:	75 07                	jne    11a0 <stylist_check_png+0x54>
+        return 0;
+    1199:	b8 00 00 00 00       	mov    eax,0x0
+    119e:	eb 13                	jmp    11b3 <stylist_check_png+0x67>
+    return inspect_signature(buffer, length);
+    11a0:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+    11a4:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+    11a8:	48 89 d6             	mov    rsi,rdx
+    11ab:	48 89 c7             	mov    rdi,rax
+    11ae:	e8 66 ff ff ff       	call   1119 <inspect_signature>
+}
+    11b3:	c9                   	leave
+    11b4:	c3                   	ret
+    11b5:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+    11bc:	00 00 00 
+    11bf:	90                   	nop
+
+00000000000011c0 <stylist_is_png>:
+; System V AMD64: rdi = buffer, rsi = length; eax = 0 or 1.
+global stylist_is_png
+section .text
+stylist_is_png:
+    xor eax, eax
+    11c0:	31 c0                	xor    eax,eax
+    test rdi, rdi
+    11c2:	48 85 ff             	test   rdi,rdi
+    jz .done
+    11c5:	74 16                	je     11dd <stylist_is_png.done>
+    cmp rsi, 8
+    11c7:	48 83 fe 08          	cmp    rsi,0x8
+    jb .done
+    11cb:	72 10                	jb     11dd <stylist_is_png.done>
+    mov rdx, 0x0a1a0a0d474e5089
+    11cd:	48 ba 89 50 4e 47 0d 	movabs rdx,0xa1a0a0d474e5089
+    11d4:	0a 1a 0a 
+    cmp qword [rdi], rdx
+    11d7:	48 39 17             	cmp    QWORD PTR [rdi],rdx
+    sete al
+    11da:	0f 94 c0             	sete   al
+
+00000000000011dd <stylist_is_png.done>:
+.done:
+    ret
+    11dd:	c3                   	ret
+
+Disassembly of section .fini:
+
+00000000000011e0 <_fini>:
+    11e0:	48 83 ec 08          	sub    rsp,0x8
+    11e4:	48 83 c4 08          	add    rsp,0x8
+    11e8:	c3                   	ret
+
+exit=0

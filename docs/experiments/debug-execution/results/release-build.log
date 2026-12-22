@@ -1,0 +1,3 @@
+$ gcc -O2 -g -DNDEBUG -Wall -Wextra -Werror -fPIC -shared /work/src/backend_core/native/png_bridge.c /tmp/pz05-build/release.o -o /tmp/pz05-build/release.so
+
+exit=0
