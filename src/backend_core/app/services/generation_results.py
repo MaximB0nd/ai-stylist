@@ -14,7 +14,8 @@ from app.services.ai_core_client import AICoreClient
 from app.services.generation_lease import LeaseLostError, keep_lease
 from app.core.config import settings
 from app.services.retry_policy import is_retryable_delivery_error, retry_deadline
-from app.services.image_service import normalize_result
+from app.services.png_native import normalize_result
+from app.services.delivery_validation import validate_result_indices
 
 logger = logging.getLogger(__name__)
 
@@ -114,11 +115,7 @@ async def _store_results_owned(album_id, job_uuid, ai_client, storage, token):
                 "Aborting invalid delivery count."
             )
 
-        if len(results) > 10 or any(not isinstance(item.get("order_index"), int)
-                                   or not 0 <= item["order_index"] < 10 for item in results):
-            raise ValueError("Invalid result count or order_index")
-        if len({item["order_index"] for item in results}) != len(results):
-            raise ValueError("Duplicate result order_index")
+        validate_result_indices(results, expected_count)
 
         MAX_DOWNLOAD_IMAGE_SIZE = 15 * 1024 * 1024  # 15 MiB limit per image
 
