@@ -1,0 +1,3 @@
+python: /work/src/backend_core/native/png_bridge.c:15: stylist_check_png: Assertion `buffer != NULL || length == 0' failed.
+
+exit=-6

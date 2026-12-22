@@ -1,0 +1,6 @@
+$ /usr/local/bin/python -c from app.services.delivery_validation import validate_result_indices; accepted=True
+try: validate_result_indices([{'order_index':1},{'order_index':2}],2)
+except ValueError: accepted=False
+assert accepted is False
+
+exit=0

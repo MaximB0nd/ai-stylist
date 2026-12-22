@@ -1,0 +1,6 @@
+$ /usr/local/bin/python /work/src/backend_core/labs/debug_execution/abi_driver.py /tmp/pz05-build/release.so --length 7
+Python buffer address: 0x772d6ba1b6a0 length: 7
+Native return: 0
+Project normalize_result -> ctypes -> C bridge -> assembly: PASS
+
+exit=0

@@ -1,0 +1,6 @@
+$ /usr/local/bin/python -c import sys; sys.path.insert(0,'/tmp/pz05-build'); from original_guards import validate; assert validate([{'order_index':1},{'order_index':2}],2) is False
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+
+exit=1

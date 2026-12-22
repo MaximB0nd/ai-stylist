@@ -1,0 +1,92 @@
+[
+  {
+    "iteration": 1,
+    "indices": [
+      0,
+      1
+    ],
+    "before_accept": true,
+    "after_accept": true,
+    "expected_accept": true
+  },
+  {
+    "iteration": 1,
+    "indices": [
+      1,
+      2
+    ],
+    "before_accept": true,
+    "after_accept": false,
+    "expected_accept": false
+  },
+  {
+    "iteration": 1,
+    "indices": [
+      0,
+      2
+    ],
+    "before_accept": true,
+    "after_accept": false,
+    "expected_accept": false
+  },
+  {
+    "iteration": 2,
+    "indices": [
+      0,
+      1
+    ],
+    "before_accept": true,
+    "after_accept": true,
+    "expected_accept": true
+  },
+  {
+    "iteration": 2,
+    "indices": [
+      1,
+      2
+    ],
+    "before_accept": true,
+    "after_accept": false,
+    "expected_accept": false
+  },
+  {
+    "iteration": 2,
+    "indices": [
+      0,
+      2
+    ],
+    "before_accept": true,
+    "after_accept": false,
+    "expected_accept": false
+  },
+  {
+    "iteration": 3,
+    "indices": [
+      0,
+      1
+    ],
+    "before_accept": true,
+    "after_accept": true,
+    "expected_accept": true
+  },
+  {
+    "iteration": 3,
+    "indices": [
+      1,
+      2
+    ],
+    "before_accept": true,
+    "after_accept": false,
+    "expected_accept": false
+  },
+  {
+    "iteration": 3,
+    "indices": [
+      0,
+      2
+    ],
+    "before_accept": true,
+    "after_accept": false,
+    "expected_accept": false
+  }
+]
