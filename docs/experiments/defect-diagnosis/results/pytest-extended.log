@@ -1,0 +1,159 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+.......F................................................................ [ 64%]
+........................................................................ [ 86%]
+..............................................                           [100%]
+================================== FAILURES ===================================
+________ test_postgres_integration_init_sql_then_alembic_upgrade_head _________
+
+    @pytest.mark.asyncio
+    async def test_postgres_integration_init_sql_then_alembic_upgrade_head():
+        """Live PostgreSQL integration test: init.sql followed by alembic upgrade head.
+    
+        Verifies documented path: init.sql establishes 0001 baseline, then
+        `alembic upgrade head` cleanly applies 0002 (drop user_weight, add gender)
+        and 0003 (status, ai_job_id, error_message).
+        """
+        test_db_url = os.getenv("TEST_DATABASE_URL")
+        if not test_db_url or not test_db_url.strip():
+            pytest.skip(
+                "TEST_DATABASE_URL is not set; skipping live PostgreSQL integration test."
+            )
+    
+        import asyncpg
+        from alembic.config import Config
+        from alembic import command
+    
+        parsed_url = make_url(test_db_url.strip())
+        admin_db = parsed_url.database or "postgres"
+    
+        admin_conn_kwargs = {
+            "user": parsed_url.username or "postgres",
+            "password": parsed_url.password or "",
+            "host": parsed_url.host or "localhost",
+            "port": parsed_url.port or 5432,
+            "database": admin_db,
+        }
+    
+        run_id = uuid.uuid4().hex[:12]
+        test_db = f"test_integ_initsql_{run_id}"
+    
+        repo_root = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..", "..", "..")
+        )
+        init_sql_path = os.path.join(
+            repo_root, "src", "backend_core", "db", "init.sql"
+        )
+        with open(init_sql_path, "r", encoding="utf-8") as f:
+            full_sql = f.read()
+    
+        # Create test database
+        sys_conn = await asyncpg.connect(**admin_conn_kwargs)
+        try:
+            await sys_conn.execute(f'CREATE DATABASE "{test_db}";')
+        finally:
+            await sys_conn.close()
+    
+        try:
+            # Populate with init.sql
+            db_conn = await asyncpg.connect(
+                **{**admin_conn_kwargs, "database": test_db}
+            )
+            try:
+                await db_conn.execute(full_sql)
+                stamp = await db_conn.fetchval(
+                    "SELECT version_num FROM alembic_version LIMIT 1"
+                )
+                assert stamp == "0001"
+                col_exists = await db_conn.fetchval(
+                    "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='albums' AND column_name='user_weight')"
+                )
+                assert col_exists is True
+            finally:
+                await db_conn.close()
+    
+            # Run alembic upgrade head
+            alembic_ini_path = os.path.join(
+                repo_root, "src", "backend_core", "alembic.ini"
+            )
+            alembic_cfg = Config(alembic_ini_path)
+            alembic_cfg.set_main_option(
+                "script_location",
+                os.path.join(repo_root, "src", "backend_core", "alembic"),
+            )
+            sync_db_url = f"postgresql://{admin_conn_kwargs['user']}:{admin_conn_kwargs['password']}@{admin_conn_kwargs['host']}:{admin_conn_kwargs['port']}/{test_db}"
+            alembic_cfg.set_main_option("sqlalchemy.url", sync_db_url)
+>           command.upgrade(alembic_cfg, "head")
+
+tests\test_baseline.py:859: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\.venv\Lib\site-packages\alembic\command.py:487: in upgrade
+    script.run_env()
+..\..\.venv\Lib\site-packages\alembic\script\base.py:550: in run_env
+    util.load_python_file(self.dir, "env.py")
+..\..\.venv\Lib\site-packages\alembic\util\pyfiles.py:114: in load_python_file
+    module = load_module_py(module_id, path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\.venv\Lib\site-packages\alembic\util\pyfiles.py:132: in load_module_py
+    spec.loader.exec_module(module)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+alembic\env.py:84: in <module>
+    run_migrations_online()
+alembic\env.py:78: in run_migrations_online
+    asyncio.run(run_async_migrations())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+main = <coroutine object run_async_migrations at 0x000001DD2A337880>
+debug = None, loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+>           raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+E           RuntimeError: asyncio.run() cannot be called from a running event loop
+
+..\..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py:191: RuntimeError
+============================== warnings summary ===============================
+tests/test_delivery_postgres.py::test_delivery_outbox_atomicity_restart_and_cooldown
+  C:\Users\ivan2\ai-stylist\.venv\Lib\site-packages\sqlalchemy\orm\context.py:1088: RuntimeWarning: coroutine 'run_async_migrations' was never awaited
+    @classmethod
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_baseline.py::test_postgres_integration_init_sql_then_alembic_upgrade_head
+1 failed, 333 passed, 1 warning in 29.93s

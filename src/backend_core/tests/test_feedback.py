@@ -13,8 +13,17 @@ from app.core.dependencies import get_feedback_repository, get_user_repository
 from app.core.security import create_access_token
 from app.db.repositories.feedback_repository import FeedbackRepository
 from app.main import app
+from app.request_diagnostics import logger as diagnostics_logger
 
 VALID = {"name": "Contact name", "email": "contact@example.com", "comment": "Useful service"}
+
+
+@pytest.fixture
+def diagnostic_logs(caplog, monkeypatch):
+    # Earlier Alembic tests call fileConfig, which disables existing loggers.
+    monkeypatch.setattr(diagnostics_logger, "disabled", False)
+    caplog.set_level("INFO", logger=diagnostics_logger.name)
+    return caplog
 
 
 @pytest.fixture
@@ -83,6 +92,46 @@ async def test_feedback_invalid_input(client, context, field, value):
     response = await client.post("/api/v1/feedback", json={**VALID, field: value},
                                  headers=headers(next(iter(context.users))))
     assert response.status_code == 422
+    context.repo.create.assert_not_awaited()
+
+
+@pytest.mark.parametrize("value", ["1e400", "-1e400", "42", '{"nested":1e400}'])
+async def test_feedback_invalid_number_returns_safe_validation_response(client, context, value):
+    user_id = next(iter(context.users))
+    response = await client.post("/api/v1/feedback", content=(
+        '{"name":"Lab","email":"lab@example.com","comment":' + value + '}'
+    ), headers={**headers(user_id), "Content-Type": "application/json"})
+    assert response.status_code == 422
+    detail = response.json()["detail"][0]
+    assert detail == {"loc": ["body", "comment"], "msg": "Input should be a valid string",
+                      "type": "string_type"}
+    context.repo.create.assert_not_awaited()
+
+
+async def test_feedback_diagnostics_correlate_without_logging_content(client, context, diagnostic_logs):
+    user_id = next(iter(context.users))
+    response = await client.post("/api/v1/feedback", json=VALID,
+                                 headers={**headers(user_id), "X-Request-ID": "client-controlled"})
+    request_id = response.headers["X-Request-ID"]
+    assert response.status_code == 201
+    assert request_id != "client-controlled"
+    assert f"request_id={request_id} stage=received" in diagnostic_logs.text
+    assert f"request_id={request_id} stage=response status=201 validation_errors=0" in diagnostic_logs.text
+    assert VALID["comment"] not in diagnostic_logs.text
+    assert VALID["email"] not in diagnostic_logs.text
+    assert "Bearer" not in diagnostic_logs.text
+
+
+async def test_feedback_invalid_diagnostics_report_nonfinite_without_value(client, context, diagnostic_logs):
+    user_id = next(iter(context.users))
+    response = await client.post("/api/v1/feedback", content=(
+        '{"name":"Lab","email":"lab@example.com","comment":1e400}'
+    ), headers={**headers(user_id), "Content-Type": "application/json"})
+    request_id = response.headers["X-Request-ID"]
+    assert len(request_id) == 32
+    assert f"request_id={request_id} stage=validation fields=comment errors=1 nonfinite=1" in diagnostic_logs.text
+    assert f"request_id={request_id} stage=response status=422 validation_errors=1" in diagnostic_logs.text
+    assert "lab@example.com" not in diagnostic_logs.text
     context.repo.create.assert_not_awaited()
 
 

@@ -1,0 +1,5 @@
+TRACE /app/app/main.py:82 validation_exception_handler type=string_type loc=('body', 'comment') input_type=int nonfinite=False
+TRACE /usr/local/lib/python3.12/site-packages/starlette/responses.py:199 JSONResponse.render expected_status=422
+TRACE /app/app/main.py:82 validation_exception_handler type=string_type loc=('body', 'comment') input_type=float nonfinite=True
+TRACE /usr/local/lib/python3.12/site-packages/starlette/responses.py:199 JSONResponse.render expected_status=422
+TRACE /usr/local/lib/python3.12/site-packages/starlette/responses.py:200 JSONResponse.render exception=ValueError: Out of range float values are not JSON compliant: inf
