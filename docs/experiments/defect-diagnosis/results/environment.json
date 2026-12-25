@@ -1,0 +1,79 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "packages": {
+    "fastapi": "0.161.1",
+    "starlette": "1.9.0",
+    "pydantic": "2.14.1",
+    "SQLAlchemy": "2.1.6",
+    "asyncpg": "0.32.0",
+    "minio": "7.2.20"
+  },
+  "postgres": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "health": {
+    "status": "ok",
+    "checks": {
+      "postgresql": "ok",
+      "minio": "ok"
+    }
+  },
+  "images": {
+    "stylist-backend-release:1.0.1": "sha256:ab84b26a74f670f43b970f1e9b18ee7d21aacb7f8db7aab32d11ef004e1503d2",
+    "stylist-postgres-release:16": "sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb",
+    "stylist-minio-release:2025-09-07": "sha256:539a62b088cb7d451e29af6365f5f4d25b2f527eb908206652203a463bb1cb49"
+  },
+  "source_hashes": {
+    "before": {
+      "app/main.py": {
+        "actual_sha256": "a9f1bc5712bd106730ff80661c642d439d2e934f4a66daa96758e6ccb95f6e21",
+        "git_blob_sha256": "8f295a94b30d0f0dcfb846ac625a9be05ef8a357e3796c2576ac2fb49a125ba1",
+        "equal_after_newline_normalization": true
+      },
+      "app/schemas/feedback.py": {
+        "actual_sha256": "58763403ac8e1732f6ebaa51a2ee578964cede615fa33fd0d3146750272fc946",
+        "git_blob_sha256": "eec32064626d08fd43ec24a1249d9b4609e93b43d4cd6daba7e76a09ba578f2f",
+        "equal_after_newline_normalization": true
+      }
+    },
+    "after": {
+      "app/main.py": {
+        "actual_sha256": "5a9822ff4f198c47c7399bdf9494febdd4ac15cab4d1b58700d5ae858a34190f",
+        "git_blob_sha256": "acccffeff3561ef3d1eec6ca30b77bbac35b79d419f721c2097407bf905127f9",
+        "equal_after_newline_normalization": true
+      },
+      "app/schemas/feedback.py": {
+        "actual_sha256": "58763403ac8e1732f6ebaa51a2ee578964cede615fa33fd0d3146750272fc946",
+        "git_blob_sha256": "eec32064626d08fd43ec24a1249d9b4609e93b43d4cd6daba7e76a09ba578f2f",
+        "equal_after_newline_normalization": true
+      },
+      "app/request_diagnostics.py": {
+        "actual_sha256": "e204c79979c79691f8faae05e8aad4730b5af643553e63d5e1c6bbe9b5eb3dcb",
+        "git_blob_sha256": "49bd3b8cc6885374dc13627e5790aec8bc24bce31d55b630813aa4b5bc150438",
+        "equal_after_newline_normalization": true
+      }
+    }
+  },
+  "verified_normal_rows": [
+    {
+      "id": "fa04a32d-9ad5-4a90-ad21-020d2cfa66aa",
+      "name": "Lab",
+      "email": "lab@example.com",
+      "comment": "Useful service",
+      "linked_user": true
+    },
+    {
+      "id": "d9107340-5e8a-45d1-81af-844fb72d6614",
+      "name": "Lab",
+      "email": "lab@example.com",
+      "comment": "Useful service",
+      "linked_user": true
+    },
+    {
+      "id": "cb1af77b-54e9-4809-b876-1ac796e17870",
+      "name": "Lab",
+      "email": "lab@example.com",
+      "comment": "Useful service",
+      "linked_user": true
+    }
+  ]
+}

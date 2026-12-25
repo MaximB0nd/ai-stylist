@@ -1,0 +1,259 @@
+{
+  "version": "after",
+  "revision": "81b0014e79158d97a2409746fb5b70e6f655ce29",
+  "utc": "2026-12-25T10:54:28.048775+00:00",
+  "cases": [
+    {
+      "case": "A-overflow",
+      "repeat": 1,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":1e400}",
+      "sha256": "c15acb69c9dfe4bc773df1e5ae056c61d347d9a4eadbbbc872125ddb53f272f7",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "977e68599f124a95943b21a4cf188209",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "A-overflow",
+      "repeat": 2,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":1e400}",
+      "sha256": "c15acb69c9dfe4bc773df1e5ae056c61d347d9a4eadbbbc872125ddb53f272f7",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "5a05749163b44ff59a3a81ec57a9dc98",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "A-overflow",
+      "repeat": 3,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":1e400}",
+      "sha256": "c15acb69c9dfe4bc773df1e5ae056c61d347d9a4eadbbbc872125ddb53f272f7",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "f64d737840944a88bd3dd63c258205a9",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "B-number",
+      "repeat": 1,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":42}",
+      "sha256": "5f52af664dc9587ad67e0fac4b69357b8a5c5980d5fd1a85c124f7f301c89045",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "cb43c94f136c490d86a86ddb5dbd84a0",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "B-number",
+      "repeat": 2,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":42}",
+      "sha256": "5f52af664dc9587ad67e0fac4b69357b8a5c5980d5fd1a85c124f7f301c89045",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "87794ef9f5b5449da6323f9f66c54c7f",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "B-number",
+      "repeat": 3,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":42}",
+      "sha256": "5f52af664dc9587ad67e0fac4b69357b8a5c5980d5fd1a85c124f7f301c89045",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "1cbd99811c15426e8e104df63ba61a4d",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "C-normal",
+      "repeat": 1,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":\"Useful service\"}",
+      "sha256": "ebd1006799dbdfb4053ad446021f2acca0512008fb227cd7e3aec4a2679209b8",
+      "expected": 201,
+      "http": 201,
+      "feedback_delta": 1,
+      "request_id": "21c8b285a887419ca47d2ce896c10d3e",
+      "response": {
+        "id": "fa04a32d-9ad5-4a90-ad21-020d2cfa66aa",
+        "created_at": "2026-12-25T10:54:30.326725Z"
+      },
+      "passed": true
+    },
+    {
+      "case": "C-normal",
+      "repeat": 2,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":\"Useful service\"}",
+      "sha256": "ebd1006799dbdfb4053ad446021f2acca0512008fb227cd7e3aec4a2679209b8",
+      "expected": 201,
+      "http": 201,
+      "feedback_delta": 1,
+      "request_id": "abadf64f8fec4595a8907f11a0be52fc",
+      "response": {
+        "id": "d9107340-5e8a-45d1-81af-844fb72d6614",
+        "created_at": "2026-12-25T10:54:30.646396Z"
+      },
+      "passed": true
+    },
+    {
+      "case": "C-normal",
+      "repeat": 3,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":\"Useful service\"}",
+      "sha256": "ebd1006799dbdfb4053ad446021f2acca0512008fb227cd7e3aec4a2679209b8",
+      "expected": 201,
+      "http": 201,
+      "feedback_delta": 1,
+      "request_id": "1edce059c6f34e8fa46cd30838e1e0da",
+      "response": {
+        "id": "cb1af77b-54e9-4809-b876-1ac796e17870",
+        "created_at": "2026-12-25T10:54:30.928091Z"
+      },
+      "passed": true
+    },
+    {
+      "case": "D-negative",
+      "repeat": 1,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":-1e400}",
+      "sha256": "fbb9b4957553522a559abc3125941bc956bfa5b3e2e53d08c838058cd4e38634",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "a288fbffd5404ccea66d7a2838adfa2f",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "D-negative",
+      "repeat": 2,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":-1e400}",
+      "sha256": "fbb9b4957553522a559abc3125941bc956bfa5b3e2e53d08c838058cd4e38634",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "0486580469ac4cc6a8b52351cd10462a",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "D-negative",
+      "repeat": 3,
+      "input": "{\"name\":\"Lab\",\"email\":\"lab@example.com\",\"comment\":-1e400}",
+      "sha256": "fbb9b4957553522a559abc3125941bc956bfa5b3e2e53d08c838058cd4e38634",
+      "expected": 422,
+      "http": 422,
+      "feedback_delta": 0,
+      "request_id": "f4283ea7ab5e4e53beb098eac03d8910",
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "comment"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      },
+      "passed": true
+    }
+  ]
+}
