@@ -86,6 +86,48 @@ async def test_feedback_invalid_input(client, context, field, value):
     context.repo.create.assert_not_awaited()
 
 
+@pytest.mark.parametrize("value", ["1e400", "-1e400", "42", '{"nested":1e400}'])
+async def test_feedback_invalid_number_returns_safe_validation_response(client, context, value):
+    user_id = next(iter(context.users))
+    response = await client.post("/api/v1/feedback", content=(
+        '{"name":"Lab","email":"lab@example.com","comment":' + value + '}'
+    ), headers={**headers(user_id), "Content-Type": "application/json"})
+    assert response.status_code == 422
+    detail = response.json()["detail"][0]
+    assert detail == {"loc": ["body", "comment"], "msg": "Input should be a valid string",
+                      "type": "string_type"}
+    context.repo.create.assert_not_awaited()
+
+
+async def test_feedback_diagnostics_correlate_without_logging_content(client, context, caplog):
+    caplog.set_level("INFO", logger="app.request_diagnostics")
+    user_id = next(iter(context.users))
+    response = await client.post("/api/v1/feedback", json=VALID,
+                                 headers={**headers(user_id), "X-Request-ID": "client-controlled"})
+    request_id = response.headers["X-Request-ID"]
+    assert response.status_code == 201
+    assert request_id != "client-controlled"
+    assert f"request_id={request_id} stage=received" in caplog.text
+    assert f"request_id={request_id} stage=response status=201 validation_errors=0" in caplog.text
+    assert VALID["comment"] not in caplog.text
+    assert VALID["email"] not in caplog.text
+    assert "Bearer" not in caplog.text
+
+
+async def test_feedback_invalid_diagnostics_report_nonfinite_without_value(client, context, caplog):
+    caplog.set_level("INFO", logger="app.request_diagnostics")
+    user_id = next(iter(context.users))
+    response = await client.post("/api/v1/feedback", content=(
+        '{"name":"Lab","email":"lab@example.com","comment":1e400}'
+    ), headers={**headers(user_id), "Content-Type": "application/json"})
+    request_id = response.headers["X-Request-ID"]
+    assert len(request_id) == 32
+    assert f"request_id={request_id} stage=validation fields=comment errors=1 nonfinite=1" in caplog.text
+    assert f"request_id={request_id} stage=response status=422 validation_errors=1" in caplog.text
+    assert "lab@example.com" not in caplog.text
+    context.repo.create.assert_not_awaited()
+
+
 @pytest.mark.parametrize("field", ["name", "email", "comment"])
 async def test_feedback_required_fields(client, context, field):
     payload = {key: value for key, value in VALID.items() if key != field}

@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.request_diagnostics import FeedbackDiagnosticsMiddleware, log_validation, validation_details
 
 logger = logging.getLogger(__name__)
 
@@ -77,6 +78,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.add_middleware(FeedbackDiagnosticsMiddleware, path=f"{settings.API_V1_PREFIX}/feedback")
+
 
 
 @app.exception_handler(RequestValidationError)
@@ -91,9 +94,11 @@ async def validation_exception_handler(
             status_code=status.HTTP_400_BAD_REQUEST,
             content={"detail": "; ".join(error_msgs)},
         )
+    errors = exc.errors()
+    log_validation(request.scope, errors)
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-        content={"detail": exc.errors()},
+        content={"detail": validation_details(errors)},
     )
 
 
