@@ -1,0 +1,50 @@
+$ gdb -q -batch -ex set pagination off -ex set breakpoint pending on -ex break frontend_count_byte -ex run -ex bt 8 -ex info registers rdi rsi rdx rsp rbx rbp r12 r13 r14 r15 -ex x/gx $rsp -ex p/x ((long)$rsp & 15) -ex x/4bx $rdi -ex up -ex info locals -ex down -ex finish -ex p/u $rax -ex info registers rbx rbp r12 r13 r14 r15 -ex continue --args /usr/local/bin/python /work/src/frontend/labs/debug_execution/native_call.py /build/native/debug/libfrontend_assets.so --length 1
+Breakpoint 1 (frontend_count_byte) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+{"buffer": 140737341558560, "length": 1, "byte": 10}
+
+Breakpoint 1, frontend_count_byte () at /work/src/frontend/native/count_byte.asm:5
+5	    xor eax, eax
+#0  frontend_count_byte () at /work/src/frontend/native/count_byte.asm:5
+#1  0x00007ffff6fd11a2 in frontend_inspect_bytes (buffer=0x7ffff7400f20 "A\nB\n", length=1, value=10 '\n') at /work/src/frontend/native/asset_bridge.c:16
+#2  0x00007ffff738d6ce in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#3  0x00007ffff738c97e in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#4  0x00007ffff738d1ab in ffi_call () from /lib/x86_64-linux-gnu/libffi.so.8
+#5  0x00007ffff739f039 in ?? () from /usr/local/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+#6  0x00007ffff73a90e0 in ?? () from /usr/local/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+#7  0x00007ffff7b4fe46 in _PyObject_MakeTpCall () from /usr/local/bin/../lib/libpython3.12.so.1.0
+rdi            0x7ffff7400f20      140737341558560
+rsi            0x1                 1
+rdx            0xa                 10
+rsp            0x7fffffffe0a8      0x7fffffffe0a8
+rbx            0x7fffffffe278      140737488347768
+rbp            0x7fffffffe0e0      0x7fffffffe0e0
+r12            0x7fffffffe0f0      140737488347376
+r13            0x7fffffffe298      140737488347800
+r14            0x7fffffffe380      140737488348032
+r15            0x7fffffffe030      140737488347184
+0x7fffffffe0a8:	0x00007ffff6fd11a2
+$1 = 0x8
+0x7ffff7400f20:	0x41	0x0a	0x42	0x0a
+#1  0x00007ffff6fd11a2 in frontend_inspect_bytes (buffer=0x7ffff7400f20 "A\nB\n", length=1, value=10 '\n') at /work/src/frontend/native/asset_bridge.c:16
+16	    matches = frontend_count_byte(buffer, available, value);
+__PRETTY_FUNCTION__ = "frontend_inspect_bytes"
+available = 1
+matches = 0
+#0  frontend_count_byte () at /work/src/frontend/native/count_byte.asm:5
+5	    xor eax, eax
+0x00007ffff6fd11a2 in frontend_inspect_bytes (buffer=0x7ffff7400f20 "A\nB\n", length=1, value=10 '\n') at /work/src/frontend/native/asset_bridge.c:16
+16	    matches = frontend_count_byte(buffer, available, value);
+$2 = 0
+rbx            0x7fffffffe278      140737488347768
+rbp            0x7fffffffe0e0      0x7fffffffe0e0
+r12            0x7fffffffe0f0      140737488347376
+r13            0x7fffffffe298      140737488347800
+r14            0x7fffffffe380      140737488348032
+r15            0x7fffffffe030      140737488347184
+{"result": 0, "expected": 0, "passed": true}
+[Inferior 1 (process 44) exited normally]
+Function "frontend_count_byte" not defined.
+
+exit=0

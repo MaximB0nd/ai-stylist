@@ -1,0 +1,98 @@
+✔ album choices reuse the selected questionnaire illustration (2.7021ms)
+✔ casual style is shown with the Russian label (0.2735ms)
+✔ unknown stored values are shown without inventing a selection image (0.1915ms)
+✔ generation sends the actual files with REST field names and gender (32.7466ms)
+✔ multipart keeps browser boundary and includes bearer token (3.6951ms)
+✔ transient failure preserves the session and does not repeat POST (0.8599ms)
+✔ API validation errors reach the form (0.5139ms)
+✔ gallery limits concurrent detail requests and respects home limit (48.3887ms)
+✔ photo links reject executable schemes (0.5805ms)
+✔ photo image/jpeg with 1 bytes is accepted (1.6415ms)
+✔ photo image/jpeg with 10485759 bytes is accepted (0.1462ms)
+✔ photo image/jpeg with 10485760 bytes is accepted (0.0775ms)
+✔ photo image/png with 1 bytes is accepted (0.0591ms)
+✔ photo image/png with 10485759 bytes is accepted (0.1327ms)
+✔ photo image/png with 10485760 bytes is accepted (1.2628ms)
+✔ photo image/webp with 1 bytes is accepted (0.1462ms)
+✔ photo image/webp with 10485759 bytes is accepted (0.0986ms)
+✔ photo image/webp with 10485760 bytes is accepted (0.1545ms)
+✔ photo above 10 MiB (10485761 bytes) is rejected (0.3311ms)
+✔ photo above 10 MiB (10486784 bytes) is rejected (0.0933ms)
+✔ empty photo is rejected at the lower boundary (0.1717ms)
+✔ unsupported MIME type image/gif is rejected (0.1736ms)
+✔ unsupported MIME type image/svg+xml is rejected (0.1157ms)
+✔ unsupported MIME type application/octet-stream is rejected (0.069ms)
+✔ unsupported MIME type (empty) is rejected (0.0836ms)
+✔ a selection of two files is rejected even if its first file is valid (0.1995ms)
+✔ one unsupported file reports its type error (0.1194ms)
+✔ one empty file reports its size error (0.0816ms)
+✔ no file selected causes no error before form submission (0.0895ms)
+✔ missing age is optional before submission and required on submission (0.2079ms)
+✔ missing height is optional before submission and required on submission (0.0649ms)
+✔ bad numeric input takes priority over a missing value (0.1233ms)
+✔ rangeUnderflow reports the field's own limits (0.1308ms)
+✔ rangeOverflow reports the field's own limits (0.0851ms)
+✔ fractional measurement is rejected (0.0892ms)
+✔ valid measurement has no error (0.1266ms)
+✔ production: normal (3.0329ms)
+✔ production: boundary (0.2057ms)
+✔ production: oversize (0.1613ms)
+✔ production: empty (0.1135ms)
+✔ production: unsupported (0.1952ms)
+✔ production: multiple (0.1539ms)
+✔ production: untouched (0.1383ms)
+✔ fixed test replacement: normal (0.2026ms)
+✔ fixed test replacement: boundary (0.1573ms)
+✔ fixed test replacement: oversize (0.1214ms)
+✔ fixed test replacement: empty (1.6865ms)
+✔ fixed test replacement: unsupported (0.1186ms)
+✔ fixed test replacement: multiple (0.0883ms)
+✔ fixed test replacement: untouched (0.1204ms)
+✔ accepted generation is scoped to its account and can be removed (5.7175ms)
+✔ expired and malformed entries do not appear (0.3188ms)
+✔ accepts nonempty image/jpeg files (1.1677ms)
+✔ accepts nonempty image/png files (0.1622ms)
+✔ accepts nonempty image/webp files (0.0818ms)
+✔ accepts the exact 10 MiB boundary (0.0873ms)
+✔ rejects a file one byte over the limit (0.2109ms)
+✔ rejects empty files (0.1415ms)
+✔ rejects other and missing media types even with an image extension (0.1392ms)
+✔ does not flag an untouched empty field before submission (0.1498ms)
+✔ identifies each missing measurement by name (0.1535ms)
+✔ reports invalid numeric text before submission (0.1256ms)
+✔ names the out-of-range field and its bounds (0.216ms)
+✔ requires integer measurements (0.1808ms)
+✔ rejects multiple dropped photos instead of silently choosing one (0.163ms)
+✔ profile preferences fall back to frontend defaults (1.8132ms)
+✔ profile preferences preserve supported boolean values (0.1668ms)
+✔ stored auth session normalizes token data (0.4092ms)
+✔ authorized user data populates the profile view (18.9325ms)
+✔ profile form inputs receive authorized user data (0.4085ms)
+ℹ tests 70
+ℹ suites 0
+ℹ pass 70
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 223.7237
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                       | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ src                        |        |          |         | 
+ℹ  frontend                  |        |          |         | 
+ℹ   public                   |        |          |         | 
+ℹ    js                      |        |          |         | 
+ℹ     pages                  |        |          |         | 
+ℹ      album.js              |  12.50 |    85.71 |   11.11 | 20-22 24-35 37-47 49-72 74-99 101-231 237-242 245-248
+ℹ      api.js                |  83.67 |    61.90 |   60.00 | 18-20 33-37
+ℹ      auth.js               |   8.17 |   100.00 |    0.00 | 6-8 10-20 23-29 31-33 35-45 47-50 52-60 62-84 86-96 98-113 116-125 127-134 137-154 156-180 182-216 219-243 245-258 260-264 266-270 272-277 279-285 287-300 302-306 308-313 315-318 320-362 364-391 393-403 405-412 414-421 423-429 431-436 438-455 457-471 473-492 494-509 511-545 548-575
+ℹ      backend.js            |  18.95 |    70.00 |   23.08 | 7-12 32-33 39-41 43-62 64-83 85-133 141-181 183-209 212-239 244-248
+ℹ      generation-pending.js |  88.89 |    66.67 |   83.33 | 15-16 26-27
+ℹ      generation.js         |  13.24 |   100.00 |   57.14 | 57-459 465-470 473-476
+ℹ      profile.js            |  31.15 |   100.00 |   20.00 | 15-21 23-25 28-39 42-61
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                  |  17.55 |    75.21 |   20.49 | 
+ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

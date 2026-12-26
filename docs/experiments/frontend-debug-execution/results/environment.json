@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-26",
+  "baseline": "422997977b02c4298c2d4a6bdd88e17bf3f32bea",
+  "fixed_product": "e0db688fcfd16c8fcf8a808b3279580780b76e62",
+  "node": "v24.19.0",
+  "browser": "159.0.4402.78",
+  "source_hashes": {
+    "src/frontend/public/js/pages/layout.js": "19c5e0c35d863d3e60c81b01b7a3730e381567a4846b573ffbf39ed3440bff15",
+    "src/frontend/public/js/main.js": "45e1b288433e0547f5147cddebcf333e6055c27d736c356c3970d509a8484502",
+    "src/frontend/native/count_byte.asm": "b9802ca19e46334cf0c301442efdb3258b3249f322a7be32c9f6768a3f4302c1",
+    "src/frontend/native/asset_bridge.c": "73ec2fb167e657ca61fc5480b835b46943d5bdfb7201c7ebadb7da8be519056c"
+  },
+  "abi_verified": {
+    "entry_rsp_mod_16": 8,
+    "normal_result": 2,
+    "short_result": 0,
+    "callee_saved_unchanged": true
+  },
+  "images": {
+    "ai-stylist-frontend:latest": "sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3",
+    "stylist-debug-pz05:latest": "sha256:e678b5940023e90f1b562d4eb21d1f3d545000c13645c2d7019eac133f0dc71e"
+  },
+  "frontend": {
+    "python": "3.14.9",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41"
+  }
+}

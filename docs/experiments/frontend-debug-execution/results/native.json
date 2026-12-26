@@ -1,0 +1,154 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "functional": {
+    "debug": [
+      {
+        "case": "empty",
+        "length": 0,
+        "byte": 10,
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "one",
+        "length": 1,
+        "byte": 10,
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "case": "absent",
+        "length": 2,
+        "byte": 10,
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+      },
+      {
+        "case": "binary",
+        "length": 3,
+        "byte": 0,
+        "expected": 2,
+        "actual": 2,
+        "passed": true,
+        "sha256": "0561374e75d21135ef4df8565a9e09c93257944df311c37bd6c2a6e9f6fbf0ad"
+      },
+      {
+        "case": "changed-byte",
+        "length": 4,
+        "byte": 65,
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712"
+      },
+      {
+        "case": "public/css/pages/info.css",
+        "length": 10288,
+        "byte": 10,
+        "expected": 524,
+        "actual": 524,
+        "passed": true,
+        "sha256": "20ed156855b4723442411503ac32aafa8767c2553d47ca84ea291c429ce0e86a"
+      },
+      {
+        "case": "public/js/pages/layout.js",
+        "length": 3568,
+        "byte": 10,
+        "expected": 111,
+        "actual": 111,
+        "passed": true,
+        "sha256": "19c5e0c35d863d3e60c81b01b7a3730e381567a4846b573ffbf39ed3440bff15"
+      }
+    ],
+    "release": [
+      {
+        "case": "empty",
+        "length": 0,
+        "byte": 10,
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "one",
+        "length": 1,
+        "byte": 10,
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "case": "absent",
+        "length": 2,
+        "byte": 10,
+        "expected": 0,
+        "actual": 0,
+        "passed": true,
+        "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153"
+      },
+      {
+        "case": "binary",
+        "length": 3,
+        "byte": 0,
+        "expected": 2,
+        "actual": 2,
+        "passed": true,
+        "sha256": "0561374e75d21135ef4df8565a9e09c93257944df311c37bd6c2a6e9f6fbf0ad"
+      },
+      {
+        "case": "changed-byte",
+        "length": 4,
+        "byte": 65,
+        "expected": 1,
+        "actual": 1,
+        "passed": true,
+        "sha256": "daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712"
+      },
+      {
+        "case": "public/css/pages/info.css",
+        "length": 10288,
+        "byte": 10,
+        "expected": 524,
+        "actual": 524,
+        "passed": true,
+        "sha256": "20ed156855b4723442411503ac32aafa8767c2553d47ca84ea291c429ce0e86a"
+      },
+      {
+        "case": "public/js/pages/layout.js",
+        "length": 3568,
+        "byte": 10,
+        "expected": 111,
+        "actual": 111,
+        "passed": true,
+        "sha256": "19c5e0c35d863d3e60c81b01b7a3730e381567a4846b573ffbf39ed3440bff15"
+      }
+    ]
+  },
+  "invalid": {
+    "debug": {
+      "exit": -6,
+      "stdout": "{\"buffer\": null, \"length\": 1, \"byte\": 10}\n",
+      "stderr": "python: /work/src/frontend/native/asset_bridge.c:10: frontend_inspect_bytes: Assertion `buffer != NULL || length == 0' failed.\n"
+    },
+    "release": {
+      "exit": 0,
+      "stdout": "{\"buffer\": null, \"length\": 1, \"byte\": 10}\n{\"result\": 18446744073709551615, \"expected\": 18446744073709551615, \"passed\": true}\n",
+      "stderr": ""
+    }
+  },
+  "tools": {
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "gdb": "GNU gdb (Debian 16.3-1) 16.3",
+    "nasm": "NASM version 2.16.03",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44"
+  }
+}

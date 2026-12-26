@@ -1,0 +1,7 @@
+$ /usr/local/bin/python /work/src/frontend/labs/debug_execution/build_native.py /build/native
+nasm -f elf64 -g -F dwarf /work/src/frontend/native/count_byte.asm -o /build/native/debug/count_byte.o
+gcc -shared -fPIC -Wall -Wextra -Werror -O0 -g /work/src/frontend/native/asset_bridge.c /build/native/debug/count_byte.o -o /build/native/debug/libfrontend_assets.so
+nasm -f elf64 /work/src/frontend/native/count_byte.asm -o /build/native/release/count_byte.o
+gcc -shared -fPIC -Wall -Wextra -Werror -O2 -DNDEBUG /work/src/frontend/native/asset_bridge.c /build/native/release/count_byte.o -o /build/native/release/libfrontend_assets.so
+
+exit=0

@@ -1,0 +1,11 @@
+before #1 #privacy-section-1 -> #privacy-section-4 pass=false
+before #1 #privacy-section-9 -> #privacy-section-4 pass=false
+before #1 #privacy-section-21 -> #privacy-section-21 pass=true
+before #2 #privacy-section-1 -> #privacy-section-4 pass=false
+before #2 #privacy-section-9 -> #privacy-section-4 pass=false
+before #2 #privacy-section-21 -> #privacy-section-21 pass=true
+before #3 #privacy-section-1 -> #privacy-section-4 pass=false
+before #3 #privacy-section-9 -> #privacy-section-4 pass=false
+before #3 #privacy-section-21 -> #privacy-section-21 pass=true
+
+exit=1
