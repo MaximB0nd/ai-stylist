@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parents[4]
-RESULTS = ROOT / 'docs/experiments/frontend-defect-diagnosis/results'
+RESULTS = ROOT / 'docs/experiments/frontend-defect-diagnosis-v2/results'
 
 
 def load(name):
@@ -18,7 +18,7 @@ def main():
     parser.add_argument('section', choices=['reproduce', 'trace', 'compare', 'diagnostics'])
     args = parser.parse_args()
     environment = load('environment.json')
-    print('MDK01.04 PZ06 SIMONENKO - SAVED REAL HISTORICAL PROTOCOL')
+    print('MDK01.04 PZ06 SIMONENKO - SAVED REAL BOUNDARY-DEFECT PROTOCOL')
     print('Recorded UTC:', environment['started_utc'])
     print('BEFORE:', environment['before'])
     if args.section == 'reproduce':
@@ -30,20 +30,19 @@ def main():
         print('JS errors:', data['errors'], '| source SHA256:', data['scriptSHA256'])
     elif args.section == 'trace':
         data = load('trace.json')
-        row = next(r for r in data['pauses'] if r['mode'] == 'conditional')
+        row = data['pauses'][0]
         print('Actual CDP Debugger.paused; breakpoint line:', data['breakpointLine'])
         for frame in row['frames'][:3]:
             print('FRAME', frame['function'], 'line', frame['line'])
         state = row['state']
-        print('hash=', state['hash'], 'sectionId=', state['sectionId'], 'scrollY=', state['scrollY'])
-        for section in state['sections']:
-            if section['id'] in ('privacy-section-1', state['sectionId']):
-                print('SECTION', section)
-        for entry in row['entries'] or []:
-            if entry['id'] in ('privacy-section-1', state['sectionId']):
-                print('OBSERVER', entry)
+        print('hash=', state['hash'], 'selectedId=', state['selectedId'])
+        print('atBottom=', state['atBottom'], 'scrollY=', state['scrollY'])
+        print('height=', state['height'], 'documentHeight=', state['documentHeight'], 'remainingScroll=', state['remainingScroll'])
+        print('targetTop=', state['targetTop'], 'CSS offset=', state['targetOffset'])
+        for sample in data['samples']:
+            print('after', sample['afterMs'], 'ms:', sample['current'], 'scrollY=', sample['scrollY'])
     elif args.section == 'compare':
-        print('Historical fix:', environment['historical_fix'])
+        print('AFTER:', environment['after_revision'])
         for version in ('before', 'after'):
             data = load(version + '.json')
             for row in data['cases'][:3]:
@@ -55,17 +54,18 @@ def main():
                 print(run['name'], 'exit=', run['actual_exit'], 'expected=', run['expected_exit'])
         for name in ('unit-tests.log', 'python-tests.log'):
             for line in (RESULTS / name).read_text(encoding='utf-8').splitlines():
-                if any(key in line for key in ('tests 76', 'pass 76', 'fail 0', 'Ran ', 'OK')):
+                if any(key in line for key in ('tests 82', 'pass 82', 'fail 0', 'Ran ', 'OK')):
                     print(line.lstrip('\u2139 '))
     else:
         for version in ('instrumented', 'after'):
             data = load(version + '-diagnostics.json')
             print('\nVERSION', version, 'source SHA256=', data['scriptSHA256'])
-            for row in [data['cases'][0], data['cases'][2]]:
-                print('TARGET', row['expected'], 'DOM=', row['current'])
-                for record in row['records']:
-                    if record['stage'] in ('anchor', 'settled'):
-                        print(json.dumps(record, ensure_ascii=False))
+            for row in data['cases'][:3]:
+                record = next(r for r in row['records'] if r['stage'] == 'settled')
+                print('operation=', record['operation'], 'stage=', record['stage'],
+                      'target=', record['targetId'], 'selected=', record['selectedId'], 'matched=', record['matched'])
+                print('  remainingScroll=', record['remainingScroll'], 'targetGap=', record['targetGap'],
+                      'targetTop=', record['targetTop'], 'offset=', record['offset'])
         print('Default off: records=', load('after.json')['diagnosticsCount'])
 
 

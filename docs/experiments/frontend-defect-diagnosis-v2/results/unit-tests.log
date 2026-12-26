@@ -1,0 +1,110 @@
+✔ album choices reuse the selected questionnaire illustration (3.5659ms)
+✔ casual style is shown with the Russian label (0.3142ms)
+✔ unknown stored values are shown without inventing a selection image (0.1914ms)
+✔ generation sends the actual files with REST field names and gender (65.0662ms)
+✔ multipart keeps browser boundary and includes bearer token (10.3549ms)
+✔ transient failure preserves the session and does not repeat POST (0.9478ms)
+✔ API validation errors reach the form (0.9546ms)
+✔ gallery limits concurrent detail requests and respects home limit (45.4201ms)
+✔ photo links reject executable schemes (0.3351ms)
+✔ photo image/jpeg with 1 bytes is accepted (2.5149ms)
+✔ photo image/jpeg with 10485759 bytes is accepted (0.2286ms)
+✔ photo image/jpeg with 10485760 bytes is accepted (0.1506ms)
+✔ photo image/png with 1 bytes is accepted (0.1139ms)
+✔ photo image/png with 10485759 bytes is accepted (0.1691ms)
+✔ photo image/png with 10485760 bytes is accepted (1.5597ms)
+✔ photo image/webp with 1 bytes is accepted (0.2028ms)
+✔ photo image/webp with 10485759 bytes is accepted (0.1431ms)
+✔ photo image/webp with 10485760 bytes is accepted (0.1913ms)
+✔ photo above 10 MiB (10485761 bytes) is rejected (0.8667ms)
+✔ photo above 10 MiB (10486784 bytes) is rejected (0.1641ms)
+✔ empty photo is rejected at the lower boundary (0.2439ms)
+✔ unsupported MIME type image/gif is rejected (0.3007ms)
+✔ unsupported MIME type image/svg+xml is rejected (0.1331ms)
+✔ unsupported MIME type application/octet-stream is rejected (0.0784ms)
+✔ unsupported MIME type (empty) is rejected (0.0784ms)
+✔ a selection of two files is rejected even if its first file is valid (0.3314ms)
+✔ one unsupported file reports its type error (0.1924ms)
+✔ one empty file reports its size error (0.1784ms)
+✔ no file selected causes no error before form submission (0.1571ms)
+✔ missing age is optional before submission and required on submission (0.3193ms)
+✔ missing height is optional before submission and required on submission (0.2276ms)
+✔ bad numeric input takes priority over a missing value (0.1615ms)
+✔ rangeUnderflow reports the field's own limits (0.1863ms)
+✔ rangeOverflow reports the field's own limits (0.1102ms)
+✔ fractional measurement is rejected (0.1445ms)
+✔ valid measurement has no error (0.2023ms)
+✔ production: normal (4.1448ms)
+✔ production: boundary (0.2642ms)
+✔ production: oversize (0.1736ms)
+✔ production: empty (0.1378ms)
+✔ production: unsupported (0.2122ms)
+✔ production: multiple (0.212ms)
+✔ production: untouched (0.1887ms)
+✔ fixed test replacement: normal (0.2715ms)
+✔ fixed test replacement: boundary (0.1903ms)
+✔ fixed test replacement: oversize (0.1511ms)
+✔ fixed test replacement: empty (0.1306ms)
+✔ fixed test replacement: unsupported (0.1973ms)
+✔ fixed test replacement: multiple (0.2064ms)
+✔ fixed test replacement: untouched (0.1735ms)
+✔ accepted generation is scoped to its account and can be removed (6.6343ms)
+✔ expired and malformed entries do not appear (0.3639ms)
+✔ accepts nonempty image/jpeg files (7.1336ms)
+✔ accepts nonempty image/png files (0.2591ms)
+✔ accepts nonempty image/webp files (0.1812ms)
+✔ accepts the exact 10 MiB boundary (0.1921ms)
+✔ rejects a file one byte over the limit (0.4038ms)
+✔ rejects empty files (0.212ms)
+✔ rejects other and missing media types even with an image extension (0.2428ms)
+✔ does not flag an untouched empty field before submission (0.2583ms)
+✔ identifies each missing measurement by name (0.2569ms)
+✔ reports invalid numeric text before submission (0.2973ms)
+✔ names the out-of-range field and its bounds (0.2407ms)
+✔ requires integer measurements (2.1623ms)
+✔ rejects multiple dropped photos instead of silently choosing one (0.3537ms)
+✔ disabled diagnostics emits nothing and starts no timers (3.7724ms)
+✔ settled selection distinguishes the historical mismatch (0.7172ms)
+✔ a transient mismatch is superseded by a correct settled selection (0.2869ms)
+✔ new anchor operation gets a new correlation ID (0.617ms)
+✔ diagnostics allowlists output fields and rejects arbitrary section IDs (0.4121ms)
+✔ dispose cancels delayed output and ignores subsequent events (0.2386ms)
+✔ clamped native anchor keeps the requested section 13 (2.1185ms)
+✔ clamped native anchor keeps the requested section 17 (0.2603ms)
+✔ manual scrolling at the bottom selects the last section (0.2189ms)
+✔ the normal last-section anchor remains selected (0.2592ms)
+✔ outside the document boundary CSS geometry determines the current section (0.255ms)
+✔ empty section lists have no selection (0.1879ms)
+✔ profile preferences fall back to frontend defaults (3.0822ms)
+✔ profile preferences preserve supported boolean values (0.3114ms)
+✔ stored auth session normalizes token data (0.467ms)
+✔ authorized user data populates the profile view (80.3656ms)
+✔ profile form inputs receive authorized user data (0.5477ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 447.6555
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                      | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ public                    |        |          |         |
+ℹ  js                       |        |          |         |
+ℹ   pages                   |        |          |         |
+ℹ    album.js               |  12.50 |    85.71 |   11.11 | 20-22 24-35 37-47 49-72 74-99 101-231 237-242 245-248
+ℹ    api.js                 |  83.67 |    61.90 |   60.00 | 18-20 33-37
+ℹ    auth.js                |  20.52 |    56.00 |   20.51 | 6-8 12-13 27-28 31-33 35-45 47-50 52-60 62-84 100-101 105-106 151-152 156-180 182-216 219-243 245-258 260-264 266-270 272-277 279-285 287-300 302-306 308-313 315-318 320-362 364-391 393-403 405-412 414-421 423-429 431-436 438-455 457-471 473-492 494-509 511-545 548-575
+ℹ    backend.js             |  18.95 |    70.00 |   23.08 | 7-12 32-33 39-41 43-62 64-83 85-133 141-181 183-209 212-239 244-248
+ℹ    generation-pending.js  |  88.89 |    66.67 |   83.33 | 15-16 26-27
+ℹ    generation.js          |  13.24 |   100.00 |   57.14 | 57-459 465-470 473-476
+ℹ    privacy_diagnostics.js |  56.70 |    90.91 |   83.33 | 56-97
+ℹ    privacy_selection.js   | 100.00 |    92.86 |  100.00 |
+ℹ    profile.js             |  31.15 |   100.00 |   20.00 | 15-21 23-25 28-39 42-61
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                 |  19.56 |    79.08 |   27.74 |
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

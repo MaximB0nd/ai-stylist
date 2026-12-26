@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-12-26T20:51:47.728548+00:00",
+  "host": "Windows-11-10.0.26300-SP0",
+  "node": "v24.19.0",
+  "docker": "29.7.2",
+  "compose": "5.4.0",
+  "frontend_python": "Python 3.14.9",
+  "playwright_module": "playwright",
+  "before": "2b0a1e8d63fb44310c5644e15690d8eb268be494",
+  "after_revision": "8b24a6b8cc2a89047cfdb7f99877cf82e6a2652b"
+}

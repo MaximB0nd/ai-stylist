@@ -1,0 +1,105 @@
+{
+  "startedUTC": "2026-12-26T20:30:57.908Z",
+  "baseline": "2b0a1e8d63fb44310c5644e15690d8eb268be494",
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "links": [
+    "#privacy-section-1",
+    "#privacy-section-4",
+    "#privacy-section-9",
+    "#privacy-section-13",
+    "#privacy-section-17",
+    "#privacy-section-21"
+  ],
+  "cases": [
+    {
+      "target": "#privacy-section-1",
+      "hash": "#privacy-section-1",
+      "current": [
+        "#privacy-section-1"
+      ],
+      "targetExists": true,
+      "targetTop": 100.375,
+      "offset": "100px",
+      "scrollY": 187,
+      "height": 768,
+      "documentHeight": 2228,
+      "passed": true
+    },
+    {
+      "target": "#privacy-section-4",
+      "hash": "#privacy-section-4",
+      "current": [
+        "#privacy-section-4"
+      ],
+      "targetExists": true,
+      "targetTop": 100.046875,
+      "offset": "100px",
+      "scrollY": 350,
+      "height": 768,
+      "documentHeight": 2228,
+      "passed": true
+    },
+    {
+      "target": "#privacy-section-9",
+      "hash": "#privacy-section-9",
+      "current": [
+        "#privacy-section-9"
+      ],
+      "targetExists": true,
+      "targetTop": 99.75,
+      "offset": "100px",
+      "scrollY": 795,
+      "height": 768,
+      "documentHeight": 2228,
+      "passed": true
+    },
+    {
+      "target": "#privacy-section-13",
+      "hash": "#privacy-section-13",
+      "current": [
+        "#privacy-section-13"
+      ],
+      "targetExists": true,
+      "targetTop": 99.984375,
+      "offset": "100px",
+      "scrollY": 1110,
+      "height": 768,
+      "documentHeight": 2228,
+      "passed": true
+    },
+    {
+      "target": "#privacy-section-17",
+      "hash": "#privacy-section-17",
+      "current": [
+        "#privacy-section-17"
+      ],
+      "targetExists": true,
+      "targetTop": 100.03125,
+      "offset": "100px",
+      "scrollY": 1379,
+      "height": 768,
+      "documentHeight": 2228,
+      "passed": true
+    },
+    {
+      "target": "#privacy-section-21",
+      "hash": "#privacy-section-21",
+      "current": [
+        "#privacy-section-21"
+      ],
+      "targetExists": true,
+      "targetTop": 288.078125,
+      "offset": "100px",
+      "scrollY": 1460,
+      "height": 768,
+      "documentHeight": 2228,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "sourceSHA256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1"
+}

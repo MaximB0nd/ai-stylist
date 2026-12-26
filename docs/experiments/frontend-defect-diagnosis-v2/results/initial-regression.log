@@ -1,0 +1,10 @@
+before repeat=1 target=#privacy-section-13 current=#privacy-section-21 passed=false
+before repeat=1 target=#privacy-section-17 current=#privacy-section-21 passed=false
+before repeat=1 target=#privacy-section-21 current=#privacy-section-21 passed=true
+before repeat=2 target=#privacy-section-13 current=#privacy-section-21 passed=false
+before repeat=2 target=#privacy-section-17 current=#privacy-section-21 passed=false
+before repeat=2 target=#privacy-section-21 current=#privacy-section-21 passed=true
+before repeat=3 target=#privacy-section-13 current=#privacy-section-21 passed=false
+before repeat=3 target=#privacy-section-17 current=#privacy-section-21 passed=false
+before repeat=3 target=#privacy-section-21 current=#privacy-section-21 passed=true
+Checks: 3/9; pageerrors=0; diagnostics=0

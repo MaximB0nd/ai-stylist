@@ -1,0 +1,13 @@
+MDK01.04 PZ06 SIMONENKO - SAVED REAL BOUNDARY-DEFECT PROTOCOL
+Recorded UTC: 2026-12-26T20:51:47.728548+00:00
+BEFORE: 2b0a1e8d63fb44310c5644e15690d8eb268be494
+Actual CDP Debugger.paused; breakpoint line: 75
+FRAME updateCurrent line 75
+FRAME (callback) line 82
+hash= #privacy-section-17 selectedId= privacy-section-21
+atBottom= True scrollY= 987
+height= 1080 documentHeight= 2067 remainingScroll= 0
+targetTop= 376.5625 CSS offset= 100px
+after 300 ms: ['#privacy-section-21'] scrollY= 987
+after 1000 ms: ['#privacy-section-21'] scrollY= 987
+after 1500 ms: ['#privacy-section-21'] scrollY= 987

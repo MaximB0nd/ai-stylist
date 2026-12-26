@@ -1,0 +1,19 @@
+after repeat=1 target=#privacy-section-13 current=#privacy-section-13 passed=true
+[{"operation":"privacy-1","stage":"settled","targetId":"privacy-section-13","selectedId":"privacy-section-13","targetTop":130.609,"selectedTop":130.609,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":30.609,"matched":true}]
+after repeat=1 target=#privacy-section-17 current=#privacy-section-17 passed=true
+[{"operation":"privacy-2","stage":"settled","targetId":"privacy-section-17","selectedId":"privacy-section-17","targetTop":376.563,"selectedTop":376.563,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":276.563,"matched":true}]
+after repeat=1 target=#privacy-section-21 current=#privacy-section-21 passed=true
+[{"operation":"privacy-3","stage":"settled","targetId":"privacy-section-21","selectedId":"privacy-section-21","targetTop":622.516,"selectedTop":622.516,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":522.516,"matched":true}]
+after repeat=2 target=#privacy-section-13 current=#privacy-section-13 passed=true
+[{"operation":"privacy-1","stage":"settled","targetId":"privacy-section-13","selectedId":"privacy-section-13","targetTop":130.609,"selectedTop":130.609,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":30.609,"matched":true}]
+after repeat=2 target=#privacy-section-17 current=#privacy-section-17 passed=true
+[{"operation":"privacy-2","stage":"settled","targetId":"privacy-section-17","selectedId":"privacy-section-17","targetTop":376.563,"selectedTop":376.563,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":276.563,"matched":true}]
+after repeat=2 target=#privacy-section-21 current=#privacy-section-21 passed=true
+[{"operation":"privacy-3","stage":"settled","targetId":"privacy-section-21","selectedId":"privacy-section-21","targetTop":622.516,"selectedTop":622.516,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":522.516,"matched":true}]
+after repeat=3 target=#privacy-section-13 current=#privacy-section-13 passed=true
+[{"operation":"privacy-1","stage":"settled","targetId":"privacy-section-13","selectedId":"privacy-section-13","targetTop":130.609,"selectedTop":130.609,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":30.609,"matched":true}]
+after repeat=3 target=#privacy-section-17 current=#privacy-section-17 passed=true
+[{"operation":"privacy-2","stage":"settled","targetId":"privacy-section-17","selectedId":"privacy-section-17","targetTop":376.563,"selectedTop":376.563,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":276.563,"matched":true}]
+after repeat=3 target=#privacy-section-21 current=#privacy-section-21 passed=true
+[{"operation":"privacy-3","stage":"settled","targetId":"privacy-section-21","selectedId":"privacy-section-21","targetTop":622.516,"selectedTop":622.516,"offset":100,"scrollY":987,"remainingScroll":0,"targetGap":522.516,"matched":true}]
+Checks: 9/9; pageerrors=0; diagnostics=27

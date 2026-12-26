@@ -1,0 +1,10 @@
+{
+  "version": "instrumented",
+  "baseline": "2b0a1e8d63fb44310c5644e15690d8eb268be494",
+  "source_revision": "2b0a1e8d63fb44310c5644e15690d8eb268be494",
+  "port": 15117,
+  "image": "sha256:aed5a0ffbf9ca5456899f3d211b04266c55508bf0b399713b538138eb1375096",
+  "layout_sha256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1",
+  "original_layout_sha256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1",
+  "selection_algorithm_unchanged": true
+}

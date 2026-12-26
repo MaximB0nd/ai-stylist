@@ -1,0 +1,87 @@
+[
+  {
+    case: 'direct-hash-17',
+    expected: '#privacy-section-17',
+    actual: '#privacy-section-17',
+    passed: true
+  },
+  {
+    case: 'same-bottom-new-anchor-13',
+    expected: '#privacy-section-13',
+    actual: '#privacy-section-13',
+    passed: true
+  },
+  {
+    case: 'repeat-same-anchor-13',
+    expected: '#privacy-section-13',
+    actual: '#privacy-section-13',
+    passed: true
+  },
+  {
+    case: 'manual-wheel-top',
+    expected: '#privacy-section-1',
+    actual: '#privacy-section-1',
+    passed: true
+  },
+  {
+    case: 'manual-wheel-bottom',
+    expected: '#privacy-section-21',
+    actual: '#privacy-section-21',
+    passed: true
+  },
+  {
+    case: 'anchor-after-manual-scroll',
+    expected: '#privacy-section-17',
+    actual: '#privacy-section-17',
+    passed: true
+  },
+  {
+    case: 'manual-key-end',
+    expected: '#privacy-section-21',
+    actual: '#privacy-section-21',
+    passed: true
+  },
+  {
+    case: 'standard-viewport-1',
+    expected: '#privacy-section-1',
+    actual: '#privacy-section-1',
+    passed: true
+  },
+  {
+    case: 'standard-viewport-4',
+    expected: '#privacy-section-4',
+    actual: '#privacy-section-4',
+    passed: true
+  },
+  {
+    case: 'standard-viewport-9',
+    expected: '#privacy-section-9',
+    actual: '#privacy-section-9',
+    passed: true
+  },
+  {
+    case: 'standard-viewport-13',
+    expected: '#privacy-section-13',
+    actual: '#privacy-section-13',
+    passed: true
+  },
+  {
+    case: 'standard-viewport-17',
+    expected: '#privacy-section-17',
+    actual: '#privacy-section-17',
+    passed: true
+  },
+  {
+    case: 'standard-viewport-21',
+    expected: '#privacy-section-21',
+    actual: '#privacy-section-21',
+    passed: true
+  },
+  {
+    case: 'navigate-away-and-back',
+    expected: '#privacy-section-17',
+    actual: '#privacy-section-17',
+    passed: true
+  }
+]
+Extra checks: 14 pageerrors: 0

@@ -1,0 +1,89 @@
+{
+  "recordedUTC": "2026-12-26T20:52:57.371Z",
+  "baseline": "2b0a1e8d63fb44310c5644e15690d8eb268be494",
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "breakpointLine": 75,
+  "sourceSHA256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1",
+  "samples": [
+    {
+      "afterMs": 300,
+      "hash": "#privacy-section-17",
+      "scrollY": 987,
+      "current": [
+        "#privacy-section-21"
+      ]
+    },
+    {
+      "afterMs": 1000,
+      "hash": "#privacy-section-17",
+      "scrollY": 987,
+      "current": [
+        "#privacy-section-21"
+      ]
+    },
+    {
+      "afterMs": 1500,
+      "hash": "#privacy-section-17",
+      "scrollY": 987,
+      "current": [
+        "#privacy-section-21"
+      ]
+    }
+  ],
+  "pauses": [
+    {
+      "frames": [
+        {
+          "function": "updateCurrent",
+          "line": 75,
+          "url": "http://127.0.0.1:15115/js/pages/layout.js?v=front34-1"
+        },
+        {
+          "function": "(callback)",
+          "line": 82,
+          "url": "http://127.0.0.1:15115/js/pages/layout.js?v=front34-1"
+        }
+      ],
+      "state": {
+        "atBottom": true,
+        "selectedId": "privacy-section-21",
+        "hash": "#privacy-section-17",
+        "scrollY": 987,
+        "height": 1080,
+        "documentHeight": 2067,
+        "remainingScroll": 0,
+        "targetTop": 376.5625,
+        "targetOffset": "100px"
+      }
+    },
+    {
+      "frames": [
+        {
+          "function": "updateCurrent",
+          "line": 75,
+          "url": "http://127.0.0.1:15115/js/pages/layout.js?v=front34-1"
+        },
+        {
+          "function": "(callback)",
+          "line": 82,
+          "url": "http://127.0.0.1:15115/js/pages/layout.js?v=front34-1"
+        }
+      ],
+      "state": {
+        "atBottom": true,
+        "selectedId": "privacy-section-21",
+        "hash": "#privacy-section-17",
+        "scrollY": 987,
+        "height": 1080,
+        "documentHeight": 2067,
+        "remainingScroll": 0,
+        "targetTop": 376.5625,
+        "targetOffset": "100px"
+      }
+    }
+  ]
+}
