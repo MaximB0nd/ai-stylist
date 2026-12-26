@@ -1,0 +1,89 @@
+$ objdump -d -S -Mintel --disassemble=frontend_inspect_bytes /build/native/debug/libfrontend_assets.so
+
+/build/native/debug/libfrontend_assets.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000001119 <frontend_inspect_bytes>:
+
+extern size_t frontend_count_byte(const unsigned char *buffer, size_t length,
+                                 unsigned char value);
+
+size_t frontend_inspect_bytes(const unsigned char *buffer, size_t length,
+                              unsigned char value) {
+    1119:	55                   	push   rbp
+    111a:	48 89 e5             	mov    rbp,rsp
+    111d:	48 83 ec 30          	sub    rsp,0x30
+    1121:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+    1125:	48 89 75 e0          	mov    QWORD PTR [rbp-0x20],rsi
+    1129:	89 d0                	mov    eax,edx
+    112b:	88 45 dc             	mov    BYTE PTR [rbp-0x24],al
+    assert(buffer != NULL || length == 0);
+    112e:	48 83 7d e8 00       	cmp    QWORD PTR [rbp-0x18],0x0
+    1133:	75 2f                	jne    1164 <frontend_inspect_bytes+0x4b>
+    1135:	48 83 7d e0 00       	cmp    QWORD PTR [rbp-0x20],0x0
+    113a:	74 28                	je     1164 <frontend_inspect_bytes+0x4b>
+    113c:	48 8d 05 1d 0f 00 00 	lea    rax,[rip+0xf1d]        # 2060 <__PRETTY_FUNCTION__.0>
+    1143:	48 89 c1             	mov    rcx,rax
+    1146:	ba 0a 00 00 00       	mov    edx,0xa
+    114b:	48 8d 05 ae 0e 00 00 	lea    rax,[rip+0xeae]        # 2000 <_fini+0xde4>
+    1152:	48 89 c6             	mov    rsi,rax
+    1155:	48 8d 05 cd 0e 00 00 	lea    rax,[rip+0xecd]        # 2029 <_fini+0xe0d>
+    115c:	48 89 c7             	mov    rdi,rax
+    115f:	e8 cc fe ff ff       	call   1030 <__assert_fail@plt>
+    if (buffer == NULL && length != 0) {
+    1164:	48 83 7d e8 00       	cmp    QWORD PTR [rbp-0x18],0x0
+    1169:	75 10                	jne    117b <frontend_inspect_bytes+0x62>
+    116b:	48 83 7d e0 00       	cmp    QWORD PTR [rbp-0x20],0x0
+    1170:	74 09                	je     117b <frontend_inspect_bytes+0x62>
+        return SIZE_MAX;
+    1172:	48 c7 c0 ff ff ff ff 	mov    rax,0xffffffffffffffff
+    1179:	eb 74                	jmp    11ef <frontend_inspect_bytes+0xd6>
+    }
+    size_t available = length;
+    117b:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    117f:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+    size_t matches = 0;
+    1183:	48 c7 45 f0 00 00 00 	mov    QWORD PTR [rbp-0x10],0x0
+    118a:	00 
+    matches = frontend_count_byte(buffer, available, value);
+    118b:	0f b6 55 dc          	movzx  edx,BYTE PTR [rbp-0x24]
+    118f:	48 8b 4d f8          	mov    rcx,QWORD PTR [rbp-0x8]
+    1193:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+    1197:	48 89 ce             	mov    rsi,rcx
+    119a:	48 89 c7             	mov    rdi,rax
+    119d:	e8 9e fe ff ff       	call   1040 <frontend_count_byte@plt>
+    11a2:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+    assert(matches <= available);
+    11a6:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    11aa:	48 39 45 f8          	cmp    QWORD PTR [rbp-0x8],rax
+    11ae:	73 28                	jae    11d8 <frontend_inspect_bytes+0xbf>
+    11b0:	48 8d 05 a9 0e 00 00 	lea    rax,[rip+0xea9]        # 2060 <__PRETTY_FUNCTION__.0>
+    11b7:	48 89 c1             	mov    rcx,rax
+    11ba:	ba 11 00 00 00       	mov    edx,0x11
+    11bf:	48 8d 05 3a 0e 00 00 	lea    rax,[rip+0xe3a]        # 2000 <_fini+0xde4>
+    11c6:	48 89 c6             	mov    rsi,rax
+    11c9:	48 8d 05 77 0e 00 00 	lea    rax,[rip+0xe77]        # 2047 <_fini+0xe2b>
+    11d0:	48 89 c7             	mov    rdi,rax
+    11d3:	e8 58 fe ff ff       	call   1030 <__assert_fail@plt>
+    return matches <= available ? matches : SIZE_MAX;
+    11d8:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    11dc:	48 39 45 f8          	cmp    QWORD PTR [rbp-0x8],rax
+    11e0:	72 06                	jb     11e8 <frontend_inspect_bytes+0xcf>
+    11e2:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    11e6:	eb 07                	jmp    11ef <frontend_inspect_bytes+0xd6>
+    11e8:	48 c7 c0 ff ff ff ff 	mov    rax,0xffffffffffffffff
+}
+    11ef:	c9                   	leave
+    11f0:	c3                   	ret
+
+Disassembly of section .fini:
+
+exit=0

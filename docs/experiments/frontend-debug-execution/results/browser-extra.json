@@ -1,0 +1,26 @@
+[
+  {
+    "case": "direct-hash",
+    "passed": true
+  },
+  {
+    "case": "scroll-to-top",
+    "passed": true
+  },
+  {
+    "case": "navigate-away-and-back",
+    "passed": true
+  },
+  {
+    "case": "mobile-0",
+    "passed": true
+  },
+  {
+    "case": "mobile-2",
+    "passed": true
+  },
+  {
+    "case": "mobile-5",
+    "passed": true
+  }
+]

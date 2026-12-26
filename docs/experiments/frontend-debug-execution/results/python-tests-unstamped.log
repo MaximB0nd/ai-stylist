@@ -1,0 +1,61 @@
+............FFF..................................
+======================================================================
+FAIL: test_full_mode_checks_rendered_page (test_generation_lab.GenerationLabTests.test_full_mode_checks_rendered_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_generation_lab.py", line 25, in test_full_mode_checks_rendered_page
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/app/generation_lab.py", line 99, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/app/generation_lab.py", line 77, in main
+    version = f"{os.getenv('GENERATION_LAB_VERSION', '1.0.0')}+{revision()}"
+                                                                ~~~~~~~~^^
+  File "/app/generation_lab.py", line 23, in revision
+    result = subprocess.run(
+        ["git", "rev-parse", "--short=12", "HEAD"],
+    ...<3 lines>...
+        check=False,
+    )
+  File "/usr/local/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'git'
+
+
+======================================================================
+FAIL: test_invalid_configuration_fails_with_diagnostic (test_generation_lab.GenerationLabTests.test_invalid_configuration_fails_with_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_generation_lab.py", line 35, in test_invalid_configuration_fails_with_diagnostic
+    self.assertEqual(result.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_version_identifies_source_revision (test_generation_lab.GenerationLabTests.test_version_identifies_source_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_generation_lab.py", line 44, in test_version_identifies_source_revision
+    self.assertEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 49 tests in 2.408s
+
+FAILED (failures=3)

@@ -1,0 +1,36 @@
+$ objdump -d -S -Mintel --disassemble=frontend_inspect_bytes /build/native/release/libfrontend_assets.so
+
+/build/native/release/libfrontend_assets.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000001110 <frontend_inspect_bytes>:
+    1110:	53                   	push   rbx
+    1111:	48 89 f3             	mov    rbx,rsi
+    1114:	48 85 ff             	test   rdi,rdi
+    1117:	75 17                	jne    1130 <frontend_inspect_bytes+0x20>
+    1119:	48 85 f6             	test   rsi,rsi
+    111c:	74 12                	je     1130 <frontend_inspect_bytes+0x20>
+    111e:	48 c7 c0 ff ff ff ff 	mov    rax,0xffffffffffffffff
+    1125:	5b                   	pop    rbx
+    1126:	c3                   	ret
+    1127:	66 0f 1f 84 00 00 00 	nop    WORD PTR [rax+rax*1+0x0]
+    112e:	00 00 
+    1130:	0f b6 d2             	movzx  edx,dl
+    1133:	48 89 de             	mov    rsi,rbx
+    1136:	e8 f5 fe ff ff       	call   1030 <frontend_count_byte@plt>
+    113b:	48 39 c3             	cmp    rbx,rax
+    113e:	72 de                	jb     111e <frontend_inspect_bytes+0xe>
+    1140:	5b                   	pop    rbx
+    1141:	c3                   	ret
+
+Disassembly of section .fini:
+
+exit=0

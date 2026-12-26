@@ -1,0 +1,103 @@
+{
+  "version": "after",
+  "baseline": "422997977b02c4298c2d4a6bdd88e17bf3f32bea",
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "scriptSHA256": "19c5e0c35d863d3e60c81b01b7a3730e381567a4846b573ffbf39ed3440bff15",
+  "cases": [
+    {
+      "repeat": 1,
+      "expected": "#privacy-section-1",
+      "hash": "#privacy-section-1",
+      "current": [
+        "#privacy-section-1"
+      ],
+      "scrollY": 187,
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "expected": "#privacy-section-9",
+      "hash": "#privacy-section-9",
+      "current": [
+        "#privacy-section-9"
+      ],
+      "scrollY": 795,
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "expected": "#privacy-section-21",
+      "hash": "#privacy-section-21",
+      "current": [
+        "#privacy-section-21"
+      ],
+      "scrollY": 1460,
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "expected": "#privacy-section-1",
+      "hash": "#privacy-section-1",
+      "current": [
+        "#privacy-section-1"
+      ],
+      "scrollY": 187,
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "expected": "#privacy-section-9",
+      "hash": "#privacy-section-9",
+      "current": [
+        "#privacy-section-9"
+      ],
+      "scrollY": 795,
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "expected": "#privacy-section-21",
+      "hash": "#privacy-section-21",
+      "current": [
+        "#privacy-section-21"
+      ],
+      "scrollY": 1460,
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "expected": "#privacy-section-1",
+      "hash": "#privacy-section-1",
+      "current": [
+        "#privacy-section-1"
+      ],
+      "scrollY": 187,
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "expected": "#privacy-section-9",
+      "hash": "#privacy-section-9",
+      "current": [
+        "#privacy-section-9"
+      ],
+      "scrollY": 795,
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "expected": "#privacy-section-21",
+      "hash": "#privacy-section-21",
+      "current": [
+        "#privacy-section-21"
+      ],
+      "scrollY": 1460,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

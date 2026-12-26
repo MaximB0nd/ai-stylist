@@ -1,0 +1,5 @@
+$ /usr/local/bin/python /work/src/frontend/labs/debug_execution/native_call.py /build/native/release/libfrontend_assets.so --invalid
+{"buffer": null, "length": 1, "byte": 10}
+{"result": 18446744073709551615, "expected": 18446744073709551615, "passed": true}
+
+exit=0

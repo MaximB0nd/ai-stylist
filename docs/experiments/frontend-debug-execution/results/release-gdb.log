@@ -1,0 +1,44 @@
+$ gdb -q -batch -ex set pagination off -ex set breakpoint pending on -ex break frontend_count_byte -ex run -ex bt 8 -ex info registers rdi rsi rdx rsp rbx rbp r12 r13 r14 r15 -ex x/gx $rsp -ex p/x ((long)$rsp & 15) -ex x/4bx $rdi -ex up -ex info locals -ex down -ex finish -ex p/u $rax -ex info registers rbx rbp r12 r13 r14 r15 -ex continue --args /usr/local/bin/python /work/src/frontend/labs/debug_execution/native_call.py /build/native/release/libfrontend_assets.so
+Breakpoint 1 (frontend_count_byte) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+{"buffer": 140737341558560, "length": 4, "byte": 10}
+
+Breakpoint 1, 0x00007ffff6fd1150 in frontend_count_byte () from /build/native/release/libfrontend_assets.so
+#0  0x00007ffff6fd1150 in frontend_count_byte () from /build/native/release/libfrontend_assets.so
+#1  0x00007ffff6fd113b in frontend_inspect_bytes () from /build/native/release/libfrontend_assets.so
+#2  0x00007ffff738d6ce in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#3  0x00007ffff738c97e in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#4  0x00007ffff738d1ab in ffi_call () from /lib/x86_64-linux-gnu/libffi.so.8
+#5  0x00007ffff739f039 in ?? () from /usr/local/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+#6  0x00007ffff73a90e0 in ?? () from /usr/local/lib/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so
+#7  0x00007ffff7b4fe46 in _PyObject_MakeTpCall () from /usr/local/bin/../lib/libpython3.12.so.1.0
+rdi            0x7ffff7400f20      140737341558560
+rsi            0x4                 4
+rdx            0xa                 10
+rsp            0x7fffffffe0f8      0x7fffffffe0f8
+rbx            0x4                 4
+rbp            0x7fffffffe110      0x7fffffffe110
+r12            0x7fffffffe110      140737488347408
+r13            0x7fffffffe2b8      140737488347832
+r14            0x7fffffffe3a0      140737488348064
+r15            0x7fffffffe050      140737488347216
+0x7fffffffe0f8:	0x00007ffff6fd113b
+$1 = 0x8
+0x7ffff7400f20:	0x41	0x0a	0x42	0x0a
+#1  0x00007ffff6fd113b in frontend_inspect_bytes () from /build/native/release/libfrontend_assets.so
+No symbol table info available.
+#0  0x00007ffff6fd1150 in frontend_count_byte () from /build/native/release/libfrontend_assets.so
+0x00007ffff6fd113b in frontend_inspect_bytes () from /build/native/release/libfrontend_assets.so
+$2 = 2
+rbx            0x4                 4
+rbp            0x7fffffffe110      0x7fffffffe110
+r12            0x7fffffffe110      140737488347408
+r13            0x7fffffffe2b8      140737488347832
+r14            0x7fffffffe3a0      140737488348064
+r15            0x7fffffffe050      140737488347216
+{"result": 2, "expected": 2, "passed": true}
+[Inferior 1 (process 59) exited normally]
+Function "frontend_count_byte" not defined.
+
+exit=0
