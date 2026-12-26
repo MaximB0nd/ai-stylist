@@ -1,0 +1,20 @@
+MDK01.04 PZ06 SIMONENKO - SAVED REAL HISTORICAL PROTOCOL
+Recorded UTC: 2026-12-26T19:35:14.942107+00:00
+BEFORE: 422997977b02c4298c2d4a6bdd88e17bf3f32bea
+
+VERSION instrumented source SHA256= 0afe130002ef741ee4e9867a252522a358a88091dfeaddb8b128b6065b0900f5
+TARGET #privacy-section-1 DOM= ['#privacy-section-4']
+{"operation": "privacy-1", "stage": "anchor", "targetId": "privacy-section-1", "selectedId": "privacy-section-1", "targetTop": 287.375, "selectedTop": 287.375, "offset": 100, "scrollY": 0, "matched": true}
+{"operation": "privacy-1", "stage": "settled", "targetId": "privacy-section-1", "selectedId": "privacy-section-4", "targetTop": 100.375, "selectedTop": 263.047, "offset": 100, "scrollY": 187, "matched": false}
+TARGET #privacy-section-21 DOM= ['#privacy-section-21']
+{"operation": "privacy-3", "stage": "anchor", "targetId": "privacy-section-21", "selectedId": "privacy-section-4", "targetTop": 953.078, "selectedTop": -344.953, "offset": 100, "scrollY": 795, "matched": false}
+{"operation": "privacy-3", "stage": "settled", "targetId": "privacy-section-21", "selectedId": "privacy-section-21", "targetTop": 288.078, "selectedTop": 288.078, "offset": 100, "scrollY": 1460, "matched": true}
+
+VERSION after source SHA256= 14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1
+TARGET #privacy-section-1 DOM= ['#privacy-section-1']
+{"operation": "privacy-1", "stage": "anchor", "targetId": "privacy-section-1", "selectedId": "privacy-section-1", "targetTop": 287.375, "selectedTop": 287.375, "offset": 100, "scrollY": 0, "matched": true}
+{"operation": "privacy-1", "stage": "settled", "targetId": "privacy-section-1", "selectedId": "privacy-section-1", "targetTop": 100.375, "selectedTop": 100.375, "offset": 100, "scrollY": 187, "matched": true}
+TARGET #privacy-section-21 DOM= ['#privacy-section-21']
+{"operation": "privacy-3", "stage": "anchor", "targetId": "privacy-section-21", "selectedId": "privacy-section-9", "targetTop": 953.078, "selectedTop": 99.75, "offset": 100, "scrollY": 795, "matched": false}
+{"operation": "privacy-3", "stage": "settled", "targetId": "privacy-section-21", "selectedId": "privacy-section-21", "targetTop": 288.078, "selectedTop": 288.078, "offset": 100, "scrollY": 1460, "matched": true}
+Default off: records= 0

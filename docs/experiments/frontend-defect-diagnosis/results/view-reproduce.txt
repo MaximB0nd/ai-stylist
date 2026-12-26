@@ -1,0 +1,15 @@
+MDK01.04 PZ06 SIMONENKO - SAVED REAL HISTORICAL PROTOCOL
+Recorded UTC: 2026-12-26T19:35:14.942107+00:00
+BEFORE: 422997977b02c4298c2d4a6bdd88e17bf3f32bea
+Edge: 159.0.4402.78 | viewport: {'width': 1366, 'height': 768}
+Expected: target link is current after the anchor transition
+repeat=1 target=#privacy-section-1 current=['#privacy-section-4'] pass=False
+repeat=1 target=#privacy-section-9 current=['#privacy-section-4'] pass=False
+repeat=1 target=#privacy-section-21 current=['#privacy-section-21'] pass=True
+repeat=2 target=#privacy-section-1 current=['#privacy-section-4'] pass=False
+repeat=2 target=#privacy-section-9 current=['#privacy-section-4'] pass=False
+repeat=2 target=#privacy-section-21 current=['#privacy-section-21'] pass=True
+repeat=3 target=#privacy-section-1 current=['#privacy-section-4'] pass=False
+repeat=3 target=#privacy-section-9 current=['#privacy-section-4'] pass=False
+repeat=3 target=#privacy-section-21 current=['#privacy-section-21'] pass=True
+JS errors: [] | source SHA256: 252935ed88de004706b5d6d2ee76eb55c5c1971486d95ccf582793c70cd0ba44

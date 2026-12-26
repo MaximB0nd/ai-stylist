@@ -1,0 +1,398 @@
+{
+  "baseline": "422997977b02c4298c2d4a6bdd88e17bf3f32bea",
+  "browser": "159.0.4402.78",
+  "breakpointLine": 51,
+  "pauses": [
+    {
+      "mode": "entry",
+      "frames": [
+        {
+          "function": "setCurrent",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 51
+        },
+        {
+          "function": "initializePrivacyAnchor",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 84
+        },
+        {
+          "function": "initializeLayout",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 100
+        },
+        {
+          "function": "(callback)",
+          "url": "http://127.0.0.1:15105/js/main.js?v=front31-1",
+          "line": 60
+        }
+      ],
+      "state": {
+        "sectionId": "privacy-section-1",
+        "hash": "",
+        "scrollY": 0,
+        "height": 768,
+        "sections": [
+          {
+            "id": "privacy-section-1",
+            "top": 234.1875,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-4",
+            "top": 396.859375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-9",
+            "top": 795.375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-13",
+            "top": 1087.515625,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-17",
+            "top": 1356.5625,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-21",
+            "top": 1602.515625,
+            "scrollMarginTop": "100px"
+          }
+        ]
+      },
+      "entries": null
+    },
+    {
+      "mode": "entry",
+      "frames": [
+        {
+          "function": "setCurrent",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 51
+        },
+        {
+          "function": "IntersectionObserver.rootMargin",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 67
+        }
+      ],
+      "state": {
+        "sectionId": "privacy-section-1",
+        "hash": "",
+        "scrollY": 0,
+        "height": 768,
+        "sections": [
+          {
+            "id": "privacy-section-1",
+            "top": 234.1875,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-4",
+            "top": 396.859375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-9",
+            "top": 795.375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-13",
+            "top": 1087.515625,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-17",
+            "top": 1356.5625,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-21",
+            "top": 1602.515625,
+            "scrollMarginTop": "100px"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "id": "privacy-section-1",
+          "visible": true,
+          "top": 234.1875,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-4",
+          "visible": false,
+          "top": 396.859375,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-9",
+          "visible": false,
+          "top": 795.375,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-13",
+          "visible": false,
+          "top": 1087.515625,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-17",
+          "visible": false,
+          "top": 1356.5625,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-21",
+          "visible": false,
+          "top": 1602.515625,
+          "rootTop": 168,
+          "rootBottom": 292
+        }
+      ]
+    },
+    {
+      "mode": "entry",
+      "frames": [
+        {
+          "function": "setCurrent",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 51
+        },
+        {
+          "function": "initializePrivacyAnchor",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 84
+        },
+        {
+          "function": "initializeLayout",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 100
+        },
+        {
+          "function": "(callback)",
+          "url": "http://127.0.0.1:15105/js/main.js?v=front31-1",
+          "line": 39
+        }
+      ],
+      "state": {
+        "sectionId": "privacy-section-1",
+        "hash": "",
+        "scrollY": 0,
+        "height": 768,
+        "sections": [
+          {
+            "id": "privacy-section-1",
+            "top": 287.375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-4",
+            "top": 450.046875,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-9",
+            "top": 894.75,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-13",
+            "top": 1209.984375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-17",
+            "top": 1479.03125,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-21",
+            "top": 1748.078125,
+            "scrollMarginTop": "100px"
+          }
+        ]
+      },
+      "entries": null
+    },
+    {
+      "mode": "entry",
+      "frames": [
+        {
+          "function": "setCurrent",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 51
+        },
+        {
+          "function": "IntersectionObserver.rootMargin",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 67
+        }
+      ],
+      "state": {
+        "sectionId": "privacy-section-1",
+        "hash": "",
+        "scrollY": 0,
+        "height": 768,
+        "sections": [
+          {
+            "id": "privacy-section-1",
+            "top": 287.375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-4",
+            "top": 450.046875,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-9",
+            "top": 894.75,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-13",
+            "top": 1209.984375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-17",
+            "top": 1479.03125,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-21",
+            "top": 1748.078125,
+            "scrollMarginTop": "100px"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "id": "privacy-section-1",
+          "visible": true,
+          "top": 287.375,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-4",
+          "visible": false,
+          "top": 450.046875,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-9",
+          "visible": false,
+          "top": 894.75,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-13",
+          "visible": false,
+          "top": 1209.984375,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-17",
+          "visible": false,
+          "top": 1479.03125,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-21",
+          "visible": false,
+          "top": 1748.078125,
+          "rootTop": 168,
+          "rootBottom": 292
+        }
+      ]
+    },
+    {
+      "mode": "conditional",
+      "frames": [
+        {
+          "function": "setCurrent",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 51
+        },
+        {
+          "function": "IntersectionObserver.rootMargin",
+          "url": "http://127.0.0.1:15105/js/pages/layout.js?v=front19-1",
+          "line": 67
+        }
+      ],
+      "state": {
+        "sectionId": "privacy-section-4",
+        "hash": "#privacy-section-1",
+        "scrollY": 187,
+        "height": 768,
+        "sections": [
+          {
+            "id": "privacy-section-1",
+            "top": 100.375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-4",
+            "top": 263.046875,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-9",
+            "top": 707.75,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-13",
+            "top": 1022.984375,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-17",
+            "top": 1292.03125,
+            "scrollMarginTop": "100px"
+          },
+          {
+            "id": "privacy-section-21",
+            "top": 1561.078125,
+            "scrollMarginTop": "100px"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "id": "privacy-section-1",
+          "visible": false,
+          "top": 100.375,
+          "rootTop": 168,
+          "rootBottom": 292
+        },
+        {
+          "id": "privacy-section-4",
+          "visible": true,
+          "top": 263.046875,
+          "rootTop": 168,
+          "rootBottom": 292
+        }
+      ]
+    }
+  ]
+}

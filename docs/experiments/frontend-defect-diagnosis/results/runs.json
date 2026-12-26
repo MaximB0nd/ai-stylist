@@ -1,0 +1,91 @@
+[
+  {
+    "name": "before",
+    "command": [
+      "node",
+      "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+      "before"
+    ],
+    "actual_exit": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "after",
+    "command": [
+      "node",
+      "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+      "after"
+    ],
+    "actual_exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "instrumented-diagnostics",
+    "command": [
+      "node",
+      "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+      "instrumented",
+      "--diagnostics"
+    ],
+    "actual_exit": 1,
+    "expected_exit": 1
+  },
+  {
+    "name": "after-diagnostics",
+    "command": [
+      "node",
+      "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+      "after",
+      "--diagnostics"
+    ],
+    "actual_exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "trace",
+    "command": [
+      "node",
+      "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\trace.cjs"
+    ],
+    "actual_exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "unit-tests",
+    "command": [
+      "node",
+      "--test",
+      "--experimental-test-coverage",
+      "tests/*.test.js"
+    ],
+    "actual_exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "python-tests",
+    "command": [
+      "docker",
+      "exec",
+      "-w",
+      "/app",
+      "stylist-sofia-pz06-after",
+      "/app/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "actual_exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "name": "extra",
+    "command": [
+      "node",
+      "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\extra.cjs"
+    ],
+    "actual_exit": 0,
+    "expected_exit": 0
+  }
+]

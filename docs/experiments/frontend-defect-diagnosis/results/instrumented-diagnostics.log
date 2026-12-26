@@ -1,0 +1,19 @@
+instrumented repeat=1 target=#privacy-section-1 current=#privacy-section-4 passed=false
+[{"operation":"privacy-1","stage":"settled","targetId":"privacy-section-1","selectedId":"privacy-section-4","targetTop":100.375,"selectedTop":263.047,"offset":100,"scrollY":187,"matched":false}]
+instrumented repeat=1 target=#privacy-section-9 current=#privacy-section-4 passed=false
+[{"operation":"privacy-2","stage":"settled","targetId":"privacy-section-9","selectedId":"privacy-section-4","targetTop":99.75,"selectedTop":-344.953,"offset":100,"scrollY":795,"matched":false}]
+instrumented repeat=1 target=#privacy-section-21 current=#privacy-section-21 passed=true
+[{"operation":"privacy-3","stage":"settled","targetId":"privacy-section-21","selectedId":"privacy-section-21","targetTop":288.078,"selectedTop":288.078,"offset":100,"scrollY":1460,"matched":true}]
+instrumented repeat=2 target=#privacy-section-1 current=#privacy-section-4 passed=false
+[{"operation":"privacy-1","stage":"settled","targetId":"privacy-section-1","selectedId":"privacy-section-4","targetTop":100.375,"selectedTop":263.047,"offset":100,"scrollY":187,"matched":false}]
+instrumented repeat=2 target=#privacy-section-9 current=#privacy-section-4 passed=false
+[{"operation":"privacy-2","stage":"settled","targetId":"privacy-section-9","selectedId":"privacy-section-4","targetTop":99.75,"selectedTop":-344.953,"offset":100,"scrollY":795,"matched":false}]
+instrumented repeat=2 target=#privacy-section-21 current=#privacy-section-21 passed=true
+[{"operation":"privacy-3","stage":"settled","targetId":"privacy-section-21","selectedId":"privacy-section-21","targetTop":288.078,"selectedTop":288.078,"offset":100,"scrollY":1460,"matched":true}]
+instrumented repeat=3 target=#privacy-section-1 current=#privacy-section-4 passed=false
+[{"operation":"privacy-1","stage":"settled","targetId":"privacy-section-1","selectedId":"privacy-section-4","targetTop":100.375,"selectedTop":263.047,"offset":100,"scrollY":187,"matched":false}]
+instrumented repeat=3 target=#privacy-section-9 current=#privacy-section-4 passed=false
+[{"operation":"privacy-2","stage":"settled","targetId":"privacy-section-9","selectedId":"privacy-section-4","targetTop":99.75,"selectedTop":-344.953,"offset":100,"scrollY":795,"matched":false}]
+instrumented repeat=3 target=#privacy-section-21 current=#privacy-section-21 passed=true
+[{"operation":"privacy-3","stage":"settled","targetId":"privacy-section-21","selectedId":"privacy-section-21","targetTop":288.078,"selectedTop":288.078,"offset":100,"scrollY":1460,"matched":true}]
+Checks: 3/9; pageerrors=0; diagnostics=24

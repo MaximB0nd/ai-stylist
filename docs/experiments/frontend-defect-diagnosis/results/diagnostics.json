@@ -1,0 +1,776 @@
+{
+  "instrumented": {
+    "version": "instrumented",
+    "enabled": true,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 187,
+        "passed": false,
+        "records": [
+          {
+            "operation": "privacy-1",
+            "stage": "anchor",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 287.375,
+            "selectedTop": 287.375,
+            "offset": 100,
+            "scrollY": 0,
+            "matched": true
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "selection",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-4",
+            "targetTop": 100.375,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "settled",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-4",
+            "targetTop": 100.375,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 795,
+        "passed": false,
+        "records": [
+          {
+            "operation": "privacy-2",
+            "stage": "anchor",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-4",
+            "targetTop": 707.75,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "settled",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-4",
+            "targetTop": 99.75,
+            "selectedTop": -344.953,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-3",
+            "stage": "anchor",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-4",
+            "targetTop": 953.078,
+            "selectedTop": -344.953,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "selection",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "settled",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 187,
+        "passed": false,
+        "records": [
+          {
+            "operation": "privacy-1",
+            "stage": "anchor",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 287.375,
+            "selectedTop": 287.375,
+            "offset": 100,
+            "scrollY": 0,
+            "matched": true
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "selection",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-4",
+            "targetTop": 100.375,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "settled",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-4",
+            "targetTop": 100.375,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 795,
+        "passed": false,
+        "records": [
+          {
+            "operation": "privacy-2",
+            "stage": "anchor",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-4",
+            "targetTop": 707.75,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "settled",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-4",
+            "targetTop": 99.75,
+            "selectedTop": -344.953,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-3",
+            "stage": "anchor",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-4",
+            "targetTop": 953.078,
+            "selectedTop": -344.953,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "selection",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "settled",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 187,
+        "passed": false,
+        "records": [
+          {
+            "operation": "privacy-1",
+            "stage": "anchor",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 287.375,
+            "selectedTop": 287.375,
+            "offset": 100,
+            "scrollY": 0,
+            "matched": true
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "selection",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-4",
+            "targetTop": 100.375,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "settled",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-4",
+            "targetTop": 100.375,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 795,
+        "passed": false,
+        "records": [
+          {
+            "operation": "privacy-2",
+            "stage": "anchor",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-4",
+            "targetTop": 707.75,
+            "selectedTop": 263.047,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "settled",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-4",
+            "targetTop": 99.75,
+            "selectedTop": -344.953,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-3",
+            "stage": "anchor",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-4",
+            "targetTop": 953.078,
+            "selectedTop": -344.953,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "selection",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "settled",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "scriptSHA256": "0afe130002ef741ee4e9867a252522a358a88091dfeaddb8b128b6065b0900f5",
+    "htmlSHA256": "60d5d71a5025717d41535ca5fbd692e2cf68ea560849bdd1bcd55ade24a04c8d",
+    "diagnosticsCount": 24
+  },
+  "after": {
+    "version": "after",
+    "enabled": true,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 187,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-1",
+            "stage": "anchor",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 287.375,
+            "selectedTop": 287.375,
+            "offset": 100,
+            "scrollY": 0,
+            "matched": true
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "settled",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 100.375,
+            "selectedTop": 100.375,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 795,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-2",
+            "stage": "anchor",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-1",
+            "targetTop": 707.75,
+            "selectedTop": 100.375,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "selection",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-9",
+            "targetTop": 99.75,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": true
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "settled",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-9",
+            "targetTop": 99.75,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-3",
+            "stage": "anchor",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-9",
+            "targetTop": 953.078,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "selection",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "settled",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 187,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-1",
+            "stage": "anchor",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 287.375,
+            "selectedTop": 287.375,
+            "offset": 100,
+            "scrollY": 0,
+            "matched": true
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "settled",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 100.375,
+            "selectedTop": 100.375,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 795,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-2",
+            "stage": "anchor",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-1",
+            "targetTop": 707.75,
+            "selectedTop": 100.375,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "selection",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-9",
+            "targetTop": 99.75,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": true
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "settled",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-9",
+            "targetTop": 99.75,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-3",
+            "stage": "anchor",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-9",
+            "targetTop": 953.078,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "selection",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "settled",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 187,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-1",
+            "stage": "anchor",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 287.375,
+            "selectedTop": 287.375,
+            "offset": 100,
+            "scrollY": 0,
+            "matched": true
+          },
+          {
+            "operation": "privacy-1",
+            "stage": "settled",
+            "targetId": "privacy-section-1",
+            "selectedId": "privacy-section-1",
+            "targetTop": 100.375,
+            "selectedTop": 100.375,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 795,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-2",
+            "stage": "anchor",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-1",
+            "targetTop": 707.75,
+            "selectedTop": 100.375,
+            "offset": 100,
+            "scrollY": 187,
+            "matched": false
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "selection",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-9",
+            "targetTop": 99.75,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": true
+          },
+          {
+            "operation": "privacy-2",
+            "stage": "settled",
+            "targetId": "privacy-section-9",
+            "selectedId": "privacy-section-9",
+            "targetTop": 99.75,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": true
+          }
+        ]
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": [
+          {
+            "operation": "privacy-3",
+            "stage": "anchor",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-9",
+            "targetTop": 953.078,
+            "selectedTop": 99.75,
+            "offset": 100,
+            "scrollY": 795,
+            "matched": false
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "selection",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          },
+          {
+            "operation": "privacy-3",
+            "stage": "settled",
+            "targetId": "privacy-section-21",
+            "selectedId": "privacy-section-21",
+            "targetTop": 288.078,
+            "selectedTop": 288.078,
+            "offset": 100,
+            "scrollY": 1460,
+            "matched": true
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "scriptSHA256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1",
+    "htmlSHA256": "60d5d71a5025717d41535ca5fbd692e2cf68ea560849bdd1bcd55ade24a04c8d",
+    "diagnosticsCount": 24
+  }
+}

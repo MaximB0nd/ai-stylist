@@ -1,0 +1,369 @@
+{
+  "before": {
+    "version": "before",
+    "enabled": false,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 187,
+        "passed": false,
+        "records": []
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 795,
+        "passed": false,
+        "records": []
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 187,
+        "passed": false,
+        "records": []
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 795,
+        "passed": false,
+        "records": []
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 187,
+        "passed": false,
+        "records": []
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-4"
+        ],
+        "scrollY": 795,
+        "passed": false,
+        "records": []
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": []
+      }
+    ],
+    "errors": [],
+    "scriptSHA256": "252935ed88de004706b5d6d2ee76eb55c5c1971486d95ccf582793c70cd0ba44",
+    "htmlSHA256": "60d5d71a5025717d41535ca5fbd692e2cf68ea560849bdd1bcd55ade24a04c8d",
+    "diagnosticsCount": 0
+  },
+  "after": {
+    "version": "after",
+    "enabled": false,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 187,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 795,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 187,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 795,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 2,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 187,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 795,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 3,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 1460,
+        "passed": true,
+        "records": []
+      }
+    ],
+    "errors": [],
+    "scriptSHA256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1",
+    "htmlSHA256": "60d5d71a5025717d41535ca5fbd692e2cf68ea560849bdd1bcd55ade24a04c8d",
+    "diagnosticsCount": 0
+  },
+  "mobile": {
+    "version": "after",
+    "enabled": false,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-1",
+        "hash": "#privacy-section-1",
+        "current": [
+          "#privacy-section-1"
+        ],
+        "scrollY": 694,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-9",
+        "hash": "#privacy-section-9",
+        "current": [
+          "#privacy-section-9"
+        ],
+        "scrollY": 1712,
+        "passed": true,
+        "records": []
+      },
+      {
+        "repeat": 1,
+        "expected": "#privacy-section-21",
+        "hash": "#privacy-section-21",
+        "current": [
+          "#privacy-section-21"
+        ],
+        "scrollY": 3125,
+        "passed": true,
+        "records": []
+      }
+    ],
+    "errors": [],
+    "scriptSHA256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1",
+    "htmlSHA256": "60d5d71a5025717d41535ca5fbd692e2cf68ea560849bdd1bcd55ade24a04c8d",
+    "diagnosticsCount": 0
+  },
+  "runs": [
+    {
+      "name": "before",
+      "command": [
+        "node",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+        "before"
+      ],
+      "actual_exit": 1,
+      "expected_exit": 1
+    },
+    {
+      "name": "after",
+      "command": [
+        "node",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+        "after"
+      ],
+      "actual_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "instrumented-diagnostics",
+      "command": [
+        "node",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+        "instrumented",
+        "--diagnostics"
+      ],
+      "actual_exit": 1,
+      "expected_exit": 1
+    },
+    {
+      "name": "after-diagnostics",
+      "command": [
+        "node",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\browser.cjs",
+        "after",
+        "--diagnostics"
+      ],
+      "actual_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "trace",
+      "command": [
+        "node",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\trace.cjs"
+      ],
+      "actual_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "unit-tests",
+      "command": [
+        "node",
+        "--test",
+        "--experimental-test-coverage",
+        "tests/*.test.js"
+      ],
+      "actual_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "docker",
+        "exec",
+        "-w",
+        "/app",
+        "stylist-sofia-pz06-after",
+        "/app/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "actual_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "name": "extra",
+      "command": [
+        "node",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\sofia-pz06-worktree\\src\\frontend\\labs\\defect_diagnosis\\extra.cjs"
+      ],
+      "actual_exit": 0,
+      "expected_exit": 0
+    }
+  ]
+}

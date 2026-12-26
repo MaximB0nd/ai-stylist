@@ -1,0 +1,121 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from before.Dockerfile
+#1 transferring dockerfile: 184B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ai-stylist-frontend:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 136B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 ...
+
+#5 [1/2] FROM docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3
+#5 resolve docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 73.46MB 2.7s done
+#4 DONE 2.7s
+
+#6 [2/2] COPY . /app
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:e51a162fecffb2561ba5dbfb87e31d928709c6d328e2f0862dfabff207fcae3c done
+#7 exporting config sha256:d3e916f744d474088a3416c9c20c16d7e7a9e5305f7ccbdc6212071fb7d6cd03 done
+#7 exporting attestation manifest sha256:7f0c554c1ca8a1f583ce549bf9ab60ade17e273d3d54e129c3b6e0ddae8678d3 0.0s done
+#7 exporting manifest list sha256:489b17485fbbbcb00ca8076f2a9b8cf52aa1a2797cc13e505d969d15467fdccd 0.0s done
+#7 naming to docker.io/library/stylist-sofia-pz06-before:latest done
+#7 unpacking to docker.io/library/stylist-sofia-pz06-before:latest done
+#7 DONE 0.1s
+stylist-sofia-pz06-before
+cbb8813bcd6f1dafcf944144181de2a18669097121d1ec624947147c14475b66
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from after.Dockerfile
+#1 transferring dockerfile: 183B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ai-stylist-frontend:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 136B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3
+#4 resolve docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 73.49MB 2.8s done
+#5 DONE 2.8s
+
+#4 [1/2] FROM docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3
+#4 CACHED
+
+#6 [2/2] COPY . /app
+#6 DONE 0.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 2.1s done
+#7 exporting manifest sha256:1edb48ee970acce671edd0e4dfd0f5624e685b91e6380185b4e82ce9fb41e771 0.0s done
+#7 exporting config sha256:f5a784744e36d5c9fb0f26639bc1cc1b4bc6b60d9753917cd6e309ff685d0a78 0.0s done
+#7 exporting attestation manifest sha256:12c4b0b4e9cd86213b35e2d763bf90759b63ecc5517c94a18276eb4dd1cb3c8f 0.0s done
+#7 exporting manifest list sha256:ffbc39f7e14f6c81ba0472096a5ecba8379d6688701e68613456fd0cdadafbd9 0.0s done
+#7 naming to docker.io/library/stylist-sofia-pz06-after:latest done
+#7 unpacking to docker.io/library/stylist-sofia-pz06-after:latest
+#7 unpacking to docker.io/library/stylist-sofia-pz06-after:latest 0.5s done
+#7 DONE 2.7s
+stylist-sofia-pz06-after
+9f24215ae0993836ff8d50a53c16c12343e61da2a0dfe92c50c5436579ba574c
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from instrumented.Dockerfile
+#1 transferring dockerfile: 190B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ai-stylist-frontend:latest
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 136B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3
+#4 resolve docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 73.46MB 2.6s done
+#5 DONE 2.6s
+
+#4 [1/2] FROM docker.io/library/ai-stylist-frontend:latest@sha256:06a06b65942414f6701dd263e41579634354aedff77ae737e5a64564b5366ee3
+#4 CACHED
+
+#6 [2/2] COPY . /app
+#6 DONE 0.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 2.1s done
+#7 exporting manifest sha256:1e58c6ac63d7b734a8b5d501d89318de966c705d4833f132b14a6fee9f34357d 0.0s done
+#7 exporting config sha256:aec911203e837870d374996241aa32b33731ab8bac31bdea5c21eb1e0a5426df 0.0s done
+#7 exporting attestation manifest sha256:dbf3a9ebc733a932a208b3516e310eb797f482071fbe13bda5499934ce6e55d9 0.0s done
+#7 exporting manifest list sha256:2c6c81494efa9d4146d4f914ca8193c02fdaa01043865f42aa0af3ea465bd1da done
+#7 naming to docker.io/library/stylist-sofia-pz06-instrumented:latest done
+#7 unpacking to docker.io/library/stylist-sofia-pz06-instrumented:latest
+#7 unpacking to docker.io/library/stylist-sofia-pz06-instrumented:latest 0.5s done
+#7 DONE 2.7s
+stylist-sofia-pz06-instrumented
+15a008c1c5cbde21550e60256679e78febf6636a5ff95940d6456d5540425b31
+{"version": "before", "before": "422997977b02c4298c2d4a6bdd88e17bf3f32bea", "historical_fix": "e0db688fcfd16c8fcf8a808b3279580780b76e62", "port": 15105, "image": "sha256:489b17485fbbbcb00ca8076f2a9b8cf52aa1a2797cc13e505d969d15467fdccd", "layout_sha256": "252935ed88de004706b5d6d2ee76eb55c5c1971486d95ccf582793c70cd0ba44", "original_layout_sha256": "764d73b23092ed9ecfaa6c962c513deaa700343f8ccb116fadd05e9ce3d94589", "historical_algorithm_preserved": false}
+{"version": "after", "before": "422997977b02c4298c2d4a6bdd88e17bf3f32bea", "historical_fix": "e0db688fcfd16c8fcf8a808b3279580780b76e62", "port": 15106, "image": "sha256:ffbc39f7e14f6c81ba0472096a5ecba8379d6688701e68613456fd0cdadafbd9", "layout_sha256": "14795a5a53a847fa6752121c3ead20cf69e381c8ad37d38be05fb6de3a6914c1", "original_layout_sha256": "de03b79b58201370df53613debdf6df361c21ceab3b020c47178798ea3e8c881", "historical_algorithm_preserved": false}
+{"version": "instrumented", "before": "422997977b02c4298c2d4a6bdd88e17bf3f32bea", "historical_fix": "e0db688fcfd16c8fcf8a808b3279580780b76e62", "port": 15107, "image": "sha256:2c6c81494efa9d4146d4f914ca8193c02fdaa01043865f42aa0af3ea465bd1da", "layout_sha256": "0afe130002ef741ee4e9867a252522a358a88091dfeaddb8b128b6065b0900f5", "original_layout_sha256": "764d73b23092ed9ecfaa6c962c513deaa700343f8ccb116fadd05e9ce3d94589", "historical_algorithm_preserved": true}

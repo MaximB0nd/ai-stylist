@@ -1,0 +1,10 @@
+{
+  "version": "before",
+  "before": "422997977b02c4298c2d4a6bdd88e17bf3f32bea",
+  "historical_fix": "e0db688fcfd16c8fcf8a808b3279580780b76e62",
+  "port": 15105,
+  "image": "sha256:489b17485fbbbcb00ca8076f2a9b8cf52aa1a2797cc13e505d969d15467fdccd",
+  "layout_sha256": "252935ed88de004706b5d6d2ee76eb55c5c1971486d95ccf582793c70cd0ba44",
+  "original_layout_sha256": "764d73b23092ed9ecfaa6c962c513deaa700343f8ccb116fadd05e9ce3d94589",
+  "historical_algorithm_preserved": false
+}

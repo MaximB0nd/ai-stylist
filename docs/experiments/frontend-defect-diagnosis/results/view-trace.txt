@@ -1,0 +1,11 @@
+MDK01.04 PZ06 SIMONENKO - SAVED REAL HISTORICAL PROTOCOL
+Recorded UTC: 2026-12-26T19:35:14.942107+00:00
+BEFORE: 422997977b02c4298c2d4a6bdd88e17bf3f32bea
+Actual CDP Debugger.paused; breakpoint line: 51
+FRAME setCurrent line 51
+FRAME IntersectionObserver.rootMargin line 67
+hash= #privacy-section-1 sectionId= privacy-section-4 scrollY= 187
+SECTION {'id': 'privacy-section-1', 'top': 100.375, 'scrollMarginTop': '100px'}
+SECTION {'id': 'privacy-section-4', 'top': 263.046875, 'scrollMarginTop': '100px'}
+OBSERVER {'id': 'privacy-section-1', 'visible': False, 'top': 100.375, 'rootTop': 168, 'rootBottom': 292}
+OBSERVER {'id': 'privacy-section-4', 'visible': True, 'top': 263.046875, 'rootTop': 168, 'rootBottom': 292}
