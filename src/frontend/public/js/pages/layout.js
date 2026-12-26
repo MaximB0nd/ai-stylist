@@ -1,5 +1,7 @@
+import { attachPrivacyDiagnostics } from "./privacy_diagnostics.js?v=front34-1";
 const SIDEBAR_STORAGE_KEY = "ai-stylist-sidebar-collapsed";
 let privacyAnchorObserver = null;
+let privacyAnchorCleanup = null;
 
 function setSidebarState(collapsed) {
 	document.documentElement.classList.toggle("is-sidebar-collapsed", collapsed);
@@ -27,11 +29,13 @@ function storeSidebarState(collapsed) {
 }
 
 function initializePrivacyAnchor() {
+	privacyAnchorCleanup?.();
+	privacyAnchorCleanup = null;
+	privacyAnchorObserver?.disconnect();
+	privacyAnchorObserver = null;
 	const anchor = document.querySelector(".privacy-anchor");
 	const links = [...document.querySelectorAll(".privacy-anchor a[href^='#']")];
 	if (!anchor || links.length === 0) {
-		privacyAnchorObserver?.disconnect();
-		privacyAnchorObserver = null;
 		return;
 	}
 
@@ -47,6 +51,8 @@ function initializePrivacyAnchor() {
 		return;
 	}
 
+	const diagnostics = attachPrivacyDiagnostics(anchor, sections);
+
 	function setCurrent(sectionId) {
 		for (const { link, section } of sections) {
 			if (section.id === sectionId) {
@@ -55,33 +61,42 @@ function initializePrivacyAnchor() {
 				link.removeAttribute("aria-current");
 			}
 		}
+		diagnostics.select(sectionId);
 	}
 
-	privacyAnchorObserver?.disconnect();
-	privacyAnchorObserver = new IntersectionObserver(
-		(entries) => {
-			const visible = entries
-				.filter((entry) => entry.isIntersecting)
-				.sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top)[0];
-			if (visible?.target?.id) {
-				setCurrent(visible.target.id);
-			}
-		},
-		{
-			rootMargin: "-22% 0px -62% 0px",
-			threshold: [0, 1],
-		},
-	);
+	function updateCurrent() {
+		// Use the same offset as native anchor scrolling, including the final section.
+		const atBottom = window.scrollY > 0 &&
+			Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+		const current = atBottom ? sections.at(-1) : sections.slice().reverse().find(({ section }) => {
+			const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+			return section.getBoundingClientRect().top <= offset + 1;
+		});
+		setCurrent((current ?? sections[0]).section.id);
+	}
+	let frame = null;
+	function scheduleUpdate() {
+		if (frame !== null) return;
+		frame = requestAnimationFrame(() => {
+			frame = null;
+			updateCurrent();
+		});
+	}
+	privacyAnchorObserver = new IntersectionObserver(scheduleUpdate, { threshold: [0, 1] });
 
 	for (const { section } of sections) {
 		privacyAnchorObserver.observe(section);
 	}
 
-	const current = sections
-		.slice()
-		.reverse()
-		.find(({ section }) => section.getBoundingClientRect().top <= window.innerHeight * 0.38);
-	setCurrent((current ?? sections[0]).section.id);
+	window.addEventListener("scroll", scheduleUpdate, { passive: true });
+	window.addEventListener("resize", scheduleUpdate);
+	privacyAnchorCleanup = () => {
+		diagnostics.dispose();
+		window.removeEventListener("scroll", scheduleUpdate);
+		window.removeEventListener("resize", scheduleUpdate);
+		if (frame !== null) cancelAnimationFrame(frame);
+	};
+	updateCurrent();
 }
 
 export function initializeLayout() {

@@ -4,7 +4,7 @@ import { initializeAlbum, releaseAlbum } from "/js/pages/album.js?v=front31-1";
 import { initializeGeneration, releaseGeneration } from "/js/pages/generation.js?v=front31-1";
 import { initializeGallery, releaseGallery } from "/js/pages/gallery.js?v=front31-1";
 import { initializeHomeAlbums, initializeHomeFaq, initializeHomeGuideMotion, releaseHomeAlbums } from "/js/pages/home.js?v=front31-1";
-import { initializeLayout } from "/js/pages/layout.js?v=front19-1";
+import { initializeLayout } from "/js/pages/layout.js?v=front34-1";
 import { applyProfilePreferences, initializeProfile } from "/js/pages/profile.js?v=front11-1";
 
 document.addEventListener("pp:navigation:complete", initializeGeneration);
