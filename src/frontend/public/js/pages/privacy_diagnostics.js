@@ -16,6 +16,7 @@ export function createPrivacyDiagnostics({ enabled = false, readState, write = c
 		write({ operation: operation.id, stage, targetId: operation.targetId,
 			selectedId, targetTop: state.targetTop, selectedTop: state.selectedTop,
 			offset: state.offset, scrollY: state.scrollY,
+			remainingScroll: state.remainingScroll, targetGap: state.targetGap,
 			matched: selectedId === operation.targetId });
 	}
 	function activity() {
@@ -61,11 +62,15 @@ export function attachPrivacyDiagnostics(anchor, sections) {
 		readState(targetId, selectedId) {
 			const target = byId.get(targetId);
 			const selected = byId.get(selectedId);
+			const targetTop = target ? target.getBoundingClientRect().top : null;
+			const offset = target ? Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : null;
 			return {
-				targetTop: target ? rounded(target.getBoundingClientRect().top) : null,
+				targetTop: target ? rounded(targetTop) : null,
 				selectedTop: selected ? rounded(selected.getBoundingClientRect().top) : null,
-				offset: target ? Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : null,
+				offset,
 				scrollY: rounded(window.scrollY),
+				remainingScroll: rounded(document.documentElement.scrollHeight - innerHeight - window.scrollY),
+				targetGap: target ? rounded(targetTop - offset) : null,
 			};
 		},
 		write: (entry) => console.info("[privacy-navigation] " + JSON.stringify(entry)),

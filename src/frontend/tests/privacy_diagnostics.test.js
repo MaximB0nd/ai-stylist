@@ -52,7 +52,7 @@ test("diagnostics allowlists output fields and rejects arbitrary section IDs", (
 	s.diagnostics.begin("privacy-section-1"); s.diagnostics.select("privacy-section-1"); s.flush();
 	assert.equal(JSON.stringify(s.records).includes("must-not-be-emitted"), false);
 	assert.deepEqual(Object.keys(s.records.at(-1)).sort(),
-		["operation", "stage", "targetId", "selectedId", "targetTop", "selectedTop", "offset", "scrollY", "matched"].sort());
+		["operation", "stage", "targetId", "selectedId", "targetTop", "selectedTop", "offset", "scrollY", "remainingScroll", "targetGap", "matched"].sort());
 });
 test("dispose cancels delayed output and ignores subsequent events", () => {
 	const s = setup();

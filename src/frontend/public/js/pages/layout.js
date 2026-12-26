@@ -1,4 +1,5 @@
-import { attachPrivacyDiagnostics } from "./privacy_diagnostics.js?v=front34-1";
+import { attachPrivacyDiagnostics } from "./privacy_diagnostics.js?v=front34-2";
+import { choosePrivacySection } from "./privacy_selection.js?v=front34-2";
 const SIDEBAR_STORAGE_KEY = "ai-stylist-sidebar-collapsed";
 let privacyAnchorObserver = null;
 let privacyAnchorCleanup = null;
@@ -52,6 +53,7 @@ function initializePrivacyAnchor() {
 	}
 
 	const diagnostics = attachPrivacyDiagnostics(anchor, sections);
+	let requestedSectionId = window.location.hash.slice(1);
 
 	function setCurrent(sectionId) {
 		for (const { link, section } of sections) {
@@ -65,14 +67,12 @@ function initializePrivacyAnchor() {
 	}
 
 	function updateCurrent() {
-		// Use the same offset as native anchor scrolling, including the final section.
-		const atBottom = window.scrollY > 0 &&
-			Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
-		const current = atBottom ? sections.at(-1) : sections.slice().reverse().find(({ section }) => {
-			const offset = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-			return section.getBoundingClientRect().top <= offset + 1;
-		});
-		setCurrent((current ?? sections[0]).section.id);
+		const geometry = sections.map(({ section }) => ({ id: section.id,
+			top: section.getBoundingClientRect().top,
+			offset: Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0 }));
+		setCurrent(choosePrivacySection(geometry, { scrollY: window.scrollY,
+			height: window.innerHeight, documentHeight: document.documentElement.scrollHeight,
+			requestedId: requestedSectionId }));
 	}
 	let frame = null;
 	function scheduleUpdate() {
@@ -88,10 +88,40 @@ function initializePrivacyAnchor() {
 		privacyAnchorObserver.observe(section);
 	}
 
+	function onAnchorClick(event) {
+		if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		const link = event.target.closest("a[href^='#']");
+		if (link && anchor.contains(link)) {
+			requestedSectionId = link.hash.slice(1);
+			scheduleUpdate();
+		}
+	}
+	function onHashChange() {
+		requestedSectionId = window.location.hash.slice(1);
+		scheduleUpdate();
+	}
+	function onManualScroll() {
+		requestedSectionId = null;
+		scheduleUpdate();
+	}
+	function onScrollKey(event) {
+		if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+		if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) onManualScroll();
+	}
+	anchor.addEventListener("click", onAnchorClick);
+	window.addEventListener("hashchange", onHashChange);
+	window.addEventListener("wheel", onManualScroll, { passive: true });
+	window.addEventListener("touchmove", onManualScroll, { passive: true });
+	window.addEventListener("keydown", onScrollKey);
 	window.addEventListener("scroll", scheduleUpdate, { passive: true });
 	window.addEventListener("resize", scheduleUpdate);
 	privacyAnchorCleanup = () => {
 		diagnostics.dispose();
+		anchor.removeEventListener("click", onAnchorClick);
+		window.removeEventListener("hashchange", onHashChange);
+		window.removeEventListener("wheel", onManualScroll);
+		window.removeEventListener("touchmove", onManualScroll);
+		window.removeEventListener("keydown", onScrollKey);
 		window.removeEventListener("scroll", scheduleUpdate);
 		window.removeEventListener("resize", scheduleUpdate);
 		if (frame !== null) cancelAnimationFrame(frame);
