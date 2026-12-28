@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'docker-compose*'
+      - 'src/frontend/**'
       - 'src/backend_core/Dockerfile*'
       - 'src/backend_core/.dockerignore'
       - 'src/backend_core/requirements.txt'
@@ -29,4 +30,59 @@ jobs:
 
       - name: Build Backend Core Container
         run: docker compose build backend_core
-        
+
+  build-check-frontend:
+    name: Build and verify frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SECRET_KEY: ci-dummy-secret-key-for-build-check
+
+    steps:
+      - name: Checkout frontend source revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Record source revision
+        id: revision
+        shell: bash
+        run: |
+          revision="$(git rev-parse HEAD)"
+          printf '%s\n' "$revision" > src/frontend/.source-revision
+          printf 'sha=%s\n' "$revision" >> "$GITHUB_OUTPUT"
+          printf 'Frontend commit: %s\n' "$revision"
+
+      - name: Validate Compose configuration
+        run: docker compose --project-name ai-stylist-pz05 config --quiet
+
+      - name: Build frontend image
+        run: docker compose --project-name ai-stylist-pz05 build frontend
+
+      - name: Check generation form inside the built image
+        run: >-
+          docker compose --project-name ai-stylist-pz05 run --rm --no-deps
+          -T -e GENERATION_LAB_MODE=full frontend
+          uv run --no-sync python generation_lab.py --check
+
+      - name: Export verified frontend image
+        shell: bash
+        env:
+          FRONTEND_REVISION: ${{ steps.revision.outputs.sha }}
+        run: |
+          image="ai-stylist-frontend:$FRONTEND_REVISION"
+          archive="ai-stylist-frontend-$FRONTEND_REVISION.tar.gz"
+          docker image tag ai-stylist-pz05-frontend:latest "$image"
+          docker image save "$image" | gzip > "$archive"
+          sha256sum "$archive" > "$archive.sha256"
+
+      - name: Upload frontend package
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: frontend-image-${{ steps.revision.outputs.sha }}
+          path: |
+            ai-stylist-frontend-*.tar.gz
+            ai-stylist-frontend-*.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
