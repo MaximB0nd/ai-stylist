@@ -88,7 +88,3 @@ $results = @(
 )
 $results | Format-Table Category,Action,Expected,Actual,Result -AutoSize
 if ($results.Result -contains 'FAIL') { throw 'A permission check differed from the expected status.' }
-
-
-
-
