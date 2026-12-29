@@ -1,0 +1,26 @@
+services:
+  db:
+    container_name: !reset null
+    ports: !reset []
+
+  minio:
+    container_name: !reset null
+    image: ai-stylist-pz05-r3-minio:local
+    ports: !override
+      - "127.0.0.1:9000:9000"
+
+  backend_core:
+    container_name: !reset null
+    ports: !reset []
+    volumes: !reset []
+
+  frontend:
+    container_name: !reset null
+    build: !reset null
+    image: "ai-stylist-frontend:${PZ05_FRONTEND_REVISION:?Set the frontend revision}"
+    pull_policy: never
+
+  nginx:
+    container_name: !reset null
+    ports: !override
+      - "127.0.0.1:${NGINX_PORT:-8080}:80"
