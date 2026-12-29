@@ -1,0 +1,14 @@
+services:
+  backend_core:
+    build: !reset null
+    image: ai-stylist-pz05-r3-backend_core:latest
+    pull_policy: never
+
+  minio:
+    build: !reset null
+    ports: !reset []
+    pull_policy: never
+
+  nginx:
+    ports: !override
+      - "127.0.0.1:8081:80"

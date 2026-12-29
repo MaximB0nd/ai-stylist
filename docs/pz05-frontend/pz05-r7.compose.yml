@@ -1,0 +1,3 @@
+services:
+  frontend:
+    image: ai-stylist-frontend:pz05-1.0.1
