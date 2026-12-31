@@ -1,6 +1,8 @@
 import asyncio
 from contextlib import asynccontextmanager, suppress
 import logging
+import json
+from pathlib import Path
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -9,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.upload_limit import GenerationBodyLimit
 
 logger = logging.getLogger(__name__)
 
@@ -70,6 +73,11 @@ app = FastAPI(
 # - No allow_origin_regex: regex like r"localhost:\d+" would allow any local port
 #   with credentials, creating a security hole for malicious browser extensions.
 app.add_middleware(
+    GenerationBodyLimit,
+    limit_bytes=settings.GENERATION_MAX_BODY_BYTES,
+    path=f"{settings.API_V1_PREFIX}/generations",
+)
+app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
@@ -99,6 +107,15 @@ async def validation_exception_handler(
 
 # Include API v1 routes
 app.include_router(api_router, prefix=settings.API_V1_PREFIX)
+
+
+@app.get("/version", tags=["Health"])
+async def release_version() -> dict:
+    """Identify the installed release without disclosing configuration."""
+    metadata = Path("/app/release.json")
+    if metadata.is_file():
+        return json.loads(metadata.read_text())
+    return {"version": app.version, "revision": "development"}
 
 
 @app.get("/health", tags=["Health"])

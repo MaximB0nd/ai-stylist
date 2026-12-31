@@ -1,0 +1,51 @@
+# Personal installation section — Ivan Shulga
+
+Scope: backend_core component, source tag 0302-pz08-shulga-rc1,
+package version 1.0.2-rc1. Exact commit/build/archive SHA-256: results/installation.json.
+The runtime guide is deploy/backend/README.md and is included in the archive.
+
+Use only the extracted package for actual installation. Confirm the outer archive
+SHA-256 against the saved build protocol; run verify -> init -> load -> up ->
+probe.py initial in that order. On the recorded host use the extracted directory
+dist/pz08-rc1. Runtime: Docker Linux containers, Compose v2, Python >=3.11 for
+maintenance. backend=localhost:18088, S3=localhost:19008; project=stylist-pz08.
+Verify /version against manifest.json and /health=200 with both checks ok.
+
+Run the new checks from the submitted repository version after installation:
+
+```powershell
+python src/backend_core/labs/handover/run.py installation dist/pz08-rc1
+python src/backend_core/labs/handover/run.py protection dist/pz08-rc1
+python src/backend_core/labs/handover/run.py performance dist/pz08-rc1
+```
+
+Protection uses real HTTP, PostgreSQL, MinIO and /proc observations. The auxiliary
+client mounts only the probe scripts and result/private directories. The running
+backend has no application source bind mounts and its image ID must match the
+package manifest. Changing BODY_LIMIT recreates that same installed image.
+Working=25165824 bytes; reduced test=2097152. Expected outcomes are in PLAN.md.
+Both series restore the 24 MiB working setting in a finally block.
+
+Performance repeats PZ06 against the same seeded real five-PNG album, on a fresh
+reference image 1.0.1 and the installed candidate, with equal backend limits and
+client code. Load the reference image from the PZ05 package if unavailable.
+Image downloads are outside the timed JSON request interval; SHA-256 is checked
+after each series. Inside the Docker client, signed URLs are routed to minio:9000
+with the original Host header; the host control probe independently downloads
+the unchanged public localhost URLs. No application behavior is substituted.
+
+Raw scanner commands, versions, database date and exact-image findings are in
+results/composition.json and the associated SBOM/vulnerability files. Download
+the recorded Trivy/Gitleaks versions from their official releases and verify
+checksums before use. scan.py accepts explicit executable and DB-cache paths.
+Git history scope is all ancestors reachable from the source RC tag. Only the
+reviewed value-free history summary is published.
+
+Saved display: `python src/backend_core/labs/handover/show.py package` (or
+composition / protection / gate). This displays fixed protocols; it is not a
+new scan or HTTP measurement. For a fresh measurement use run.py / scan.py.
+
+Keep .env, fixture.json, .venv/handover-private and backups private. Do not expose
+the test ports to the LAN. If Release Gate is FAIL, handover remains held even
+when normal installation succeeds. Changes to package contents require a new
+source tag/package/hash and affected checks; do not overwrite a published RC.

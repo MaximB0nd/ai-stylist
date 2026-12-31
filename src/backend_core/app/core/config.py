@@ -30,6 +30,7 @@ class Settings(BaseSettings):
 
     PROJECT_NAME: str = "AI Stylist Backend Core"
     API_V1_PREFIX: str = "/api/v1"
+    GENERATION_MAX_BODY_BYTES: int = Field(default=24 * 1024 * 1024, ge=1)
 
     # Runtime environment: "development" | "staging" | "production"
     ENVIRONMENT: str = "development"
