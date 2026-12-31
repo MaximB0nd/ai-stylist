@@ -1,0 +1,8 @@
+{
+  "reference_median_p95": 31.657068999948024,
+  "candidate_median_p95": 48.66134800022337,
+  "relative_change_percent": 53.71400302505347,
+  "relative_pass": false,
+  "absolute_pass": true,
+  "policy": "One repeat after initial WARN; retain both rounds; no cherry-picking or causal speedup claim"
+}

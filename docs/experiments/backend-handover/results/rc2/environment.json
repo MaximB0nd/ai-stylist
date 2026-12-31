@@ -1,0 +1,26 @@
+{
+  "recorded_local": "2026-12-31",
+  "host": "Windows-11-10.0.26300-SP0",
+  "host_python": "3.13.15",
+  "test_python": "3.12.14",
+  "docker": "29.7.2",
+  "compose": "5.4.0",
+  "runtime": {
+    "python": "3.12.16",
+    "fastapi": "0.161.1",
+    "starlette": "1.9.0",
+    "dnspython": "2.9.2",
+    "pyasn1": "0.6.5",
+    "pyjwt": "2.15.1",
+    "jwt_algorithm": "HS256"
+  },
+  "verification_scripts_sha256": {
+    "gate.py": "7e7b35c8a2faedfe55d7afec59946bd8273516be8ee557c5d5dc37b9ad6fdfec",
+    "performance_client.py": "838bfe5862bb6359c6702170a0f9567e6678d444a116ab667f6826d0469be201",
+    "repeat.py": "5822ea96616ebfb7ba978fd79df83f11256854812518631c7809ef865def3772",
+    "run.py": "b8868cfc58ffae807fe453ec9f7a19cfae1d0577e1ded713368f6365711573c8",
+    "scan.py": "24462d4e92a6998e5c7761c60e8b5c2577cb4b6189f50b6c85f7cf621624533e",
+    "show.py": "5082eb9d5db5f1169e119a3ef2c8d5bb0e0f37c1ae7a292933683c919a900c7d",
+    "upload_probe.py": "735cf5d235ca33073e6cc77770400aa6f6c802e164df820b25abcca2690207ad"
+  }
+}

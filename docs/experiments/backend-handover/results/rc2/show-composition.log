@@ -1,0 +1,21 @@
+MDK03.02 PZ08 - SAVED ACTUAL PACKAGE PROTOCOL
+
+RC1 0302-pz08-shulga-rc1 version=1.0.2-rc1
+Backend components: python-jose=3.5.0; ecdsa=0.19.2; pyjwt=2.15.1; dnspython=2.9.0; pyasn1=0.6.4
+MinIO base OS: 3.20.10
+CVE-2026-85394: REPLACE IN RC2
+CVE-2026-128089: UPDATE IN RC2
+CVE-2026-119194..119197: UPDATE IN RC2
+CVE-2026-40344: BLOCK
+ALPINE-EOL: BLOCK
+Gitleaks 8.30.1: commits=63, signals=3, open=0; values not published
+
+RC2 0302-pz08-shulga-rc2 version=1.0.2-rc2
+Backend components: python-jose=ABSENT; ecdsa=ABSENT; pyjwt=2.15.1; dnspython=2.9.2; pyasn1=0.6.5
+MinIO base OS: 3.24.4
+CVE-2026-85394: REMOVED
+CVE-2026-128089: FIXED
+CVE-2026-119194..119197: FIXED
+CVE-2026-40344: BLOCK
+ALPINE-EOL: FIXED
+Gitleaks 8.30.1: commits=65, signals=5, open=0; values not published

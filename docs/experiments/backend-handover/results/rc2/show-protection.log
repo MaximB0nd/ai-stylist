@@ -1,0 +1,28 @@
+MDK03.02 PZ08 - SAVED ACTUAL PACKAGE PROTOCOL
+RC=0302-pz08-shulga-rc2 version=1.0.2-rc2 commit=4bee9ffaaaf8cfc189b38099b7c97d87bc851fec
+working-24mib: limit=25165824; health=ok
+  below: bytes=25165823; HTTP=202; FD_after=0; PASS=True
+    albums_delta=1 objects_delta=2
+  exact: bytes=25165824; HTTP=202; FD_after=0; PASS=True
+    albums_delta=1 objects_delta=2
+  advertised-excess: bytes=25165825; HTTP=413; FD_after=0; PASS=True
+    DB/S3 snapshots equal=True; request_id=d4b99827dd0b4c7482feea258e676c90
+  streamed-excess: bytes=25165825; HTTP=413; FD_after=0; PASS=True
+    DB/S3 snapshots equal=True; request_id=b35a0173e01a47cb9d434756293c0c20
+  disconnect: bytes=1310720; HTTP=disconnect; FD_after=0; PASS=True
+    observed staged file=1310720; DB/S3 unchanged=True
+  valid-after-rejection: bytes=25165823; HTTP=202; FD_after=0; PASS=True
+    albums_delta=1 objects_delta=2
+test-2mib: limit=2097152; health=ok
+  below: bytes=2097151; HTTP=202; FD_after=0; PASS=True
+    albums_delta=1 objects_delta=2
+  exact: bytes=2097152; HTTP=202; FD_after=0; PASS=True
+    albums_delta=1 objects_delta=2
+  advertised-excess: bytes=2097153; HTTP=413; FD_after=0; PASS=True
+    DB/S3 snapshots equal=True; request_id=a5af41fa2508459da5aa5dde864f6cc1
+  streamed-excess: bytes=2097153; HTTP=413; FD_after=0; PASS=True
+    DB/S3 snapshots equal=True; request_id=db5d8379595b4d90a3fa0192dec7f0a4
+  disconnect: bytes=1310720; HTTP=disconnect; FD_after=0; PASS=True
+    observed staged file=1310720; DB/S3 unchanged=True
+  valid-after-rejection: bytes=2097151; HTTP=202; FD_after=0; PASS=True
+    albums_delta=1 objects_delta=2

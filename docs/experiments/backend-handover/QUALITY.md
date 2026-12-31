@@ -22,6 +22,13 @@ configuration and missing preconditions. Unsupported base OS coverage is an
 explicit limitation. Every omitted assessment stays open rather than becoming
 a false PASS. History findings require review even when they are examples.
 
+Actual RC2 outcome: the selected seven Python advisories are absent from the
+repeat scan, while the MinIO server and remaining unreviewed significant findings
+still hold handover. All 12 ingress cases passed. Absolute PZ06 limits passed;
+c=4 relative time exceeded 20% in the initial round and the single retained repeat.
+This remains a shared-host WARN needing review, not a causal defect claim or an
+automatic hosted-CI failure. Both rounds are retained; no passing round is selected.
+
 Installation/normal API/protection success proves only the stated laboratory
 properties. It does not erase a dependency finding. General availability,
 simultaneous uploads, slow senders, public TLS deployment, browser/frontend

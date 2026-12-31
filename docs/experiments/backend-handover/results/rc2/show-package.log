@@ -1,0 +1,11 @@
+MDK03.02 PZ08 - SAVED ACTUAL PACKAGE PROTOCOL
+
+RC1 0302-pz08-shulga-rc1 version=1.0.2-rc1
+commit=93383308da95c969578af3f4617f64c14c8904c0 build=local-20261231-rc1
+archive=pz08-rc1.tar.gz SHA-256=6213a5fed9108e2eee344ee1765244503998448e7c550e4ab8674d92739e0440
+Installed image matches manifest; backend source bind mounts=False
+
+RC2 0302-pz08-shulga-rc2 version=1.0.2-rc2
+commit=4bee9ffaaaf8cfc189b38099b7c97d87bc851fec build=local-20261231-rc2
+archive=pz08-rc2.tar.gz SHA-256=678fc9857ed0a2e851bb010d2b21810dfb9ca70e5c13f55717890128d165ce9c
+Installed image matches manifest; backend source bind mounts=False

@@ -1,0 +1,22 @@
+{
+  "label": "repeat-rc-c4-r2",
+  "version": {
+    "version": "1.0.2-rc2",
+    "revision": "4bee9ffaaaf8cfc189b38099b7c97d87bc851fec"
+  },
+  "concurrency": 4,
+  "attempts": 200,
+  "completed": 200,
+  "errors": 0,
+  "deadline": false,
+  "elapsed_s": 1.3940073329999905,
+  "p50_ms": 23.450969000123223,
+  "p95_ms": 48.66134800022337,
+  "min_ms": 13.995388000012099,
+  "max_ms": 117.29320699987511,
+  "rss_mib": 106.203125,
+  "samples": 58,
+  "successful_rps": 143.4712682390182,
+  "integrity": true,
+  "health": 200
+}

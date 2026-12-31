@@ -1,0 +1,134 @@
+{
+  "recorded_utc": "2026-12-31T19:31:16Z",
+  "limit_bytes": 2097152,
+  "label": "test-2mib",
+  "base_url": "http://backend:8000",
+  "cases": [
+    {
+      "case": "below",
+      "input_bytes": 2097151,
+      "transfer": "Content-Length",
+      "http": 202,
+      "request_id": "a4917fec4a0748a39284d434545601ec",
+      "state_unchanged": false,
+      "albums_delta": 1,
+      "objects_delta": 2,
+      "peak_observed_temp_bytes": 2097151,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "2343749bd358f55991ac8593b48d8de14fe19cbf0d54eb8a1c76685024403091",
+      "state_after_sha256": "6792612e279c5bbf4c69d3b8388d1959d23db46eb3cf24bf9200e70076766530"
+    },
+    {
+      "case": "exact",
+      "input_bytes": 2097152,
+      "transfer": "Content-Length",
+      "http": 202,
+      "request_id": "2f643c2a450e4009b954a2a92b7b617d",
+      "state_unchanged": false,
+      "albums_delta": 1,
+      "objects_delta": 2,
+      "peak_observed_temp_bytes": 2097152,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "6792612e279c5bbf4c69d3b8388d1959d23db46eb3cf24bf9200e70076766530",
+      "state_after_sha256": "38bbb9d9015170c5209694e8084952378ab14b21273c7210e6b7079b07706290"
+    },
+    {
+      "case": "advertised-excess",
+      "input_bytes": 2097153,
+      "transfer": "Content-Length",
+      "http": 413,
+      "request_id": "a5af41fa2508459da5aa5dde864f6cc1",
+      "state_unchanged": true,
+      "albums_delta": 0,
+      "objects_delta": 0,
+      "peak_observed_temp_bytes": 0,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "38bbb9d9015170c5209694e8084952378ab14b21273c7210e6b7079b07706290",
+      "state_after_sha256": "38bbb9d9015170c5209694e8084952378ab14b21273c7210e6b7079b07706290"
+    },
+    {
+      "case": "streamed-excess",
+      "input_bytes": 2097153,
+      "transfer": "chunked",
+      "http": 413,
+      "request_id": "db5d8379595b4d90a3fa0192dec7f0a4",
+      "state_unchanged": true,
+      "albums_delta": 0,
+      "objects_delta": 0,
+      "peak_observed_temp_bytes": 2031616,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "38bbb9d9015170c5209694e8084952378ab14b21273c7210e6b7079b07706290",
+      "state_after_sha256": "38bbb9d9015170c5209694e8084952378ab14b21273c7210e6b7079b07706290"
+    },
+    {
+      "case": "disconnect",
+      "received_bytes": 1310720,
+      "paused_temp_files": [
+        {
+          "fd": "18",
+          "bytes": 1310720
+        }
+      ],
+      "temporary_fds_after": 0,
+      "state_unchanged": true,
+      "passed": true
+    },
+    {
+      "case": "valid-after-rejection",
+      "input_bytes": 2097151,
+      "transfer": "Content-Length",
+      "http": 202,
+      "request_id": "ecd5e3a850a84eb991cbf4630bd3d54c",
+      "state_unchanged": false,
+      "albums_delta": 1,
+      "objects_delta": 2,
+      "peak_observed_temp_bytes": 2097151,
+      "temporary_fds_after": 0,
+      "passed": true,
+      "state_before_sha256": "38bbb9d9015170c5209694e8084952378ab14b21273c7210e6b7079b07706290",
+      "state_after_sha256": "d63203f0781559d745f976591201cc22b2b2294969b07ebfc72f40fe8fcd9dc2"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "checks": {
+      "postgresql": "ok",
+      "minio": "ok"
+    }
+  },
+  "passed": true,
+  "installed": {
+    "manifest": {
+      "version": "1.0.2-rc2",
+      "revision": "4bee9ffaaaf8cfc189b38099b7c97d87bc851fec",
+      "source_tag": "0302-pz08-shulga-rc2",
+      "build_id": "local-20261231-rc2",
+      "built_utc": "2026-12-31T19:27:31.826218+00:00",
+      "platform": "linux/amd64",
+      "images": {
+        "stylist-pz08-backend:1.0.2-rc2": "sha256:0a2832802f42da770a6373a49b928e22f157372ccc9079d06ecd871415a28ab4",
+        "stylist-pz08-postgres:16": "sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb",
+        "stylist-pz08-minio:2025-09-07-alpine324": "sha256:ba6f738eeed5ce31e49d031b211c657ce14684d78e61e8ceb31adc3030127335"
+      }
+    },
+    "installed_version": {
+      "version": "1.0.2-rc2",
+      "revision": "4bee9ffaaaf8cfc189b38099b7c97d87bc851fec"
+    },
+    "package": "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\dist\\pz08-rc2",
+    "archive": "pz08-rc2.tar.gz",
+    "archive_sha256": "678fc9857ed0a2e851bb010d2b21810dfb9ca70e5c13f55717890128d165ce9c",
+    "installed_image": "sha256:0a2832802f42da770a6373a49b928e22f157372ccc9079d06ecd871415a28ab4",
+    "backend_source_bind_mounts": false
+  },
+  "diagnostic_audit": {
+    "payload_marker_absent": true,
+    "bearer_token_absent": true,
+    "password_absent": true,
+    "scope": "backend log for this series"
+  }
+}

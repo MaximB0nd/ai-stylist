@@ -104,12 +104,28 @@ def main():
             evidence="QUALITY.md; INSTALL.md",
         ),
     ]
+    quality_ok = all(q["absolute_pass"] and q["relative_pass"] for q in quality)
+    if not quality_ok and all(q["absolute_pass"] for q in quality):
+        criteria[4]["status"] = "WARN"
+        criteria[4]["action"] = (
+            "Shared-host relative threshold needs review; this is not an automatic CI block"
+        )
+        if (RESULTS / "repeat-quality.json").is_file():
+            criteria[4]["repeat"] = load("repeat-quality.json")
+            criteria[4]["evidence"] += "; repeat-quality.json"
     result = dict(
         source_tag=installed["manifest"]["source_tag"],
         version=installed["manifest"]["version"],
         archive_sha256=installed["archive_sha256"],
         criteria=criteria,
-        blockers=assessment["blockers"],
+        blockers=assessment["blockers"]
+        + (
+            []
+            if quality_ok
+            else [
+                "Quality Gate relative-time WARN requires review; absolute limits passed; no causal defect or automatic CI failure is claimed"
+            ]
+        ),
         decision="PASS"
         if all(c["passed"] for c in criteria)
         else "FAIL - handover held",

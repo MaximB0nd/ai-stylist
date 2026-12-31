@@ -15,6 +15,57 @@ def read(name):
 
 def main(section):
     print("MDK03.02 PZ08 - SAVED ACTUAL PACKAGE PROTOCOL")
+    if section in ("package", "composition", "gate") and (RESULTS / "rc2").is_dir():
+        for candidate in ("rc1", "rc2"):
+            folder = RESULTS / candidate
+            installation = json.loads((folder / "installation.json").read_text())
+            metadata = installation["manifest"]
+            print(
+                f"\n{candidate.upper()} {metadata['source_tag']} version={metadata['version']}"
+            )
+            if section == "package":
+                print(f"commit={metadata['revision']} build={metadata['build_id']}")
+                print(
+                    f"archive={installation['archive']} SHA-256={installation['archive_sha256']}"
+                )
+                print(
+                    "Installed image matches manifest; backend source bind mounts=False"
+                )
+            elif section == "composition":
+                sbom = json.loads((folder / "backend.cdx.json").read_text())
+                versions = {
+                    row["name"].lower(): row.get("version")
+                    for row in sbom["components"]
+                }
+                print(
+                    "Backend components:",
+                    "; ".join(
+                        f"{name}={versions.get(name, 'ABSENT')}"
+                        for name in (
+                            "python-jose",
+                            "ecdsa",
+                            "pyjwt",
+                            "dnspython",
+                            "pyasn1",
+                        )
+                    ),
+                )
+                minio = json.loads((folder / "minio-vulnerabilities.json").read_text())
+                print("MinIO base OS:", minio["Metadata"]["OS"]["Name"])
+                assessment = json.loads((folder / "assessment.json").read_text())
+                for row in assessment["selected"]:
+                    print(f"{row['id']}: {row['decision']}")
+                history = json.loads((folder / "history.json").read_text())
+                print(
+                    f"Gitleaks {history['tool']}: commits={history['commits']}, signals={len(history['signals'])}, open={history['open_signals']}; values not published"
+                )
+            else:
+                gate = json.loads((folder / "release-gate.json").read_text())
+                for row in gate["criteria"]:
+                    status = row.get("status", "PASS" if row["passed"] else "FAIL")
+                    print(f"{status} {row['name']} -> {row['evidence']}")
+                print("DECISION:", gate["decision"])
+        return
     installed = read("installation.json")
     manifest = installed["manifest"]
     print(
@@ -44,9 +95,22 @@ def main(section):
                 f"{label}: limit={data['limit_bytes']}; health={data['health']['status']}"
             )
             for row in data["cases"]:
+                observed = sum(f["bytes"] for f in row.get("paused_temp_files", []))
                 print(
-                    f"  {row['case']}: bytes={row.get('input_bytes', row.get('received_bytes'))}; HTTP={row.get('http', 'disconnect')}; DB/S3 unchanged={row['state_unchanged']}; tempFD={row['temporary_fds_after']}; PASS={row['passed']}"
+                    f"  {row['case']}: bytes={row.get('input_bytes', row.get('received_bytes'))}; HTTP={row.get('http', 'disconnect')}; FD_after={row['temporary_fds_after']}; PASS={row['passed']}"
                 )
+                if "http" not in row:
+                    print(
+                        f"    observed staged file={observed}; DB/S3 unchanged={row['state_unchanged']}"
+                    )
+                elif row["http"] == 413:
+                    print(
+                        f"    DB/S3 snapshots equal={row['state_unchanged']}; request_id={row['request_id']}"
+                    )
+                else:
+                    print(
+                        f"    albums_delta={row['albums_delta']} objects_delta={row['objects_delta']}"
+                    )
     else:
         gate = read("release-gate.json")
         for row in gate["criteria"]:

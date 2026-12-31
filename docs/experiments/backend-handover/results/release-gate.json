@@ -1,0 +1,54 @@
+{
+  "source_tag": "0302-pz08-shulga-rc2",
+  "version": "1.0.2-rc2",
+  "archive_sha256": "678fc9857ed0a2e851bb010d2b21810dfb9ca70e5c13f55717890128d165ce9c",
+  "criteria": [
+    {
+      "name": "Traceable installed package",
+      "passed": true,
+      "evidence": "installation.json"
+    },
+    {
+      "name": "Composition and applicable findings",
+      "passed": false,
+      "evidence": "composition.json; assessment.json"
+    },
+    {
+      "name": "History reviewed without published secrets",
+      "passed": true,
+      "evidence": "history.json"
+    },
+    {
+      "name": "Protection in installed RC",
+      "passed": true,
+      "evidence": "working-24mib.json; test-2mib.json"
+    },
+    {
+      "name": "Applicable Quality Gate v2",
+      "passed": false,
+      "evidence": "quality.json; repeat-quality.json",
+      "status": "WARN",
+      "action": "Shared-host relative threshold needs review; this is not an automatic CI block",
+      "repeat": {
+        "reference_median_p95": 31.657068999948024,
+        "candidate_median_p95": 48.66134800022337,
+        "relative_change_percent": 53.71400302505347,
+        "relative_pass": false,
+        "absolute_pass": true,
+        "policy": "One repeat after initial WARN; retain both rounds; no cherry-picking or causal speedup claim"
+      }
+    },
+    {
+      "name": "Version-linked personal sections",
+      "passed": true,
+      "evidence": "QUALITY.md; INSTALL.md"
+    }
+  ],
+  "blockers": [
+    "MinIO CVE-2026-40344: affected server remains in the package; transfer held pending an approved supported update/replacement.",
+    "Other HIGH/CRITICAL OS and Go findings remain in raw reports; no blanket waiver or completed assessment is claimed.",
+    "Quality Gate relative-time WARN requires review; absolute limits passed; no causal defect or automatic CI failure is claimed"
+  ],
+  "decision": "FAIL - handover held",
+  "scope": "loopback laboratory backend component; no frontend/AI acceptance"
+}

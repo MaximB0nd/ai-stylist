@@ -1,0 +1,19 @@
+MDK03.02 PZ08 - SAVED ACTUAL PACKAGE PROTOCOL
+
+RC1 0302-pz08-shulga-rc1 version=1.0.2-rc1
+PASS Traceable installed package -> installation.json
+FAIL Composition and applicable findings -> composition.json; assessment.json
+PASS History reviewed without published secrets -> history.json
+PASS Protection in installed RC -> working-24mib.json; test-2mib.json
+PASS Applicable Quality Gate v2 -> quality.json
+PASS Version-linked personal sections -> QUALITY.md; INSTALL.md
+DECISION: FAIL - handover held
+
+RC2 0302-pz08-shulga-rc2 version=1.0.2-rc2
+PASS Traceable installed package -> installation.json
+FAIL Composition and applicable findings -> composition.json; assessment.json
+PASS History reviewed without published secrets -> history.json
+PASS Protection in installed RC -> working-24mib.json; test-2mib.json
+WARN Applicable Quality Gate v2 -> quality.json; repeat-quality.json
+PASS Version-linked personal sections -> QUALITY.md; INSTALL.md
+DECISION: FAIL - handover held

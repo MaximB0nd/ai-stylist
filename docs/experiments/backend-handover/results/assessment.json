@@ -1,0 +1,60 @@
+{
+  "selected": [
+    {
+      "id": "CVE-2026-85394",
+      "component": "PyJWT 2.15.1; python-jose/ecdsa/rsa absent",
+      "decision": "REMOVED",
+      "reason": "Runtime SBOM confirms removed affected JWT dependencies; legacy token compatibility is tested separately.",
+      "source": "https://github.com/advisories/GHSA-3qf3-8w2g-rqmx"
+    },
+    {
+      "id": "CVE-2026-128089",
+      "component": "dnspython 2.9.2",
+      "decision": "FIXED",
+      "reason": "Actual SBOM includes fixed version; the previous advisory is absent from the repeat report.",
+      "source": "https://github.com/rthalley/dnspython/security/advisories/GHSA-vvf4-9x63-8xvv"
+    },
+    {
+      "id": "CVE-2026-119194..119197",
+      "component": "pyasn1 0.6.5",
+      "decision": "FIXED",
+      "reason": "Actual fixed version is installed; all four previous advisories are absent from the repeat report.",
+      "source": "https://github.com/pyasn1/pyasn1/releases/tag/v0.6.5"
+    },
+    {
+      "id": "CVE-2026-40344",
+      "component": "MinIO RELEASE.2025-09-07T16-13-09Z",
+      "decision": "BLOCK",
+      "reason": "The installed server version falls in the vendor affected range and exposes S3 HTTP. Upload protection in backend does not protect direct S3. No vendor fix is included; exploit execution was not performed.",
+      "source": "https://github.com/advisories/GHSA-9c4q-hq6p-c237"
+    },
+    {
+      "id": "ALPINE-EOL",
+      "component": "MinIO base Alpine 3.24.4",
+      "decision": "FIXED",
+      "reason": "The repeated image scan identifies supported Alpine 3.24.4; server-version findings remain separate.",
+      "source": "https://alpinelinux.org/releases/"
+    }
+  ],
+  "blockers": [
+    "MinIO CVE-2026-40344: affected server remains in the package; transfer held pending an approved supported update/replacement.",
+    "Other HIGH/CRITICAL OS and Go findings remain in raw reports; no blanket waiver or completed assessment is claimed."
+  ],
+  "scope": "version/configuration assessment only; no exploit or cryptanalytic tests",
+  "unreviewed_findings_remain": true,
+  "previous_findings_absent": [
+    "CVE-2024-23342",
+    "CVE-2026-119194",
+    "CVE-2026-119195",
+    "CVE-2026-119196",
+    "CVE-2026-119197",
+    "CVE-2026-128089",
+    "CVE-2026-85394"
+  ],
+  "removed_runtime_components": [
+    "python-jose",
+    "ecdsa",
+    "rsa"
+  ],
+  "source_comparison": "RC1 vs RC2; same Trivy database timestamp"
+}

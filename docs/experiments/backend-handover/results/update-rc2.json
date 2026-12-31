@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "678fc9857ed0a2e851bb010d2b21810dfb9ca70e5c13f55717890128d165ce9c",
+  "extracted_from_archive": true,
+  "steps": [
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "verify"
+      ],
+      "exit_code": 0,
+      "log": "rc2-manage-verify.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "load"
+      ],
+      "exit_code": 0,
+      "log": "rc2-manage-load.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "up"
+      ],
+      "exit_code": 0,
+      "log": "rc2-manage-up.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "probe.py",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "rc2-probe-check.log"
+    }
+  ],
+  "old_rc1_token_http": 200,
+  "preserved_env_sha256": "53a133d8de7f41460beca48511657ca79b8aa9187c739440ea96656fc14c5b01",
+  "same_album_id": "7be2a17f-6b5b-4067-8de3-a1d6db383e7c",
+  "photos": 5
+}

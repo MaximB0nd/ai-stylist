@@ -19,6 +19,10 @@ python src/backend_core/labs/handover/run.py protection dist/pz08-rc2
 python src/backend_core/labs/handover/run.py performance dist/pz08-rc2
 ```
 
+After a relative-time WARN, run one retained repeat with
+`python src/backend_core/labs/handover/repeat.py dist/pz08-rc2`.
+Keep the first round and inspect repeat-quality.json; do not rerun until green.
+
 Protection uses real HTTP, PostgreSQL, MinIO and /proc observations. The auxiliary
 client mounts only the probe scripts and result/private directories. The running
 backend has no application source bind mounts and its image ID must match the

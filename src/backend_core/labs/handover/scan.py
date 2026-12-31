@@ -147,6 +147,16 @@ def main(package, trivy, gitleaks, cache):
                 "NON_SECRET",
                 "Generic rule matched a minified JavaScript expression without a credential string literal",
             )
+        elif (
+            finding["Commit"] == "1e7d1d671591ed114001e09c39683c3b5ca023f3"
+            and finding["File"]
+            == "docs/experiments/backend-handover/results/rc1/backend-vulnerabilities.json"
+            and finding["StartLine"] in (66, 199)
+        ):
+            disposition, rationale = (
+                "NON_SECRET",
+                "Public 40-hex GPG fingerprint in Python base-image metadata; not private key material",
+            )
         signals.append(
             dict(
                 file=finding["File"],
