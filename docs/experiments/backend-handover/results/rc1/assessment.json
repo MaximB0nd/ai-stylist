@@ -1,0 +1,46 @@
+{
+  "selected": [
+    {
+      "id": "CVE-2026-85394",
+      "component": "python-jose 3.5.0",
+      "decision": "REPLACE IN RC2",
+      "reason": "Affected version included. This configuration uses a random symmetric secret and an explicit HS256 allow-list; asymmetric-key preconditions are not established. Replace with existing PyJWT rather than retain the obsolete component.",
+      "source": "https://github.com/advisories/GHSA-3qf3-8w2g-rqmx"
+    },
+    {
+      "id": "CVE-2026-128089",
+      "component": "dnspython 2.9.0",
+      "decision": "UPDATE IN RC2",
+      "reason": "Included transitive dependency is below fixed 2.9.2. Runtime trigger was not reproduced; update defensively and confirm package composition.",
+      "source": "https://github.com/rthalley/dnspython/security/advisories/GHSA-vvf4-9x63-8xvv"
+    },
+    {
+      "id": "CVE-2026-119194..119197",
+      "component": "pyasn1 0.6.4",
+      "decision": "UPDATE IN RC2",
+      "reason": "Included version is below fixed 0.6.5; ASN.1 processing is not part of the HS256 token path. Update the dependency and repeat composition checks.",
+      "source": "https://github.com/pyasn1/pyasn1/releases/tag/v0.6.5"
+    },
+    {
+      "id": "CVE-2026-40344",
+      "component": "MinIO RELEASE.2025-09-07T16-13-09Z",
+      "decision": "BLOCK",
+      "reason": "The installed server version falls in the vendor affected range and exposes S3 HTTP. Upload protection in backend does not protect direct S3. No vendor fix is included; exploit execution was not performed.",
+      "source": "https://github.com/advisories/GHSA-9c4q-hq6p-c237"
+    },
+    {
+      "id": "ALPINE-EOL",
+      "component": "MinIO base Alpine 3.20.10",
+      "decision": "BLOCK",
+      "reason": "Trivy explicitly reports an unsupported distribution and potentially incomplete vulnerability coverage.",
+      "source": "https://alpinelinux.org/releases/"
+    }
+  ],
+  "blockers": [
+    "MinIO CVE-2026-40344: affected server remains in the package; transfer held pending an approved supported update/replacement.",
+    "MinIO Alpine 3.20 is unsupported; rebuild on a supported base.",
+    "Other HIGH/CRITICAL OS and Go findings remain in raw reports; no blanket waiver or completed assessment is claimed."
+  ],
+  "scope": "version/configuration assessment only; no exploit or cryptanalytic tests",
+  "unreviewed_findings_remain": true
+}

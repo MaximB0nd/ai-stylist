@@ -1,0 +1,51 @@
+{
+  "archive_sha256": "6213a5fed9108e2eee344ee1765244503998448e7c550e4ab8674d92739e0440",
+  "extracted_from_archive": true,
+  "steps": [
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "verify"
+      ],
+      "exit_code": 0,
+      "log": "manage-verify.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "init"
+      ],
+      "exit_code": 0,
+      "log": "manage-init.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "load"
+      ],
+      "exit_code": 0,
+      "log": "manage-load.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "manage.py",
+        "up"
+      ],
+      "exit_code": 0,
+      "log": "manage-up.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\ivan2\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "probe.py",
+        "initial"
+      ],
+      "exit_code": 0,
+      "log": "probe-initial.log"
+    }
+  ]
+}

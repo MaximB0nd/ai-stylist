@@ -1,0 +1,12 @@
+Administrator role updated
+{
+  "album_id": "7be2a17f-6b5b-4067-8de3-a1d6db383e7c",
+  "photos": 5,
+  "image_hashes_equal": true,
+  "owner_read": 200,
+  "owner_admin_denied": 401,
+  "owner_admin_login_denied": 401,
+  "admin_snapshot": 200,
+  "admin_foreign_album_denied": 403,
+  "expires": "3600"
+}

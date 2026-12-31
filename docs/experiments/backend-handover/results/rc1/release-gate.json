@@ -1,0 +1,44 @@
+{
+  "source_tag": "0302-pz08-shulga-rc1",
+  "version": "1.0.2-rc1",
+  "archive_sha256": "6213a5fed9108e2eee344ee1765244503998448e7c550e4ab8674d92739e0440",
+  "criteria": [
+    {
+      "name": "Traceable installed package",
+      "passed": true,
+      "evidence": "installation.json"
+    },
+    {
+      "name": "Composition and applicable findings",
+      "passed": false,
+      "evidence": "composition.json; assessment.json"
+    },
+    {
+      "name": "History reviewed without published secrets",
+      "passed": true,
+      "evidence": "history.json"
+    },
+    {
+      "name": "Protection in installed RC",
+      "passed": true,
+      "evidence": "working-24mib.json; test-2mib.json"
+    },
+    {
+      "name": "Applicable Quality Gate v2",
+      "passed": true,
+      "evidence": "quality.json"
+    },
+    {
+      "name": "Version-linked personal sections",
+      "passed": true,
+      "evidence": "QUALITY.md; INSTALL.md"
+    }
+  ],
+  "blockers": [
+    "MinIO CVE-2026-40344: affected server remains in the package; transfer held pending an approved supported update/replacement.",
+    "MinIO Alpine 3.20 is unsupported; rebuild on a supported base.",
+    "Other HIGH/CRITICAL OS and Go findings remain in raw reports; no blanket waiver or completed assessment is claimed."
+  ],
+  "decision": "FAIL - handover held",
+  "scope": "loopback laboratory backend component; no frontend/AI acceptance"
+}

@@ -1,0 +1,97 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.release
+#1 transferring dockerfile: 642B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 139B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 224.06kB 0.4s done
+#5 DONE 0.4s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements-release.lock .
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r requirements-release.lock && pip check
+#8 CACHED
+
+#9 [5/8] COPY app ./app
+#9 DONE 0.1s
+
+#10 [6/8] COPY alembic ./alembic
+#10 DONE 0.0s
+
+#11 [7/8] COPY alembic.ini .
+#11 DONE 0.0s
+
+#12 [8/8] RUN printf '{"version":"%s","revision":"%s"}\n' "1.0.2-rc1" "93383308da95c969578af3f4617f64c14c8904c0" > /app/release.json
+#12 DONE 0.2s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:719dc23035369bcb76bef49927251d1583a189f814d565f74b7c40e79995c14e done
+#13 exporting config sha256:502988976548fff2930890d6a5e3fbaf7884e7afa4d29a32e8e16e72bb87546a done
+#13 exporting attestation manifest sha256:295261fab5e5e71d8ed1995d7f90bc73a01e0123d3e16c65c31e7242672ee12a done
+#13 exporting manifest list sha256:d88f20fb257951594ac487f46b9da1d8f681eeddfc196e66e6d23f89f674b439 done
+#13 naming to docker.io/library/stylist-pz08-backend:1.0.2-rc1 done
+#13 unpacking to docker.io/library/stylist-pz08-backend:1.0.2-rc1 0.1s done
+#13 DONE 0.3s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.release
+#1 transferring dockerfile: 616B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#4 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apk add --no-cache ca-certificates curl libc6-compat &&     curl -fsSL -o /usr/bin/minio https://github.com/minio/minio/releases/download/RELEASE.2025-09-07T16-13-09Z/minio.linux-amd64.RELEASE.2025-09-07T16-13-09Z &&     echo '7c5bd8512c6e966455b1d198209358b2d191c77a83ab377c4073281065fb855f  /usr/bin/minio' | sha256sum -c - &&     chmod +x /usr/bin/minio
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:9a9d7f44d80db7ef93086ea119fc41cb1659ae5b6dda391ba7f7f3ba1f83e36e done
+#6 exporting config sha256:226904778773d7421b520a3ab8a0a2246f5b5b5d6a793a9668b5409c24f76cdc done
+#6 exporting attestation manifest sha256:c8c58fcb4a58c9aceb3429dd773c24668d19249bd8f5a425b8acf7cde86457ed 0.0s done
+#6 exporting manifest list sha256:140bd39626254a37adabe2c9ebc1d11537ef8e1b0ae8dbc5df795a1133f81cb2 done
+#6 naming to docker.io/library/stylist-pz08-minio:2025-09-07 done
+#6 unpacking to docker.io/library/stylist-pz08-minio:2025-09-07 done
+#6 DONE 0.1s
+docker.io/library/postgres@sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb: Pulling from library/postgres
+Digest: sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb
+Status: Image is up to date for postgres@sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb
+docker.io/library/postgres:16-alpine@sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb
+{
+  "version": "1.0.2-rc1",
+  "revision": "93383308da95c969578af3f4617f64c14c8904c0",
+  "source_tag": "0302-pz08-shulga-rc1",
+  "build_id": "local-20261231-rc1",
+  "built_utc": "2026-12-31T19:12:34.356488+00:00",
+  "platform": "linux/amd64",
+  "images": {
+    "stylist-pz08-backend:1.0.2-rc1": "sha256:d88f20fb257951594ac487f46b9da1d8f681eeddfc196e66e6d23f89f674b439",
+    "stylist-pz08-postgres:16": "sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb",
+    "stylist-pz08-minio:2025-09-07": "sha256:140bd39626254a37adabe2c9ebc1d11537ef8e1b0ae8dbc5df795a1133f81cb2"
+  }
+}

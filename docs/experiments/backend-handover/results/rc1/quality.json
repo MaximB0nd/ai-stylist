@@ -1,0 +1,20 @@
+[
+  {
+    "concurrency": 1,
+    "absolute_pass": true,
+    "reference_p95_median": 12.457578000010017,
+    "candidate_p95_median": 10.331349000011869,
+    "reference_rss_max": 106.390625,
+    "candidate_rss_max": 106.37890625,
+    "relative_pass": true
+  },
+  {
+    "concurrency": 4,
+    "absolute_pass": true,
+    "reference_p95_median": 53.48661699997592,
+    "candidate_p95_median": 26.38994400001593,
+    "reference_rss_max": 107.28125,
+    "candidate_rss_max": 107.4609375,
+    "relative_pass": true
+  }
+]
