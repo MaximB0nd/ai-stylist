@@ -43,7 +43,7 @@ def package(version, output, build_id, source_tag):
         with tarfile.open(archive) as file:
             file.extractall(source, filter="data")
         backend = f"stylist-pz08-backend:{version}"
-        minio = "stylist-pz08-minio:2025-09-07"
+        minio = "stylist-pz08-minio:2025-09-07-alpine324"
         run(
             "docker",
             "build",

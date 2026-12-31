@@ -1,22 +1,22 @@
 # Personal installation section — Ivan Shulga
 
-Scope: backend_core component, source tag 0302-pz08-shulga-rc1,
-package version 1.0.2-rc1. Exact commit/build/archive SHA-256: results/installation.json.
+Scope: backend_core component, source tag 0302-pz08-shulga-rc2,
+package version 1.0.2-rc2. Exact commit/build/archive SHA-256: results/installation.json.
 The runtime guide is deploy/backend/README.md and is included in the archive.
 
 Use only the extracted package for actual installation. Confirm the outer archive
 SHA-256 against the saved build protocol; run verify -> init -> load -> up ->
 probe.py initial in that order. On the recorded host use the extracted directory
-dist/pz08-rc1. Runtime: Docker Linux containers, Compose v2, Python >=3.11 for
+dist/pz08-rc2. Runtime: Docker Linux containers, Compose v2, Python >=3.11 for
 maintenance. backend=localhost:18088, S3=localhost:19008; project=stylist-pz08.
 Verify /version against manifest.json and /health=200 with both checks ok.
 
 Run the new checks from the submitted repository version after installation:
 
 ```powershell
-python src/backend_core/labs/handover/run.py installation dist/pz08-rc1
-python src/backend_core/labs/handover/run.py protection dist/pz08-rc1
-python src/backend_core/labs/handover/run.py performance dist/pz08-rc1
+python src/backend_core/labs/handover/run.py installation dist/pz08-rc2
+python src/backend_core/labs/handover/run.py protection dist/pz08-rc2
+python src/backend_core/labs/handover/run.py performance dist/pz08-rc2
 ```
 
 Protection uses real HTTP, PostgreSQL, MinIO and /proc observations. The auxiliary

@@ -1,7 +1,7 @@
 # Personal quality section — Ivan Shulga
 
-Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc1,
-package 1.0.2-rc1. Source commit, build and tested archive SHA-256 are recorded
+Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc2,
+package 1.0.2-rc2. Source commit, build and tested archive SHA-256 are recorded
 in results/installation.json. Submission evidence is versioned separately from
 the immutable source RC. No old protocol is presented as a fresh run.
 
@@ -28,3 +28,11 @@ simultaneous uploads, slow senders, public TLS deployment, browser/frontend
 behavior and actual AI results are outside this personal acceptance scope.
 Before a later release, update/replace affected components and repeat the
 applicable scans and installed-package checks on a new immutable candidate.
+
+RC2 remediation: core JWT now uses the PyJWT library already used by the admin
+module; python-jose, ecdsa and rsa are removed from the runtime lock. Existing
+auth/album/generation tests remain unchanged and issue legacy tokens using a
+test-only python-jose dependency, checking interoperability with the new decoder. dnspython is pinned to 2.9.2 and pyasn1 to 0.6.5.
+The MinIO binary version/checksum is unchanged but its Alpine base moves from
+unsupported 3.20 to pinned supported 3.24. These changes do not assert that all
+MinIO server findings are fixed; remaining vendor findings still block transfer.

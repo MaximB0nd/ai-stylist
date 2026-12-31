@@ -12,7 +12,7 @@ has been recorded.
 Build from clean committed sources identified by the immutable source tag:
 
 ```powershell
-python deploy/backend/package.py 1.0.2-rc1 dist/pz08-rc1 --source-tag 0302-pz08-shulga-rc1 --build-id <actual-build-id>
+python deploy/backend/package.py 1.0.2-rc2 dist/pz08-rc2 --source-tag 0302-pz08-shulga-rc2 --build-id <actual-build-id>
 ```
 
 Extract the resulting tar.gz into the installation directory, independently
@@ -23,10 +23,10 @@ GitHub Actions build; no local result is described as hosted CI.
 Run the installed checks and scans:
 
 ```powershell
-python src/backend_core/labs/handover/run.py installation dist/pz08-rc1
-python src/backend_core/labs/handover/run.py protection dist/pz08-rc1
-python src/backend_core/labs/handover/run.py performance dist/pz08-rc1
-python src/backend_core/labs/handover/scan.py dist/pz08-rc1 --trivy <trivy.exe> --gitleaks <gitleaks.exe> --cache <cache-directory>
+python src/backend_core/labs/handover/run.py installation dist/pz08-rc2
+python src/backend_core/labs/handover/run.py protection dist/pz08-rc2
+python src/backend_core/labs/handover/run.py performance dist/pz08-rc2
+python src/backend_core/labs/handover/scan.py dist/pz08-rc2 --trivy <trivy.exe> --gitleaks <gitleaks.exe> --cache <cache-directory>
 ```
 
 Trivy DB must be downloaded before the recorded scan; the scan records database

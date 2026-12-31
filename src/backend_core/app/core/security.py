@@ -3,7 +3,8 @@ from typing import Any
 import uuid
 
 import bcrypt
-from jose import JWTError, jwt
+import jwt
+from jwt import PyJWTError
 
 from app.core.config import settings
 
@@ -71,5 +72,5 @@ def decode_access_token(token: str) -> dict[str, Any] | None:
             algorithms=[settings.ALGORITHM],
         )
         return payload
-    except JWTError:
+    except PyJWTError:
         return None

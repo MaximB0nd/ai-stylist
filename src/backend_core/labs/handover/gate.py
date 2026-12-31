@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import statistics
+import subprocess
 
 RESULTS = (
     Path(__file__).resolve().parents[4] / "docs/experiments/backend-handover/results"
@@ -62,6 +63,15 @@ def main():
         for p in protection
     )
     same_images = composition["manifest"]["images"] == installed["manifest"]["images"]
+    tag = installed["manifest"]["source_tag"]
+    version = installed["manifest"]["version"]
+    personal_sections = []
+    for name in ("QUALITY.md", "INSTALL.md"):
+        content = subprocess.check_output(
+            ["git", "show", f"{tag}:docs/experiments/backend-handover/{name}"],
+            cwd=RESULTS.parents[3],
+        ).decode("utf-8")
+        personal_sections.append(tag in content and version in content)
     criteria = [
         dict(
             name="Traceable installed package",
@@ -90,10 +100,7 @@ def main():
         ),
         dict(
             name="Version-linked personal sections",
-            passed=all(
-                (RESULTS.parent / name).is_file()
-                for name in ("QUALITY.md", "INSTALL.md")
-            ),
+            passed=all(personal_sections),
             evidence="QUALITY.md; INSTALL.md",
         ),
     ]
