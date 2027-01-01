@@ -2,7 +2,7 @@
 
 Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc3,
 package 1.0.2-rc3. Source commit, build and tested archive SHA-256 are recorded
-in results/installation.json. Submission evidence is versioned separately from
+in results/rc3/installation.json. Submission evidence is versioned separately from
 the immutable source RC. No old protocol is presented as a fresh run.
 
 Requirements: R1 actual-image composition/known advisories and stated Git history;

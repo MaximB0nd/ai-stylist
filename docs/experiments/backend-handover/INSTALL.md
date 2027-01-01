@@ -1,7 +1,7 @@
 # Personal installation section — Ivan Shulga
 
 Scope: backend_core component, source tag 0302-pz08-shulga-rc3,
-package version 1.0.2-rc3. Exact commit/build/archive SHA-256: results/installation.json.
+package version 1.0.2-rc3. Exact commit/build/archive SHA-256: results/rc3/installation.json.
 The runtime guide is deploy/backend/README.md and is included in the archive.
 
 Use only the extracted package for actual installation. Confirm the outer archive
@@ -11,7 +11,13 @@ dist/pz08-rc3. Runtime: Docker Linux containers, Compose v2, Python >=3.11 for
 maintenance. backend=localhost:18089, S3=localhost:19009; project=stylist-pz08-rc3.
 Verify /version against manifest.json and /health=200 with both checks ok.
 
-Run the new checks from the submitted repository version after installation:
+Run the new checks from the submitted repository version after installation.
+First select a separate result/private directory in PowerShell:
+
+```powershell
+$env:HANDOVER_RESULTS = (Join-Path (Get-Location) "docs/experiments/backend-handover/results/rc3")
+$env:HANDOVER_PRIVATE = (Join-Path (Get-Location) ".venv/handover-private-rc3")
+```
 
 ```powershell
 python src/backend_core/labs/handover/run.py installation dist/pz08-rc3
@@ -39,7 +45,7 @@ with the original Host header; the host control probe independently downloads
 the unchanged public localhost URLs. No application behavior is substituted.
 
 Raw scanner commands, versions, database date and exact-image findings are in
-results/composition.json and the associated SBOM/vulnerability files. Download
+results/rc3/composition.json and the associated SBOM/vulnerability files. Download
 the recorded Trivy/Gitleaks versions from their official releases and verify
 checksums before use. scan.py accepts explicit executable and DB-cache paths.
 Git history scope is all ancestors reachable from the source RC tag. Only the
