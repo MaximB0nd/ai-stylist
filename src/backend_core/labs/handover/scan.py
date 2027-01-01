@@ -3,14 +3,15 @@
 import argparse
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import subprocess
 from datetime import datetime, timezone
 
 LAB = Path(__file__).resolve().parent
 REPO = LAB.parents[3]
-RESULTS = REPO / "docs/experiments/backend-handover/results"
-PRIVATE = REPO / ".venv/handover-private"
+RESULTS = Path(os.environ.get("HANDOVER_RESULTS", REPO / "docs/experiments/backend-handover/results"))
+PRIVATE = Path(os.environ.get("HANDOVER_PRIVATE", REPO / ".venv/handover-private"))
 
 
 def main(package, trivy, gitleaks, cache):

@@ -13,10 +13,11 @@ def read(name):
     return json.loads((RESULTS / name).read_text())
 
 
-def main(section):
+def main(section, candidate=None):
     print("MDK03.02 PZ08 - SAVED ACTUAL PACKAGE PROTOCOL")
     if section in ("package", "composition", "gate") and (RESULTS / "rc2").is_dir():
-        for candidate in ("rc1", "rc2"):
+        candidates = [candidate] if candidate else [name for name in ("rc1", "rc2", "rc3") if (RESULTS / name / "installation.json").is_file()]
+        for candidate in candidates:
             folder = RESULTS / candidate
             installation = json.loads((folder / "installation.json").read_text())
             metadata = installation["manifest"]
@@ -66,7 +67,10 @@ def main(section):
                     print(f"{status} {row['name']} -> {row['evidence']}")
                 print("DECISION:", gate["decision"])
         return
-    installed = read("installation.json")
+    selected = RESULTS / (candidate or ("rc3" if (RESULTS / "rc3/installation.json").is_file() else ""))
+    def read_selected(name):
+        return json.loads((selected / name).read_text())
+    installed = read_selected("installation.json")
     manifest = installed["manifest"]
     print(
         f"RC={manifest['source_tag']} version={manifest['version']} commit={manifest['revision']}"
@@ -90,7 +94,7 @@ def main(section):
         )
     elif section == "protection":
         for label in ("working-24mib", "test-2mib"):
-            data = read(label + ".json")
+            data = read_selected(label + ".json")
             print(
                 f"{label}: limit={data['limit_bytes']}; health={data['health']['status']}"
             )
@@ -127,4 +131,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "section", choices=["package", "composition", "protection", "gate"]
     )
-    main(parser.parse_args().section)
+    parser.add_argument("--candidate", choices=["rc1", "rc2", "rc3"])
+    args = parser.parse_args()
+    main(args.section, args.candidate)

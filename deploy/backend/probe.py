@@ -11,7 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from manage import ROOT, compose
+from manage import ROOT, backend_url, compose
 
 STATE = ROOT / "fixture.json"
 
@@ -22,7 +22,7 @@ def request(path, data=None, token=None, client=None):
         headers["Authorization"] = "Bearer " + token
     body = json.dumps(data).encode() if data is not None else None
     req = urllib.request.Request(
-        "http://localhost:18088" + path, data=body, headers=headers
+        backend_url() + path, data=body, headers=headers
     )
     try:
         response = (client or urllib.request.build_opener()).open(req, timeout=15)

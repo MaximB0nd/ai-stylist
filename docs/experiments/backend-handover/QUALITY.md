@@ -1,7 +1,7 @@
 # Personal quality section — Ivan Shulga
 
-Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc2,
-package 1.0.2-rc2. Source commit, build and tested archive SHA-256 are recorded
+Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc3,
+package 1.0.2-rc3. Source commit, build and tested archive SHA-256 are recorded
 in results/installation.json. Submission evidence is versioned separately from
 the immutable source RC. No old protocol is presented as a fresh run.
 
@@ -22,12 +22,13 @@ configuration and missing preconditions. Unsupported base OS coverage is an
 explicit limitation. Every omitted assessment stays open rather than becoming
 a false PASS. History findings require review even when they are examples.
 
-Actual RC2 outcome: the selected seven Python advisories are absent from the
-repeat scan, while the MinIO server and remaining unreviewed significant findings
-still hold handover. All 12 ingress cases passed. Absolute PZ06 limits passed;
-c=4 relative time exceeded 20% in the initial round and the single retained repeat.
-This remains a shared-host WARN needing review, not a causal defect claim or an
-automatic hosted-CI failure. Both rounds are retained; no passing round is selected.
+Historical RC1/RC2 outcomes remain FAIL in their frozen snapshots. RC3 outcomes
+are calculated only after the actual archived-package checks, in results/rc3.
+RC3 uses PGSTY Silo RELEASE.2026-12-26T00-00-00Z, a maintained MinIO fork with
+an explicit upstream/fork applicability assessment, rather than calling a
+scanner's recognition of a fork module proof of a vulnerable installed path.
+Any raw HIGH/CRITICAL signal without completed evidence still blocks transfer.
+The original absolute/relative thresholds and retained-repeat rule are unchanged.
 
 Installation/normal API/protection success proves only the stated laboratory
 properties. It does not erase a dependency finding. General availability,
@@ -43,3 +44,13 @@ test-only python-jose dependency, checking interoperability with the new decoder
 The MinIO binary version/checksum is unchanged but its Alpine base moves from
 unsupported 3.20 to pinned supported 3.24. These changes do not assert that all
 MinIO server findings are fixed; remaining vendor findings still block transfer.
+
+RC3 remediation: a pinned Python 3.12 Alpine 3.24 image with updated runtime
+packages; PostgreSQL 16 Alpine 3.24 with updated OS packages and official gosu
+1.20 rebuilt from checksum-verified sources on Go 1.27.5; checksum-verified
+Silo 20261226. Three-image SBOMs and reports remain complete. The raw Silo
+CVE-2026-39414 signal requires both included vendor fixes, installed binary
+identity and a real bounded-record result; no scanner exclusion is configured.
+The album service retains owner checks and sequential failure behavior while
+performing all signing/DTO assembly in one worker handoff per album. Existing
+functional tests and real HTTP/S3 measurements verify its behavior.

@@ -12,6 +12,27 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
+def setting(name, default):
+    value = os.environ.get(name)
+    if value is not None:
+        return value
+    path = ROOT / ".env"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            key, separator, value = line.partition("=")
+            if separator and key == name:
+                return value
+    return default
+
+
+def project_name():
+    return setting("PROJECT_NAME", "stylist-pz08-rc3")
+
+
+def backend_url():
+    return "http://localhost:" + setting("BACKEND_PORT", "18089")
+
+
 def sha256(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -23,7 +44,7 @@ def compose(*args, **kwargs):
             "docker",
             "compose",
             "--project-name",
-            "stylist-pz08",
+            project_name(),
             "--env-file",
             str(ROOT / "release.env"),
             "--env-file",
@@ -63,7 +84,7 @@ def initialize():
     )
     with path.open("x", encoding="utf-8") as file:
         file.write("".join(f"{name}={secrets.token_hex(32)}\n" for name in names))
-        file.write("BACKEND_PORT=18088\nS3_PORT=19008\nMINIO_PRESIGNED_TTL=3600\n")
+        file.write("PROJECT_NAME=stylist-pz08-rc3\nBACKEND_PORT=18089\nS3_PORT=19009\nMINIO_PRESIGNED_TTL=3600\n")
     os.chmod(path, 0o600)
     print("Local configuration generated; secrets are not printed")
 

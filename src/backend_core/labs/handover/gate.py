@@ -1,13 +1,13 @@
 """Evaluate recorded RC evidence without treating missing checks as success."""
 
 import json
+import os
 from pathlib import Path
 import statistics
 import subprocess
 
-RESULTS = (
-    Path(__file__).resolve().parents[4] / "docs/experiments/backend-handover/results"
-)
+REPO = Path(__file__).resolve().parents[4]
+RESULTS = Path(os.environ.get("HANDOVER_RESULTS", REPO / "docs/experiments/backend-handover/results"))
 
 
 def load(name):
@@ -69,7 +69,7 @@ def main():
     for name in ("QUALITY.md", "INSTALL.md"):
         content = subprocess.check_output(
             ["git", "show", f"{tag}:docs/experiments/backend-handover/{name}"],
-            cwd=RESULTS.parents[3],
+            cwd=REPO,
         ).decode("utf-8")
         personal_sections.append(tag in content and version in content)
     criteria = [

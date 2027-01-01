@@ -13,7 +13,7 @@ python manage.py up
 python probe.py initial
 ```
 
-The dedicated project is `stylist-pz08`; ports 18088 and 19008 bind to loopback. Existing applications and
+The dedicated project is `stylist-pz08-rc3`; ports 18089 and 19009 bind to loopback. Existing applications and
 volumes are not used. Configure a real AI_CORE_URL and matching tokens in the local `.env` before actual
 generation. The laboratory fixture is explicitly a completed seeded album, not an AI-generated result.
 No AI server, transport or database is mocked. AI generation is outside this installation experiment.
@@ -52,7 +52,7 @@ a production installation. Before restore compare the known Compose project/volu
 All assertions must pass; a created backup without a successful restore is not a verified backup.
 
 Compatibility: start a real separate Nginx on 18081 before installation; record its image ID and HTTP response.
-Repeat after installation. Keep its configuration and container unchanged; backend uses 18088 instead of 18081.
+Repeat after installation. Keep its configuration and container unchanged; backend uses 18089 instead of 18081.
 
 Evidence: `python probe.py` emits JSON without credentials, JWTs or presigned URLs. Save output and service logs
 under `docs/experiments/backend-release/`. Screenshots: CI; clean install; two-role access;
@@ -78,3 +78,14 @@ The accompanying Release Gate can be FAIL even when installation succeeds.
 Public hosting and frontend/AI acceptance are outside this loopback component
 check. Unresolved significant applicable findings must be addressed on a new RC
 before transfer. Do not overwrite an existing tagged package.
+
+## RC3 runtime and isolated upgrade
+
+The S3 image contains PGSTY Silo 20261226 (a maintained MinIO fork). It keeps the
+MinIO SDK and S3 data/API contract. New installations default to PROJECT_NAME=
+stylist-pz08-rc3, BACKEND_PORT=18089 and S3_PORT=19009. The maintenance scripts
+read these non-secret values from .env. The recorded RC2 upgrade used an
+independent private database/object backup restored to new RC3 volumes, leaving
+RC2 volumes intact. Check old album IDs, owner/admin access and all five PNG
+hashes after the transition. A successful upgrade does not alone establish
+Release Gate; use the version-linked quality section and complete protocols.

@@ -12,8 +12,8 @@ import urllib.request
 
 LAB = Path(__file__).resolve().parent
 REPO = LAB.parents[3]
-RESULTS = REPO / "docs/experiments/backend-handover/results"
-PRIVATE = REPO / ".venv/handover-private"
+RESULTS = Path(os.environ.get("HANDOVER_RESULTS", REPO / "docs/experiments/backend-handover/results"))
+PRIVATE = Path(os.environ.get("HANDOVER_PRIVATE", REPO / ".venv/handover-private"))
 
 
 def save(name, value):
@@ -27,7 +27,7 @@ def check_install(package):
     manage.verify()
     manifest = json.loads((package / "manifest.json").read_text())
     with urllib.request.urlopen(
-        "http://localhost:18088/version", timeout=10
+        manage.backend_url() + "/version", timeout=10
     ) as response:
         version = json.load(response)
     assert version["revision"] == manifest["revision"]
@@ -86,7 +86,7 @@ def tools_config(manage, package):
                 "docker",
                 "compose",
                 "-p",
-                "stylist-pz08",
+                manage.project_name(),
                 "--env-file",
                 str(package / "release.env"),
                 "--env-file",

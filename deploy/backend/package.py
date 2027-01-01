@@ -11,7 +11,6 @@ import tempfile
 from datetime import datetime, timezone
 
 REPO = Path(__file__).resolve().parents[2]
-POSTGRES = "postgres:16-alpine@sha256:3c5c8892d184f738f4fe282d14ddaa613a38f00f4189d2d94725ebe6f2909ddb"
 
 
 def run(*args, **kwargs):
@@ -43,7 +42,7 @@ def package(version, output, build_id, source_tag):
         with tarfile.open(archive) as file:
             file.extractall(source, filter="data")
         backend = f"stylist-pz08-backend:{version}"
-        minio = "stylist-pz08-minio:2025-09-07-alpine324"
+        minio = "stylist-pz08-minio:silo-20261226-rc3"
         run(
             "docker",
             "build",
@@ -70,9 +69,12 @@ def package(version, output, build_id, source_tag):
             minio,
             str(source / "docker/minio"),
         )
-        run("docker", "pull", "--platform", "linux/amd64", POSTGRES)
-        postgres = "stylist-pz08-postgres:16"
-        run("docker", "tag", POSTGRES, postgres)
+        postgres = "stylist-pz08-postgres:16-rc3"
+        run(
+            "docker", "build", "--platform", "linux/amd64", "-f",
+            str(source / "docker/postgres/Dockerfile.release"), "-t", postgres,
+            str(source / "docker/postgres"),
+        )
         for name in ("compose.yaml", "manage.py", "README.md", "probe.py"):
             shutil.copy2(source / "deploy/backend" / name, output / name)
         (output / "release.env").write_text(
