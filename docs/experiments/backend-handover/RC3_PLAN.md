@@ -72,3 +72,16 @@ existing PLAN.md and the frozen PZ06 Quality Gate v2.
   profile confirms five executor handoffs for each five-photo album. The batched
   implementation retains the unchanged contract tests: 60 focused tests passed,
   then 331 passed / 5 skipped locally. No synthetic timing expectation was added.
+
+- Review found a real restore isolation defect: replacing .env could redirect
+  subsequent Compose calls to the backup source project. Six new configuration
+  regressions failed before validation existed and passed after the early guard.
+- Ruling: preserve the first local 0302-pz08-shulga-rc3 tag/archived measurements;
+  use source tag 0302-pz08-shulga-rc3.1 and package version 1.0.2-rc3.1 for the
+  final revised RC3. No existing tag or recorded measurement is rewritten.
+- Final archive name: pz08-rc3-final.tar.gz; fresh final checks remain in results/rc3.
+  The initial package's complete measurements move to results/rc3-initial.
+
+- Duplicate-key restore regressions exposed inconsistent first/last-value parsing.
+  One shared parser now rejects duplicate keys in both files; 8 focused tests pass.
+  The independent read-only review found the P1 closed after this correction.

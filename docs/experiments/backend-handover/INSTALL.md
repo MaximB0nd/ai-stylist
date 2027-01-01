@@ -1,13 +1,13 @@
 # Personal installation section — Ivan Shulga
 
-Scope: backend_core component, source tag 0302-pz08-shulga-rc3,
-package version 1.0.2-rc3. Exact commit/build/archive SHA-256: results/rc3/installation.json.
+Scope: backend_core component, source tag 0302-pz08-shulga-rc3.1,
+package version 1.0.2-rc3.1. Exact commit/build/archive SHA-256: results/rc3/installation.json.
 The runtime guide is deploy/backend/README.md and is included in the archive.
 
 Use only the extracted package for actual installation. Confirm the outer archive
 SHA-256 against the saved build protocol; run verify -> init -> load -> up ->
 probe.py initial in that order. On the recorded host use the extracted directory
-dist/pz08-rc3. Runtime: Docker Linux containers, Compose v2, Python >=3.11 for
+dist/pz08-rc3-final. Runtime: Docker Linux containers, Compose v2, Python >=3.11 for
 maintenance. backend=localhost:18089, S3=localhost:19009; project=stylist-pz08-rc3.
 Verify /version against manifest.json and /health=200 with both checks ok.
 
@@ -20,13 +20,13 @@ $env:HANDOVER_PRIVATE = (Join-Path (Get-Location) ".venv/handover-private-rc3")
 ```
 
 ```powershell
-python src/backend_core/labs/handover/run.py installation dist/pz08-rc3
-python src/backend_core/labs/handover/run.py protection dist/pz08-rc3
-python src/backend_core/labs/handover/run.py performance dist/pz08-rc3
+python src/backend_core/labs/handover/run.py installation dist/pz08-rc3-final
+python src/backend_core/labs/handover/run.py protection dist/pz08-rc3-final
+python src/backend_core/labs/handover/run.py performance dist/pz08-rc3-final
 ```
 
 After a relative-time WARN, run one retained repeat with
-`python src/backend_core/labs/handover/repeat.py dist/pz08-rc3`.
+`python src/backend_core/labs/handover/repeat.py dist/pz08-rc3-final`.
 Keep the first round and inspect repeat-quality.json; do not rerun until green.
 
 Protection uses real HTTP, PostgreSQL, MinIO and /proc observations. The auxiliary
@@ -78,3 +78,11 @@ for the bounded CSV check, then assess_rc3.py. The installed storage binary
 hash/version is recorded in storage-runtime.json and compared with verified
 vendor provenance. Review all significant raw findings; a fork-specific fixed
 finding must keep its original scanner record and its proof.
+
+The RC3 package was revised after review found a restore-isolation issue.
+Its final source tag is 0302-pz08-shulga-rc3.1, version 1.0.2-rc3.1; the
+initial local RC3 tag and measurements are retained separately. The revised
+restore command validates project, ports and database/S3 credentials before
+any service stop or data change. It supports backups of that same destination;
+a cross-project migration requires a separately controlled copy to empty volumes,
+not this overwrite command. A mismatch is an error, never an implicit project switch.

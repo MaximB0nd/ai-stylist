@@ -1,7 +1,7 @@
 # Personal quality section — Ivan Shulga
 
-Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc3,
-package 1.0.2-rc3. Source commit, build and tested archive SHA-256 are recorded
+Object: AI Stylist backend_core component, source RC 0302-pz08-shulga-rc3.1,
+package 1.0.2-rc3.1. Source commit, build and tested archive SHA-256 are recorded
 in results/rc3/installation.json. Submission evidence is versioned separately from
 the immutable source RC. No old protocol is presented as a fresh run.
 
@@ -54,3 +54,11 @@ identity and a real bounded-record result; no scanner exclusion is configured.
 The album service retains owner checks and sequential failure behavior while
 performing all signing/DTO assembly in one worker handoff per album. Existing
 functional tests and real HTTP/S3 measurements verify its behavior.
+
+The RC3 package was revised after review found a restore-isolation issue.
+Its final source tag is 0302-pz08-shulga-rc3.1, version 1.0.2-rc3.1; the
+initial local RC3 tag and measurements are retained separately. The revised
+restore command validates project, ports and database/S3 credentials before
+any service stop or data change. It supports backups of that same destination;
+a cross-project migration requires a separately controlled copy to empty volumes,
+not this overwrite command. A mismatch is an error, never an implicit project switch.

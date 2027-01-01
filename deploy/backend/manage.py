@@ -12,17 +12,32 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
+def read_configuration(path):
+    values = {}
+    if not path.exists():
+        return values
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, separator, value = line.partition("=")
+        key = key.strip()
+        if not separator or not key:
+            raise ValueError("Invalid environment configuration line")
+        if key in values:
+            raise ValueError("Duplicate environment key: " + key)
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        values[key] = value
+    return values
+
+
 def setting(name, default):
     value = os.environ.get(name)
     if value is not None:
         return value
-    path = ROOT / ".env"
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            key, separator, value = line.partition("=")
-            if separator and key == name:
-                return value
-    return default
+    return read_configuration(ROOT / ".env").get(name, default)
 
 
 def project_name():
@@ -31,6 +46,24 @@ def project_name():
 
 def backend_url():
     return "http://localhost:" + setting("BACKEND_PORT", "18089")
+
+
+def validate_restore_configuration(path):
+    saved = read_configuration(path)
+    read_configuration(ROOT / ".env")
+    expected = {
+        "PROJECT_NAME": project_name(),
+        "BACKEND_PORT": setting("BACKEND_PORT", "18089"),
+        "S3_PORT": setting("S3_PORT", "19009"),
+        "POSTGRES_PASSWORD": setting("POSTGRES_PASSWORD", None),
+        "MINIO_PASSWORD": setting("MINIO_PASSWORD", None),
+    }
+    # Legacy RC2 backups belong to the old project, never the isolated RC3 lab.
+    saved.setdefault("PROJECT_NAME", "stylist-pz08")
+    if any(not value or saved.get(name) != value for name, value in expected.items()):
+        raise ValueError(
+            "Cannot restore a backup with different project, ports or storage credentials"
+        )
 
 
 def sha256(path):
@@ -139,6 +172,7 @@ def restore(source):
     for name in ("database.dump", "objects.tar", "config.env"):
         if sha256(source / name) != checks[name]:
             raise ValueError("Backup checksum mismatch")
+    validate_restore_configuration(source / "config.env")
     compose("stop", "backend", "minio")
     # This operation is intentionally explicit and restricted to the named lab project.
     with (source / "database.dump").open("rb") as file:

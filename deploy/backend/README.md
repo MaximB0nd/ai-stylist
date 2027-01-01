@@ -89,3 +89,9 @@ independent private database/object backup restored to new RC3 volumes, leaving
 RC2 volumes intact. Check old album IDs, owner/admin access and all five PNG
 hashes after the transition. A successful upgrade does not alone establish
 Release Gate; use the version-linked quality section and complete protocols.
+
+Restore isolation: manage.py restore rejects backup configuration from another
+Compose project, different published ports or different database/S3 credentials
+before stopping services or modifying data. This prevents a copied backup .env
+from redirecting later Compose calls. Restoring to a different project is a
+separate controlled migration, not an invocation of this overwrite command.
