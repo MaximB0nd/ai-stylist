@@ -38,47 +38,50 @@ class AlbumService:
                 detail="Access to this album is forbidden.",
             )
 
-        # Generate presigned URLs for each photo
-        photos: List[PhotoResponse] = []
-        get_url = (
-            self.storage.presigned_public_url
-            if hasattr(self.storage, "presigned_public_url")
-            else self.storage.presigned_url
-        )
-        for photo in album.photos:
-            url = await asyncio.to_thread(get_url, photo.object_key)
+        # Keep synchronous signing off the event loop with one executor handoff.
+        def build_response() -> AlbumDetailResponse:
+            photos: List[PhotoResponse] = []
+            get_url = (
+                self.storage.presigned_public_url
+                if hasattr(self.storage, "presigned_public_url")
+                else self.storage.presigned_url
+            )
+            for photo in album.photos:
+                url = get_url(photo.object_key)
 
-            photos.append(
-                PhotoResponse(
-                    id=photo.id,
-                    order_index=photo.order_index,
-                    url=url,
+                photos.append(
+                    PhotoResponse(
+                        id=photo.id,
+                        order_index=photo.order_index,
+                        url=url,
+                    )
                 )
+
+            return AlbumDetailResponse(
+                id=album.id,
+                title=album.title,
+                situation=album.situation,
+                styles=album.styles,
+                shoes=album.shoes,
+                impressions=album.impressions,
+                user_age=album.user_age,
+                user_height=album.user_height,
+                gender=album.gender,
+                source_face_url=(
+                    get_url(album.source_face_key)
+                    if album.source_face_key else None
+                ),
+                source_body_url=(
+                    get_url(album.source_body_key)
+                    if album.source_body_key else None
+                ),
+                created_at=album.created_at,
+                is_archived=album.is_archived,
+                total_photos=album.total_photos,
+                photos=photos,
             )
 
-        return AlbumDetailResponse(
-            id=album.id,
-            title=album.title,
-            situation=album.situation,
-            styles=album.styles,
-            shoes=album.shoes,
-            impressions=album.impressions,
-            user_age=album.user_age,
-            user_height=album.user_height,
-            gender=album.gender,
-            source_face_url=(
-                await asyncio.to_thread(get_url, album.source_face_key)
-                if album.source_face_key else None
-            ),
-            source_body_url=(
-                await asyncio.to_thread(get_url, album.source_body_key)
-                if album.source_body_key else None
-            ),
-            created_at=album.created_at,
-            is_archived=album.is_archived,
-            total_photos=album.total_photos,
-            photos=photos,
-        )
+        return await asyncio.to_thread(build_response)
 
     async def get_user_album_ids(
         self, user_id: uuid.UUID
