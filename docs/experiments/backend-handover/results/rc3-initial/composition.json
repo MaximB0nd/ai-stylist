@@ -1,0 +1,140 @@
+{
+  "recorded_utc": "2027-01-01T00:16:42.664997+00:00",
+  "manifest": {
+    "version": "1.0.2-rc3",
+    "revision": "89a98a57764cadcb2f9e6366fded197a27fa3b1e",
+    "source_tag": "0302-pz08-shulga-rc3",
+    "build_id": "local-20270101-rc3",
+    "built_utc": "2027-01-01T00:11:42.411573+00:00",
+    "platform": "linux/amd64",
+    "images": {
+      "stylist-pz08-backend:1.0.2-rc3": "sha256:cb267dcf95ae854c7cc87818a825f6a2795085e978ca28eecd16097edbd412c8",
+      "stylist-pz08-postgres:16-rc3": "sha256:ae82a505a83178f0f85ef49cc558052800053e5ab8212079460ef754d7533308",
+      "stylist-pz08-minio:silo-20261226-rc3": "sha256:3bbfd20b54ef267a878d7a6f7e2503ada56676b7110b1ae11f716933131308ec"
+    }
+  },
+  "tool": "Version: 0.77.0\n",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2027-01-01T07:08:14.1435781Z",
+    "UpdatedAt": "2026-12-31T07:08:14.143578721Z",
+    "DownloadedAt": "2026-12-31T17:27:31.0718544Z"
+  },
+  "images": [
+    {
+      "image": "stylist-pz08-backend:1.0.2-rc3",
+      "image_id": "sha256:cb267dcf95ae854c7cc87818a825f6a2795085e978ca28eecd16097edbd412c8",
+      "components": 98,
+      "counts": {
+        "MEDIUM": 7,
+        "LOW": 1
+      },
+      "sbom": "backend.cdx.json",
+      "report": "backend-vulnerabilities.json",
+      "sbom_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\backend.cdx.json",
+        "stylist-pz08-backend:1.0.2-rc3"
+      ],
+      "scan_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\backend-vulnerabilities.json",
+        "stylist-pz08-backend:1.0.2-rc3"
+      ]
+    },
+    {
+      "image": "stylist-pz08-postgres:16-rc3",
+      "image_id": "sha256:ae82a505a83178f0f85ef49cc558052800053e5ab8212079460ef754d7533308",
+      "components": 51,
+      "counts": {
+        "LOW": 1
+      },
+      "sbom": "postgres.cdx.json",
+      "report": "postgres-vulnerabilities.json",
+      "sbom_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\postgres.cdx.json",
+        "stylist-pz08-postgres:16-rc3"
+      ],
+      "scan_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\postgres-vulnerabilities.json",
+        "stylist-pz08-postgres:16-rc3"
+      ]
+    },
+    {
+      "image": "stylist-pz08-minio:silo-20261226-rc3",
+      "image_id": "sha256:3bbfd20b54ef267a878d7a6f7e2503ada56676b7110b1ae11f716933131308ec",
+      "components": 298,
+      "counts": {
+        "HIGH": 1
+      },
+      "sbom": "minio.cdx.json",
+      "report": "minio-vulnerabilities.json",
+      "sbom_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\minio.cdx.json",
+        "stylist-pz08-minio:silo-20261226-rc3"
+      ],
+      "scan_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\minio-vulnerabilities.json",
+        "stylist-pz08-minio:silo-20261226-rc3"
+      ]
+    }
+  ]
+}

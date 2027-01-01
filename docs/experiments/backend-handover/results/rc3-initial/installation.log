@@ -1,0 +1,25 @@
+Package SHA-256 verified
+{
+  "manifest": {
+    "version": "1.0.2-rc3",
+    "revision": "89a98a57764cadcb2f9e6366fded197a27fa3b1e",
+    "source_tag": "0302-pz08-shulga-rc3",
+    "build_id": "local-20270101-rc3",
+    "built_utc": "2027-01-01T00:11:42.411573+00:00",
+    "platform": "linux/amd64",
+    "images": {
+      "stylist-pz08-backend:1.0.2-rc3": "sha256:cb267dcf95ae854c7cc87818a825f6a2795085e978ca28eecd16097edbd412c8",
+      "stylist-pz08-postgres:16-rc3": "sha256:ae82a505a83178f0f85ef49cc558052800053e5ab8212079460ef754d7533308",
+      "stylist-pz08-minio:silo-20261226-rc3": "sha256:3bbfd20b54ef267a878d7a6f7e2503ada56676b7110b1ae11f716933131308ec"
+    }
+  },
+  "installed_version": {
+    "version": "1.0.2-rc3",
+    "revision": "89a98a57764cadcb2f9e6366fded197a27fa3b1e"
+  },
+  "package": "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\dist\\pz08-rc3",
+  "archive": "pz08-rc3.tar.gz",
+  "archive_sha256": "00d236768e1f04a443a76c800b3f2e86036b7df89168a7d82d35f9d3733cbea7",
+  "installed_image": "sha256:cb267dcf95ae854c7cc87818a825f6a2795085e978ca28eecd16097edbd412c8",
+  "backend_source_bind_mounts": false
+}

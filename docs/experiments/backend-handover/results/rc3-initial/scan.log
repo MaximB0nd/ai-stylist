@@ -1,0 +1,147 @@
+2027-01-01T03:16:43+03:00	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2027-01-01T03:16:50+03:00	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2027-01-01T03:16:50+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2027-01-01T03:16:50+03:00	INFO	Number of language-specific files	num=1
+2027-01-01T03:16:50+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2027-01-01T03:16:50+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2027-01-01T03:16:50+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=40
+2027-01-01T03:16:50+03:00	INFO	Number of language-specific files	num=1
+2027-01-01T03:16:50+03:00	INFO	[python-pkg] Detecting vulnerabilities...
+2027-01-01T03:16:51+03:00	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2027-01-01T03:16:51+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2027-01-01T03:16:51+03:00	INFO	Number of language-specific files	num=1
+2027-01-01T03:16:51+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2027-01-01T03:16:51+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2027-01-01T03:16:51+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=45
+2027-01-01T03:16:51+03:00	INFO	Number of language-specific files	num=1
+2027-01-01T03:16:51+03:00	INFO	[gobinary] Detecting vulnerabilities...
+2027-01-01T03:16:51+03:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+2027-01-01T03:16:51+03:00	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2027-01-01T03:16:51+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2027-01-01T03:16:51+03:00	INFO	Number of language-specific files	num=1
+2027-01-01T03:16:52+03:00	INFO	[vuln] Vulnerability scanning is enabled
+2027-01-01T03:16:52+03:00	INFO	Detected OS	family="alpine" version="3.24.4"
+2027-01-01T03:16:52+03:00	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=29
+2027-01-01T03:16:52+03:00	INFO	Number of language-specific files	num=1
+2027-01-01T03:16:52+03:00	INFO	[gobinary] Detecting vulnerabilities...
+{
+  "images": [
+    {
+      "image": "stylist-pz08-backend:1.0.2-rc3",
+      "image_id": "sha256:cb267dcf95ae854c7cc87818a825f6a2795085e978ca28eecd16097edbd412c8",
+      "components": 98,
+      "counts": {
+        "MEDIUM": 7,
+        "LOW": 1
+      },
+      "sbom": "backend.cdx.json",
+      "report": "backend-vulnerabilities.json",
+      "sbom_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\backend.cdx.json",
+        "stylist-pz08-backend:1.0.2-rc3"
+      ],
+      "scan_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\backend-vulnerabilities.json",
+        "stylist-pz08-backend:1.0.2-rc3"
+      ]
+    },
+    {
+      "image": "stylist-pz08-postgres:16-rc3",
+      "image_id": "sha256:ae82a505a83178f0f85ef49cc558052800053e5ab8212079460ef754d7533308",
+      "components": 51,
+      "counts": {
+        "LOW": 1
+      },
+      "sbom": "postgres.cdx.json",
+      "report": "postgres-vulnerabilities.json",
+      "sbom_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\postgres.cdx.json",
+        "stylist-pz08-postgres:16-rc3"
+      ],
+      "scan_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\postgres-vulnerabilities.json",
+        "stylist-pz08-postgres:16-rc3"
+      ]
+    },
+    {
+      "image": "stylist-pz08-minio:silo-20261226-rc3",
+      "image_id": "sha256:3bbfd20b54ef267a878d7a6f7e2503ada56676b7110b1ae11f716933131308ec",
+      "components": 298,
+      "counts": {
+        "HIGH": 1
+      },
+      "sbom": "minio.cdx.json",
+      "report": "minio-vulnerabilities.json",
+      "sbom_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\minio.cdx.json",
+        "stylist-pz08-minio:silo-20261226-rc3"
+      ],
+      "scan_command": [
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\trivy\\trivy.exe",
+        "image",
+        "--cache-dir",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\cache",
+        "--skip-db-update",
+        "--no-progress",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\docs\\experiments\\backend-handover\\results\\rc3\\minio-vulnerabilities.json",
+        "stylist-pz08-minio:silo-20261226-rc3"
+      ]
+    }
+  ],
+  "history_signals": 9,
+  "open_history_signals": 4
+}

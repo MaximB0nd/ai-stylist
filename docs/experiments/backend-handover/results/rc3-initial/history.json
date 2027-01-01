@@ -1,0 +1,97 @@
+{
+  "tool": "8.30.1",
+  "source_tag": "0302-pz08-shulga-rc3",
+  "tip": "89a98a57764cadcb2f9e6366fded197a27fa3b1e",
+  "commits": 69,
+  "range": "all ancestors reachable from 0302-pz08-shulga-rc3",
+  "command": [
+    "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-tools\\gitleaks\\gitleaks.exe",
+    "git",
+    "--redact=100",
+    "--no-banner",
+    "--log-opts=0302-pz08-shulga-rc3",
+    "--report-format",
+    "json",
+    "--report-path",
+    "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree\\.venv\\handover-private-rc3\\history-redacted.json",
+    "--exit-code",
+    "0",
+    "C:\\Users\\ivan2\\ai-stylist\\.venv\\pz08-worktree"
+  ],
+  "signals": [
+    {
+      "file": "docs/experiments/backend-handover/results/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 66,
+      "rule": "generic-api-key",
+      "disposition": "OPEN",
+      "rationale": "Needs individual review; no automatic exclusion"
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 199,
+      "rule": "generic-api-key",
+      "disposition": "OPEN",
+      "rationale": "Needs individual review; no automatic exclusion"
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc2/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 66,
+      "rule": "generic-api-key",
+      "disposition": "OPEN",
+      "rationale": "Needs individual review; no automatic exclusion"
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc2/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 199,
+      "rule": "generic-api-key",
+      "disposition": "OPEN",
+      "rationale": "Needs individual review; no automatic exclusion"
+    },
+    {
+      "file": "src/backend_core/contracts_doc/LOGIN.md",
+      "commit": "eabc0b353700a308a8769067c68496ea498f675a",
+      "line": 25,
+      "rule": "generic-api-key",
+      "disposition": "NON_SECRET",
+      "rationale": "Documentation access_token contains an ellipsis and is not a complete JWT"
+    },
+    {
+      "file": "src/backend_core/contracts_doc/REGISTRATION.md",
+      "commit": "eabc0b353700a308a8769067c68496ea498f675a",
+      "line": 25,
+      "rule": "generic-api-key",
+      "disposition": "NON_SECRET",
+      "rationale": "Documentation access_token contains an ellipsis and is not a complete JWT"
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc1/backend-vulnerabilities.json",
+      "commit": "1e7d1d671591ed114001e09c39683c3b5ca023f3",
+      "line": 66,
+      "rule": "generic-api-key",
+      "disposition": "NON_SECRET",
+      "rationale": "Public 40-hex GPG fingerprint in Python base-image metadata; not private key material"
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc1/backend-vulnerabilities.json",
+      "commit": "1e7d1d671591ed114001e09c39683c3b5ca023f3",
+      "line": 199,
+      "rule": "generic-api-key",
+      "disposition": "NON_SECRET",
+      "rationale": "Public 40-hex GPG fingerprint in Python base-image metadata; not private key material"
+    },
+    {
+      "file": "src/frontend/public/js/vendor/pp-reactive-v2.min.js",
+      "commit": "9f1d593fc919bb9036a3abc493cbb22054299cee",
+      "line": 1,
+      "rule": "generic-api-key",
+      "disposition": "NON_SECRET",
+      "rationale": "Generic rule matched a minified JavaScript expression without a credential string literal"
+    }
+  ],
+  "raw_values_published": false,
+  "open_signals": 4
+}

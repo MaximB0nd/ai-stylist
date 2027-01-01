@@ -1,0 +1,7 @@
+{
+  "source_tag": "0302-pz08-shulga-rc3",
+  "source_revision": "89a98a57764cadcb2f9e6366fded197a27fa3b1e",
+  "decision": "HOLD_AFTER_REVIEW",
+  "reason": "Restore must reject incompatible project/ports/storage credentials before any mutation. The initial local tag, archive and all measurements are retained.",
+  "next_source_tag": "0302-pz08-shulga-rc3.1"
+}
