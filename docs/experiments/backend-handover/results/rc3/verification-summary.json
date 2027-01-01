@@ -1,0 +1,17 @@
+{
+  "source_tag": "0302-pz08-shulga-rc3.1",
+  "source_revision": "14921dbd86f4ea6a6f8dd4543e5360f18340ee5d",
+  "release_gate": "PASS",
+  "protection_cases": 12,
+  "source_pytest": {
+    "passed": 344,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 74.08,
+    "evidence": "pytest-live.log",
+    "configuration": "Real disposable PostgreSQL databases; test-only jose wheels mounted read-only; recovery interval 30s and timeout 86400s restored for the test process."
+  },
+  "test_harness_correction": "Migration test executes Alembic outside the running event loop, with an explicit database URL and current migration head; archive/runtime images unchanged. Initial bootstrap and failed harness logs retained.",
+  "restore_and_faults": "restore-isolation.json; dependency-faults.log",
+  "publication_safety": "2 matches individually verified as public GPG metadata; no secret values published"
+}

@@ -1,0 +1,22 @@
+{
+  "label": "reference-c1-r1",
+  "version": {
+    "version": "1.0.1",
+    "revision": "58d6a8958608fc57c7d3c0b7f580c7bdead5ed66"
+  },
+  "concurrency": 1,
+  "attempts": 200,
+  "completed": 200,
+  "errors": 0,
+  "deadline": false,
+  "elapsed_s": 3.523769881001499,
+  "p50_ms": 14.752146998944227,
+  "p95_ms": 33.11507900070865,
+  "min_ms": 10.852486000658246,
+  "max_ms": 98.80040400094003,
+  "rss_mib": 106.26171875,
+  "samples": 150,
+  "successful_rps": 56.757395276662486,
+  "integrity": true,
+  "health": 200
+}

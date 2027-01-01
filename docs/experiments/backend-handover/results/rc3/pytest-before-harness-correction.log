@@ -1,0 +1,98 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+.......FF............................................................... [ 62%]
+........................................................................ [ 83%]
+........................................................                 [100%]
+=================================== FAILURES ===================================
+_________ test_postgres_integration_init_sql_then_alembic_upgrade_head _________
+
+>   ???
+
+C:\Users\ivan2\ai-stylist\.venv\pz08-worktree\src\backend_core\tests\test_baseline.py:859: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/alembic/command.py:487: in upgrade
+    script.run_env()
+/usr/local/lib/python3.12/site-packages/alembic/script/base.py:550: in run_env
+    util.load_python_file(self.dir, "env.py")
+/usr/local/lib/python3.12/site-packages/alembic/util/pyfiles.py:114: in load_python_file
+    module = load_module_py(module_id, path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/site-packages/alembic/util/pyfiles.py:132: in load_module_py
+    spec.loader.exec_module(module)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+alembic/env.py:84: in <module>
+    run_migrations_online()
+alembic/env.py:78: in run_migrations_online
+    asyncio.run(run_async_migrations())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+main = <coroutine object run_async_migrations at 0x70fe3bc86d40>, debug = None
+loop_factory = None
+
+    def run(main, *, debug=None, loop_factory=None):
+        """Execute the coroutine and return the result.
+    
+        This function runs the passed coroutine, taking care of
+        managing the asyncio event loop, finalizing asynchronous
+        generators and closing the default executor.
+    
+        This function cannot be called when another asyncio event loop is
+        running in the same thread.
+    
+        If debug is True, the event loop will be run in debug mode.
+        If loop_factory is passed, it is used for new event loop creation.
+    
+        This function always creates a new event loop and closes it at the end.
+        It should be used as a main entry point for asyncio programs, and should
+        ideally only be called once.
+    
+        The executor is given a timeout duration of 5 minutes to shutdown.
+        If the executor hasn't finished within that duration, a warning is
+        emitted and the executor is closed.
+    
+        Example:
+    
+            async def main():
+                await asyncio.sleep(1)
+                print('hello')
+    
+            asyncio.run(main())
+        """
+        if events._get_running_loop() is not None:
+            # fail fast with short traceback
+>           raise RuntimeError(
+                "asyncio.run() cannot be called from a running event loop")
+E           RuntimeError: asyncio.run() cannot be called from a running event loop
+
+/usr/local/lib/python3.12/asyncio/runners.py:191: RuntimeError
+_____________ test_delivery_outbox_atomicity_restart_and_cooldown ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70fe3bcb6f60>
+
+>   ???
+E   assert 0 == 1
+E    +  where 0 = len([])
+
+C:\Users\ivan2\ai-stylist\.venv\pz08-worktree\src\backend_core\tests\test_delivery_postgres.py:77: AssertionError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: cache could not write path /test-source/src/backend_core/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/test-source/src/backend_core/.pytest_cache/v/cache/nodeids'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../../../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: cache could not write path /test-source/src/backend_core/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/test-source/src/backend_core/.pytest_cache/v/cache/lastfailed'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 failed, 342 passed, 2 warnings in 65.45s (0:01:05)
+
+ Container stylist-pz08-rc3-client-run-76cf0bab8e0b Creating 
+ Container stylist-pz08-rc3-client-run-76cf0bab8e0b Created 
+/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py:33: RuntimeWarning: coroutine 'run_async_migrations' was never awaited
+  gc.collect()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+

@@ -1,0 +1,10 @@
+{
+  "wrong_project_rejected_before_service_or_data_changes": true,
+  "original_rc2_containers_unchanged": true,
+  "same_project_backup_restore": true,
+  "damage_verified_http_404": true,
+  "restored_album_id": "7be2a17f-6b5b-4067-8de3-a1d6db383e7c",
+  "restored_png_count": 5,
+  "restored_png_hashes_equal": true,
+  "ordinary_rc2_token_accepted_by_rc3": 200
+}

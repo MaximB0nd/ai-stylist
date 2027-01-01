@@ -795,7 +795,7 @@ async def test_postgres_integration_init_sql_then_alembic_upgrade_head():
 
     import asyncpg
     from alembic.config import Config
-    from alembic import command
+    from alembic.script import ScriptDirectory
 
     parsed_url = make_url(test_db_url.strip())
     admin_db = parsed_url.database or "postgres"
@@ -854,9 +854,11 @@ async def test_postgres_integration_init_sql_then_alembic_upgrade_head():
             "script_location",
             os.path.join(repo_root, "src", "backend_core", "alembic"),
         )
-        sync_db_url = f"postgresql://{admin_conn_kwargs['user']}:{admin_conn_kwargs['password']}@{admin_conn_kwargs['host']}:{admin_conn_kwargs['port']}/{test_db}"
-        alembic_cfg.set_main_option("sqlalchemy.url", sync_db_url)
-        command.upgrade(alembic_cfg, "head")
+        # Run the async Alembic entrypoint in its own process, outside this loop.
+        import asyncio
+        from tests.test_feedback_postgres import migrate
+        migration_url = build_async_database_url(parsed_url, test_db).render_as_string(hide_password=False)
+        await asyncio.to_thread(migrate, migration_url, "head")
 
         # Verify upgraded schema
         db_conn = await asyncpg.connect(
@@ -866,7 +868,7 @@ async def test_postgres_integration_init_sql_then_alembic_upgrade_head():
             head_stamp = await db_conn.fetchval(
                 "SELECT version_num FROM alembic_version LIMIT 1"
             )
-            assert head_stamp == "0005"
+            assert head_stamp == ScriptDirectory.from_config(alembic_cfg).get_current_head()
             uw_exists = await db_conn.fetchval(
                 "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='albums' AND column_name='user_weight')"
             )

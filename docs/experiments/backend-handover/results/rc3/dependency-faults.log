@@ -1,0 +1,12 @@
+ Container stylist-pz08-rc3-minio-1 Stopping 
+ Container stylist-pz08-rc3-minio-1 Stopped 
+ Container stylist-pz08-rc3-minio-1 Starting 
+ Container stylist-pz08-rc3-minio-1 Started 
+ Container stylist-pz08-rc3-db-1 Stopping 
+ Container stylist-pz08-rc3-db-1 Stopped 
+ Container stylist-pz08-rc3-db-1 Starting 
+ Container stylist-pz08-rc3-db-1 Started 
+{"stopped": "minio", "http": 503, "response": {"status": "unavailable", "checks": {"postgresql": "ok", "minio": "unavailable"}}}
+{"restarted": "minio", "http": 200}
+{"stopped": "db", "http": 503, "response": {"status": "unavailable", "checks": {"postgresql": "unavailable", "minio": "ok"}}}
+{"restarted": "db", "http": 200}

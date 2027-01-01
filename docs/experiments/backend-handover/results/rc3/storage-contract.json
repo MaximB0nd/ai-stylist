@@ -1,0 +1,21 @@
+{
+  "operation": "authenticated S3 Select record boundary",
+  "cases": [
+    {
+      "bytes": 8,
+      "expected": "success",
+      "actual": "success",
+      "sha256": "811828221d724e9d4685028f1b4086811a99a12cae50c61c7c9507dcd4e2e886",
+      "passed": true
+    },
+    {
+      "bytes": 1048641,
+      "expected": "OverMaxRecordSize",
+      "actual": "OverMaxRecordSize",
+      "sha256": "34d8a0ce6eb1110cb40119ef5b77beef86e89912333261599d99180a01b768a6",
+      "passed": true
+    }
+  ],
+  "temporary_objects_removed": true,
+  "passed": true
+}

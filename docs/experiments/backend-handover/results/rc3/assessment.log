@@ -1,0 +1,28 @@
+{
+  "selected": [
+    {
+      "id": "CVE-2026-39414",
+      "component": "github.com/minio/minio",
+      "version": "v0.0.0-20261225171949-a5b4d63c3efe",
+      "image": "stylist-pz08-minio:silo-20261226-rc3",
+      "decision": "FIXED_IN_FORK",
+      "reason": "The scanner retains an upstream MinIO advisory for the fork module. Both vendor fixes are ancestors of the verified release; the installed binary SHA-256 matches and the real bounded CSV check passes. The raw HIGH finding is retained, not ignored.",
+      "source": "https://silo.pgsty.com/about/security-advisories/",
+      "evidence": [
+        "silo-provenance.json",
+        "storage-runtime.json",
+        "storage-contract.json"
+      ]
+    }
+  ],
+  "blockers": [],
+  "unreviewed_findings_remain": false,
+  "scope": "All raw HIGH/CRITICAL findings in the exact three RC3 images; lower-severity findings remain disclosed.",
+  "scanner_ignore_rules": false,
+  "fixed_by_updates": "Backend runtime base, PostgreSQL runtime packages and gosu Go toolchain; maintained Silo release.",
+  "residual_risks": [
+    "Single-node loopback lab only",
+    "No public deployment, frontend or actual AI acceptance",
+    "Silo replication and notification limitations are outside the configured feature set"
+  ]
+}

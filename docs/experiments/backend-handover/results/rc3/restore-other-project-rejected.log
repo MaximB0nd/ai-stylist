@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\ivan2\ai-stylist\.venv\pz08-worktree\dist\pz08-rc3-final\manage.py", line 234, in <module>
+    restore(args.path.resolve())
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ivan2\ai-stylist\.venv\pz08-worktree\dist\pz08-rc3-final\manage.py", line 175, in restore
+    validate_restore_configuration(source / "config.env")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ivan2\ai-stylist\.venv\pz08-worktree\dist\pz08-rc3-final\manage.py", line 64, in validate_restore_configuration
+    raise ValueError(
+        "Cannot restore a backup with different project, ports or storage credentials"
+    )
+ValueError: Cannot restore a backup with different project, ports or storage credentials

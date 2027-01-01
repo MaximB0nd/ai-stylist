@@ -1,0 +1,48 @@
+{
+  "method": "Exact git source line and official local Python image ENV comparison, each signal individually",
+  "signals": [
+    {
+      "file": "docs/experiments/backend-handover/results/rc3-initial/backend-vulnerabilities.json",
+      "commit": "14921dbd86f4ea6a6f8dd4543e5360f18340ee5d",
+      "line": 73,
+      "disposition": "NON_SECRET",
+      "rationale": "Individually matched public 40-hex GPG fingerprint to the official local Python base-image GPG_KEY metadata; no private key material."
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc3-initial/backend-vulnerabilities.json",
+      "commit": "14921dbd86f4ea6a6f8dd4543e5360f18340ee5d",
+      "line": 212,
+      "disposition": "NON_SECRET",
+      "rationale": "Individually matched public 40-hex GPG fingerprint to the official local Python base-image GPG_KEY metadata; no private key material."
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 66,
+      "disposition": "NON_SECRET",
+      "rationale": "Individually matched public 40-hex GPG fingerprint to the official local Python base-image GPG_KEY metadata; no private key material."
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 199,
+      "disposition": "NON_SECRET",
+      "rationale": "Individually matched public 40-hex GPG fingerprint to the official local Python base-image GPG_KEY metadata; no private key material."
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc2/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 66,
+      "disposition": "NON_SECRET",
+      "rationale": "Individually matched public 40-hex GPG fingerprint to the official local Python base-image GPG_KEY metadata; no private key material."
+    },
+    {
+      "file": "docs/experiments/backend-handover/results/rc2/backend-vulnerabilities.json",
+      "commit": "a2ce2d2db3e17125d77f62939e723168bca051ca",
+      "line": 199,
+      "disposition": "NON_SECRET",
+      "rationale": "Individually matched public 40-hex GPG fingerprint to the official local Python base-image GPG_KEY metadata; no private key material."
+    }
+  ],
+  "open_signals": 0
+}

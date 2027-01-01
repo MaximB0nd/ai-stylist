@@ -1,0 +1,8 @@
+{
+  "image_id": "sha256:2a128aa5eb6a87dd6e936879e376be361358c8a8f5aa73fd85dcbd6e938637b9",
+  "binary_sha256": "daca21050b79f3c7963da16a9af243a8af65dcee69beeed347de123dedbb9b7d",
+  "version": "minio version RELEASE.2026-12-26T00-00-00Z (commit-id=a5b4d63c3efe730caec33d0293b0bcc2d9197385)\nRuntime: go1.27.5 linux/amd64\nLicense: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html\nCopyright: 2015-2025 MinIO, Inc.\nModifications: Copyright 2025-2026 PGSTY\nSource compatibility: based on MinIO technology\n",
+  "single_node": true,
+  "oidc_configured": false,
+  "ldap_configured": false
+}

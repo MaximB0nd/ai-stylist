@@ -1,0 +1,65 @@
+{
+  "fork": "pgsty/silo",
+  "source_tag": "RELEASE.2026-12-26T00-00-00Z",
+  "source_revision": "a5b4d63c3efe730caec33d0293b0bcc2d9197385",
+  "binary_archive_sha256": "0bafbd915303b74e4b2fe46980fb2bd3d4aa4e3320a6066600cdc69cc8be6cf1",
+  "binary_sha256": "daca21050b79f3c7963da16a9af243a8af65dcee69beeed347de123dedbb9b7d",
+  "security_ledger": "https://silo.pgsty.com/about/security-advisories/",
+  "select_fix_ancestry": [
+    {
+      "fix_prefix": "3252d5b7f",
+      "fix_commit": "3252d5b7f349e0ea41987761e4487972ea977e15",
+      "release_relation": "ahead",
+      "ahead_by": 1380,
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/3252d5b7f...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    },
+    {
+      "fix_prefix": "fd69c89d0",
+      "fix_commit": "fd69c89d05d3205fb237c9603c638668f83c857a",
+      "release_relation": "ahead",
+      "ahead_by": 1371,
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/fd69c89d0...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    }
+  ],
+  "limitations": "Single-node lab; no replication, encrypted objects, OIDC or LDAP configured. No claim for those paths.",
+  "security_fix_ancestry": [
+    {
+      "id": "CVE-2026-33322",
+      "fix_commit": "d24f449e089123210af06c51ee92ea2d51404a31",
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/d24f449e0...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    },
+    {
+      "id": "CVE-2026-33419",
+      "fix_commit": "3b950f8fa8576639c813c7aaeb60d93f9968ace5",
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/3b950f8fa...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    },
+    {
+      "id": "CVE-2026-34204",
+      "fix_commit": "56fa63bfd155154157cd7e1fb6dc295a3b3104ed",
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/56fa63bfd...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    },
+    {
+      "id": "CVE-2026-41145",
+      "fix_commit": "f444b6f37e4494aa043b8786214c7c2c5703e5ff",
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/f444b6f37...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    },
+    {
+      "id": "CVE-2026-40344",
+      "fix_commit": "efb6e5b00b03e189b44c0349efcee07d440ec428",
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/efb6e5b00...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    },
+    {
+      "id": "CVE-2025-62506",
+      "fix_commit": "c1a49490c78e9c3ebcad86ba0662319138ace190",
+      "included": true,
+      "source": "https://github.com/pgsty/silo/compare/c1a49490...a5b4d63c3efe730caec33d0293b0bcc2d9197385"
+    }
+  ]
+}

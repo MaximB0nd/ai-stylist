@@ -85,3 +85,11 @@ existing PLAN.md and the frozen PZ06 Quality Gate v2.
 - Duplicate-key restore regressions exposed inconsistent first/last-value parsing.
   One shared parser now rejects duplicate keys in both files; 8 focused tests pass.
   The independent read-only review found the P1 closed after this correction.
+
+- Final archive verification completed: six Release Gate criteria PASS, twelve
+  real upload cases PASS, twelve fresh performance series retained. Same-project
+  backup/damage/restore and dependency outages pass; original RC2 unchanged.
+- Full pytest against disposable PostgreSQL: 344 passed. A previously skipped
+  legacy migration test required a subprocess outside the test event loop and
+  a current-head assertion. Test process settings are isolated from the lab.
+  Failed bootstrap/harness logs remain recorded; installed images unchanged.
